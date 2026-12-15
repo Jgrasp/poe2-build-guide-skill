@@ -3,6 +3,9 @@ window.treeUpdate=(()=>{
  const stageOf={};TD.stages.forEach((s,i)=>s.forEach(id=>{if(!(id in stageOf))stageOf[id]=i}));
  const finalSet=new Set(TD.stages[TD.stages.length-1].map(String));
  const RAD={s:110,k:100,n:74,j:62,m:42},ARAD={s:34,k:40,n:40,j:26,m:22};
+ const AT=TD.attr||{},ATN={int:['I','Intelligence'],str:['F','Force'],dex:['D','Dextérité']};
+ const DEF=(()=>{const c={};Object.values(AT).forEach(v=>c[v]=(c[v]||0)+1);return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]})();
+ const atLab=id=>AT[id]&&AT[id]!==DEF;
  function arc(a,b,o){
   const r=R[Math.abs(o)];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
   if(!o||!r||d>=2*r||d===0)return `M${a.x} ${a.y}L${b.x} ${b.y}`;
@@ -15,19 +18,21 @@ window.treeUpdate=(()=>{
   let e='',c='',l='';const seen=new Set(),placed=[];
   for(const[id,n]of Object.entries(nodes)){
    for(const[cid,o]of n.c){const k=+id<cid?id+'-'+cid:cid+'-'+id;if(seen.has(k)||!nodes[cid])continue;seen.add(k);e+=`<path data-a="${id}" data-b="${cid}" d="${arc(n,nodes[cid],o)}"/>`}
-   c+=`<circle data-id="${id}" class="${n.t}" cx="${n.x}" cy="${n.y}" r="${rad[n.t]}"/>`;
-   if(labelIf(id,n)){const fs=rad===RAD?230:62,w=lab(n).length*fs*.47,g=rad[n.t]+fs*.25;
+   const at=rad===RAD&&AT[id];
+   c+=`<circle data-id="${id}" class="${n.t}${at?' at-'+at:''}" cx="${n.x}" cy="${n.y}" r="${rad[n.t]}"/>`;
+   if(at)l+=`<text data-id="${id}" class="atl at-${at}" x="${n.x}" y="${n.y+rad[n.t]*.55}" text-anchor="middle">${ATN[at][0]}</text>`;
+   if(labelIf(id,n)){const txt=rad===RAD&&atLab(id)?'+5 '+ATN[AT[id]][1]:lab(n),fs=rad===RAD?230:62,w=txt.length*fs*.47,g=rad[n.t]+fs*.25;
     const cand=[[n.x,n.y-g,'middle'],[n.x,n.y+g+fs*.8,'middle'],[n.x+g,n.y+fs*.3,'start'],[n.x-g,n.y+fs*.3,'end'],[n.x,n.y-g-fs,'middle'],[n.x,n.y+g+fs*1.8,'middle']];
     const box=([x,y,a])=>{const x0=a==='middle'?x-w/2:a==='start'?x:x-w;return[x0,y-fs*.8,x0+w,y+fs*.2]};
     const hit=b=>placed.some(p=>b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1]);
     const ch=cand.find(c=>!hit(box(c)))||cand[0];placed.push(box(ch));
-    l+=`<text data-id="${id}" x="${ch[0]}" y="${ch[1]}" text-anchor="${ch[2]}">${esc(lab(n))}</text>`}}
+    l+=`<text data-id="${id}"${rad===RAD&&atLab(id)?` class="atn at-${AT[id]}"`:''} x="${ch[0]}" y="${ch[1]}" text-anchor="${ch[2]}">${esc(txt)}</text>`}}
   svg.innerHTML=`<g class="tE">${e}</g><g class="tN">${c}</g><g class="tL">${l}</g>`;
   const xs=Object.values(nodes).map(n=>n.x),ys=Object.values(nodes).map(n=>n.y);
   return {E:[...svg.querySelectorAll('.tE path')],C:[...svg.querySelectorAll('.tN circle')],L:[...svg.querySelectorAll('.tL text')],bb:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}}
  const svg=document.getElementById('tSvg'),asvg=document.getElementById('tAscSvg'),view=document.getElementById('tView'),tip=document.getElementById('tTip'),tipA=document.getElementById('tTipA');
  const isBig=n=>n.t==='n'||n.t==='k';
- const M=build(svg,TD.nodes,RAD,(id,n)=>isBig(n)&&finalSet.has(id));
+ const M=build(svg,TD.nodes,RAD,(id,n)=>(isBig(n)&&finalSet.has(id))||atLab(id));
  const A=build(asvg,TD.asc,ARAD,(id,n)=>n.t==='n');
  const ab=[A.bb[0]-300,A.bb[1]-120,A.bb[2]+300,A.bb[3]+70];asvg.setAttribute('viewBox',`${ab[0]} ${ab[1]} ${ab[2]-ab[0]} ${ab[3]-ab[1]}`);
  let vb;const setVB=()=>svg.setAttribute('viewBox',vb.join(' '));
@@ -52,7 +57,7 @@ window.treeUpdate=(()=>{
  document.getElementById('tIn').onclick=()=>center(1/1.4);document.getElementById('tOut').onclick=()=>center(1.4);
  let cur=0;document.getElementById('tFit').onclick=()=>fit(TD.stages[cur].map(String));
  function tipHTML(id,n){const fr=!!n.fs;const st=stageOf[+id];
-  return `<b>${esc(lab(n))}</b>${n.fr?`<span class="en">${esc(n.n)}</span>`:''}<ul>${(fr?n.fs:n.s).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${!fr&&n.s.length?'<span class="en">(texte anglais de PoB)</span>':''}${st!==undefined?`<div class="st">Pris au palier ${st+1}</div>`:''}`}
+  return `<b>${esc(lab(n))}</b>${n.fr?`<span class="en">${esc(n.n)}</span>`:''}<ul>${(fr?n.fs:n.s).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${!fr&&n.s.length?'<span class="en">(texte anglais de PoB)</span>':''}${AT[id]?`<div class="atc at-${AT[id]}">À régler sur : <b>${ATN[AT[id]][1]}</b></div>`:''}${st!==undefined?`<div class="st">Pris au palier ${st+1}</div>`:''}`}
  function place(t,box,e){const r=box.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;
   if(x+t.offsetWidth>r.width)x=Math.max(4,e.clientX-r.left-t.offsetWidth-14);if(y+t.offsetHeight>r.height)y=Math.max(4,e.clientY-r.top-t.offsetHeight-14);t.style.left=x+'px';t.style.top=y+'px'}
  let hl=null;
@@ -73,5 +78,7 @@ window.treeUpdate=(()=>{
   const newBig=[...nw].map(id=>TD.nodes[id]||TD.asc[id]).filter(n=>n&&isBig(n));
   const mainCount=[...on].filter(id=>TD.nodes[id]&&TD.nodes[id].t!=='s').length;
   document.getElementById('tTitle').textContent=`Arbre de passifs · palier ${i+1}`;
-  document.getElementById('tSum').innerHTML=`<b>${mainCount}</b> points dans l'arbre, dont <b>${[...nw].filter(id=>TD.nodes[id]&&TD.nodes[id].t!=='s').length}</b> nouveaux à ce palier.${newBig.length?`<br>Nouveaux notables et ascendance : ${newBig.map(n=>`<b>${esc(lab(n))}</b>`).join(', ')}.`:''}`}
+  const cnt={};[...nw].forEach(id=>{if(AT[id])cnt[AT[id]]=(cnt[AT[id]]||0)+1});
+  const atTxt=Object.keys(ATN).filter(k=>cnt[k]).map(k=>`<b>${cnt[k]}</b> en <b class="at-${k}">${ATN[k][1]}</b>`).join(', ');
+  document.getElementById('tSum').innerHTML=`<b>${mainCount}</b> points dans l'arbre, dont <b>${[...nw].filter(id=>TD.nodes[id]&&TD.nodes[id].t!=='s').length}</b> nouveaux à ce palier.${newBig.length?`<br>Nouveaux notables et ascendance : ${newBig.map(n=>`<b>${esc(lab(n))}</b>`).join(', ')}.`:''}${atTxt?`<br>Nouveaux nœuds d'attribut « +5 à n'importe quel Attribut » : ${atTxt}. Le choix se fait quand tu prends le nœud.${DEF?` Sauf étiquette contraire dans l'arbre, ils vont tous en <b class="at-${DEF}">${ATN[DEF][1]}</b>.`:''}`:''}`}
 })();

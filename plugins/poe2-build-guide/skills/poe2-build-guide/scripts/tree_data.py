@@ -48,7 +48,8 @@ def main():
             d[str(i)] = e
         return d
 
-    out = dict(box=box, radii=R, nodes=pack(keep), asc=pack(ascn), stages=st['stages'])
+    out = dict(box=box, radii=R, nodes=pack(keep), asc=pack(ascn), stages=st['stages'],
+               attr=st.get('attributes', {}))  # nœud d'attribut -> int / str / dex (à afficher : PoB et le jeu demandent de choisir)
     json.dump(out, open(os.path.join(bdir, 'arbre.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'arbre.json : {len(keep)} nœuds, {len(ascn)} ascendance, {os.path.getsize(os.path.join(bdir, "arbre.json")) // 1024} Ko')
     if missing:

@@ -22,7 +22,7 @@
   "Spell and Minion Damage": "Dégâts des sorts et des créatures"
  },
  "stats": {
-  "+5 to any Attribute": "+5 à n'importe quel Attribut (Intelligence par défaut ; voir le code PoB pour la Force et la Dextérité)",
+  "+5 to any Attribute": "+5 à n'importe quel Attribut",
   "5% increased Life Regeneration rate": "5% d'Augmentation du Taux de Régénération de Vie",
   "10% increased effect of Arcane Surge on you": "10% d'Augmentation de l'Effet d'Éruption arcanique sur vous",
   "15% increased maximum Energy Shield": "15% d'Augmentation du Bouclier d'énergie maximal",

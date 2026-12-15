@@ -69,23 +69,26 @@ def input_xml(k, val):
     return f'<Input name={qa(k)} string={qa(str(val))}/>'
 
 
+def attribute_choice(cfg, res):
+    """Nœud d'attribut -> 'str' / 'dex' / 'int', dans l'ordre où les nœuds sont pris (les premiers vont en
+    Dextérité puis en Force selon cfg['attributes'], les autres dans l'attribut par défaut)."""
+    attr = P.attribute_nodes(cfg.get('treeVersion', '1_0'))
+    seen = []
+    for r in res:
+        for i in r['nodes']:
+            if i in attr and i not in seen: seen.append(i)
+    a = cfg.get('attributes', {}); n_dex = a.get('dex', 0); n_str = a.get('str', 0)
+    return {i: ('dex' if k < n_dex else 'str' if k < n_dex + n_str else a.get('default', 'int')) for k, i in enumerate(seen)}
+
+
 def build_xml(cfg, res, active, only=None):
     """only=index (1-based) -> un seul set ; sinon tous."""
-    attr = P.attribute_nodes(cfg.get('treeVersion', '1_0'))
-    first_attr = [i for i in res[0]['nodes'] if i in attr] + [i for r in res for i in r['nodes'] if i in attr]
-    n_dex = cfg.get('attributes', {}).get('dex', 0); n_str = cfg.get('attributes', {}).get('str', 0)
-    seen = []
-    for i in first_attr:
-        if i not in seen: seen.append(i)
-    dex_nodes = set(seen[:n_dex]); str_nodes = set(seen[n_dex:n_dex + n_str])
-    default = cfg.get('attributes', {}).get('default', 'int')
+    choice = attribute_choice(cfg, res)
     specs = []; sets = []; cfgs = []
     idx = [only] if only else range(1, len(res) + 1)
     for k, i in enumerate(idx, 1):
         r = res[i - 1]; st = r['stage']
-        a = [x for x in r['nodes'] if x in attr]
-        groups = {'str': [x for x in a if x in str_nodes], 'dex': [x for x in a if x in dex_nodes]}
-        groups[default] = groups.get(default, []) + [x for x in a if x not in str_nodes and x not in dex_nodes]
+        groups = {t: [x for x in r['nodes'] if choice.get(x) == t] for t in ('str', 'dex', 'int')}
         ov = ' '.join(f'{t}Nodes="{",".join(map(str, groups.get(t, [])))}"' for t in ('str', 'dex', 'int'))
         specs.append(f'<Spec title={qa(st["title"])} treeVersion="{cfg.get("treeVersion", "1_0")}" classId="{cfg["classId"]}" '
                      f'ascendClassId="{cfg["ascendClassId"]}" nodes="{",".join(map(str, r["nodes"]))}" masteryEffects="">'
@@ -157,6 +160,7 @@ def main():
     for i in range(1, len(res) + 1):
         open(os.path.join(outdir, 'paliers', f'palier-{i}.code'), 'w').write(to_code(build_xml(cfg, res, i, only=i)))
     json.dump(dict(stages=[r['nodes'] for r in res], points=[r['points'] for r in res],
+                   attributes={str(i): a for i, a in attribute_choice(cfg, res).items()},
                    asc_points=[r['asc_points'] for r in res], notables=[r['notables'] for r in res]),
               open(os.path.join(outdir, 'stages.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     for k, r in enumerate(res, 1):

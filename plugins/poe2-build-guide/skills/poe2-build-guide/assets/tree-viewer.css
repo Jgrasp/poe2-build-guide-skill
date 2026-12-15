@@ -35,3 +35,10 @@
 .tTip .en{display:block;margin-bottom:4px}
 .tTip ul{margin:4px 0 0;padding-left:1.1em}
 .tTip .st{margin-top:6px;color:var(--ok);font-weight:700}
+/* nœuds d'attribut : lettre + anneau de couleur selon l'attribut à choisir */
+.tL text.atl{font-size:62px;stroke-width:14;display:none}
+.tL text.atl.on{display:block;fill:#fff}
+.tN circle.on.at-str{stroke:#e5533d;stroke-width:16}.tN circle.on.at-dex{stroke:#5fc46a;stroke-width:16}.tN circle.on.at-int{stroke:#5b9cf0;stroke-width:12}
+.tTip .atc{margin-top:6px}
+b.at-int,.tTip .atc.at-int b{color:#7fb2f5}b.at-str,.tTip .atc.at-str b{color:#f07b66}b.at-dex,.tTip .atc.at-dex b{color:#7ed58a}
+.tL text.atn.at-str{fill:#f07b66}.tL text.atn.at-dex{fill:#7ed58a}

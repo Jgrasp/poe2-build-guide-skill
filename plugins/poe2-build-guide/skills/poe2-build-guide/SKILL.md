@@ -26,6 +26,7 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
    - les passifs pris au palier en surbrillance, les nouveaux d'une autre couleur ;
    - zoom et déplacement ;
    - infobulles en français ;
+   - **l'attribut à choisir sur chaque nœud « +5 à n'importe quel Attribut »** (étiquette pour ceux qui ne vont pas dans l'attribut par défaut, décompte par palier) : l'utilisateur l'a demandé, ne jamais le laisser implicite ;
    - l'ascendance à côté.
 5. **L'équipement à porter par palier**, pour chaque emplacement :
    - plusieurs propositions de bases, **avec images** ;

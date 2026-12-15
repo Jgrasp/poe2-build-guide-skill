@@ -15,11 +15,22 @@ L'exemple fourni est une Infernaliste en Forme démoniaque avec Explosion calami
 
 ## Installation
 
-Copier le dossier `poe2-build-guide/` dans l'un de ces dossiers :
-- `.claude/skills/` d'un projet, pour ce projet seulement ;
-- `~/.claude/skills/`, pour tous les projets.
+Dans Claude Code, en une commande (Claude Code 2.1.275 ou plus récent) :
 
-Puis demander à Claude Code un nouveau build PoE2. Le skill se déclenche tout seul.
+```
+/plugin install poe2-build-guide --marketplace Jgrasp/poe2-build-guide-skill
+```
+
+Ou en deux étapes :
+
+```
+/plugin marketplace add Jgrasp/poe2-build-guide-skill
+/plugin install poe2-build-guide@jgrasp-poe2
+```
+
+Le skill se déclenche ensuite tout seul quand on demande un build PoE2. On peut aussi l'appeler directement avec `/poe2-build-guide:poe2-build-guide`. Pour récupérer les mises à jour : `/plugin marketplace update jgrasp-poe2`.
+
+**Sans plugin :** copier le dossier `plugins/poe2-build-guide/skills/poe2-build-guide/` dans `~/.claude/skills/` (tous les projets) ou dans `.claude/skills/` d'un projet.
 
 ## Prérequis
 
@@ -31,9 +42,13 @@ Puis demander à Claude Code un nouveau build PoE2. Le skill se déclenche tout 
 
 ## Contenu
 
+Les chemins `scripts/`, `assets/` et `examples/` se trouvent dans `plugins/poe2-build-guide/skills/poe2-build-guide/`.
+
 | Fichier | Rôle |
 |---|---|
-| `SKILL.md` | Consignes : déroulé, attentes, pièges connus, checklist de la page |
+| `.claude-plugin/marketplace.json` | Marketplace `jgrasp-poe2` |
+| `plugins/poe2-build-guide/.claude-plugin/plugin.json` | Manifeste du plugin |
+| `…/skills/poe2-build-guide/SKILL.md` | Consignes : déroulé, attentes, pièges connus, checklist de la page |
 | `scripts/make_build.py` | Config JSON → codes PoB par palier et code complet |
 | `scripts/fetch_fr.py` | Noms français et icônes (poe2db.tw/fr) |
 | `scripts/tree_data.py` | Données de l'arbre interactif |

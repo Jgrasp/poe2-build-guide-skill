@@ -5,9 +5,11 @@ description: Crée un guide de build Path of Exile 2 complet, de l'acte 1 à l'e
 
 # Guide de build PoE2 (modèle : `builds/demon-form-hexblast/`)
 
+Tous les fichiers du skill sont dans `${CLAUDE_SKILL_DIR}` (scripts, assets, exemple). Lancer les scripts avec leur chemin complet.
+
 Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer, ouvre ces fichiers :
-- `assets/guide-reference.html` : la page de référence, avec ses marqueurs (si le projet contient `builds/demon-form-hexblast/`, lire aussi son README et son `guide.src.html`) ;
-- `examples/demon-form-hexblast.json` : la config qui pilote tous les scripts.
+- `${CLAUDE_SKILL_DIR}/assets/guide-reference.html` : la page de référence, avec ses marqueurs (si le projet contient `builds/demon-form-hexblast/`, lire aussi son README et son `guide.src.html`) ;
+- `${CLAUDE_SKILL_DIR}/examples/demon-form-hexblast.json` : la config qui pilote tous les scripts.
 
 
 ## Ce que l'utilisateur veut (ses remarques, à respecter)
@@ -32,7 +34,7 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
    - une phrase « à privilégier » par palier.
 6. **Un impact chiffré pour chaque proposition** (règle du CLAUDE.md) : DPS, PV et BE, résistances (cap 75 %), et ce qu'on perd.
 7. **Ne jamais sauvegarder** (`build_save`) sans son accord explicite. Faire `snapshot_create` avant toute modification.
-8. Pour les captures headless, utiliser **Zen**, jamais Brave (`scripts/screenshot.py`).
+8. Pour les captures headless, utiliser **Zen**, jamais Brave (`${CLAUDE_SKILL_DIR}/scripts/screenshot.py`).
 
 ## Déroulé
 
@@ -40,27 +42,27 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
 1. **État de PoB** : `pob_state`. PoB doit être lancé via le raccourci « Path of Building (PoE2) + Claude ». Voir aussi « Pièges rencontrés » plus bas.
 2. **Mécaniques 1.0 à vérifier dans les données de PoB**, pas dans les vieux guides : `%APPDATA%\Path of Building Community (PoE2)\Data` (Gems.lua, Skills/*.lua, ModItem.lua, TreeData/1_0/tree.lua). Noter ce que PoB ne modélise pas : par exemple le bonus de mi-durée d'Hexblast (DPS réel ≈ 3× l'affiché). Le dire dans le guide.
 3. **Arbre final** : le concevoir dans PoB (`tree_search`, `tree_path_to`, `tree_allocate`), puis lire la liste des nœuds (`tree_get`). Elle devient `endgameNodes` dans la config. Choisir les 4 notables d'ascendance (8 points).
-4. **Écrire la config** `builds/<nom>/config.json`, sur le modèle de `examples/demon-form-hexblast.json` :
+4. **Écrire la config** `builds/<nom>/config.json`, sur le modèle de `${CLAUDE_SKILL_DIR}/examples/demon-form-hexblast.json` :
    - classe, ascendance, `classStart` (nom tree.lua en majuscules) ;
    - `notablePriority` : ordre de leveling, noms du JEU 1.0 tels que dans tree.lua ;
    - les paliers : `title`, `level`, `gemLevel`, `budget` de points, `asc`, `skills` avec un seul `"main": true`, `gear` en mods PoB anglais, `config` en Inputs PoB ;
    - `extraGems` et `extraNodes` : les éléments cités dans le texte, pour leur nom français ;
    - la section `gear` : emplacements, pages poe2db, bases, lignes ordonnées, `implicit_fr`, `focus` par palier.
 5. **Générer et vérifier les paliers.** Les scripts se lancent toujours avec `python -I`, et `PYTHONIOENCODING=utf-8` pour l'affichage.
-   - `scripts/make_build.py config.json builds/<nom>` produit les fichiers suivants :
+   - `${CLAUDE_SKILL_DIR}/scripts/make_build.py config.json builds/<nom>` produit les fichiers suivants :
      - `build-complet.code` (un set nommé par palier pour l'arbre, les compétences et la config) ;
      - `paliers/palier-N.code` ;
      - `stages.json`.
    - Importer chaque code (`build_import`) puis lire `build_summary`, `stats_get` et `build_issues` avec `act` : Vie, BE, DPS, résistances, régénération nette, Esprit, Mana. Corriger la config puis régénérer.
    - Comparer les variantes avec `build_simulate`, et chiffrer ce qu'on gagne et ce qu'on perd.
-6. **Noms français et icônes des gemmes** : `scripts/fetch_fr.py config.json builds/<nom> <scratchpad>/dl_fr` produit `fr.json` et `icones/<gemme>.webp`. Chercher à la main les slugs introuvables.
-7. **Arbre interactif** : `scripts/tree_data.py config.json builds/<nom>` produit `arbre.json`. Traduire les lignes listées « À TRADUIRE » dans `assets/fr_stats.json`, avec les tournures du client français, puis relancer. Ce dictionnaire est partagé : il s'enrichit à chaque build.
-8. **Équipement** : `scripts/gear_data.py config.json builds/<nom> <scratchpad>/dl_gear` produit `gear.json` et `icones/objets/*.webp`. Relire la sortie : bases cohérentes avec le niveau, lignes pertinentes, aucun texte anglais resté (poe2db laisse parfois « more » ou « of Affliction »).
+6. **Noms français et icônes des gemmes** : `${CLAUDE_SKILL_DIR}/scripts/fetch_fr.py config.json builds/<nom> <scratchpad>/dl_fr` produit `fr.json` et `icones/<gemme>.webp`. Chercher à la main les slugs introuvables.
+7. **Arbre interactif** : `${CLAUDE_SKILL_DIR}/scripts/tree_data.py config.json builds/<nom>` produit `arbre.json`. Traduire les lignes listées « À TRADUIRE » dans `${CLAUDE_SKILL_DIR}/assets/fr_stats.json`, avec les tournures du client français, puis relancer. Ce dictionnaire est partagé : il s'enrichit à chaque build.
+8. **Équipement** : `${CLAUDE_SKILL_DIR}/scripts/gear_data.py config.json builds/<nom> <scratchpad>/dl_gear` produit `gear.json` et `icones/objets/*.webp`. Relire la sortie : bases cohérentes avec le niveau, lignes pertinentes, aucun texte anglais resté (poe2db laisse parfois « more » ou « of Affliction »).
 9. **Page web** :
-   - copier `assets/guide-reference.html` vers `builds/<nom>/guide.src.html`, puis réécrire tout le contenu propre au build : hero, tableau `S` des paliers (avec les gemmes au format `"clé"` ou `"clé:II"`), `G` (clé d'icône → [FR, EN]), `P` (passif EN → FR), `END`, ascendance, mécaniques, rotation, objets, pièges, amélioration, sources ;
+   - copier `${CLAUDE_SKILL_DIR}/assets/guide-reference.html` vers `builds/<nom>/guide.src.html`, puis réécrire tout le contenu propre au build : hero, tableau `S` des paliers (avec les gemmes au format `"clé"` ou `"clé:II"`), `G` (clé d'icône → [FR, EN]), `P` (passif EN → FR), `END`, ascendance, mécaniques, rotation, objets, pièges, amélioration, sources ;
    - garder les marqueurs `%%…%%` et l'appel `gearRender(i)` / `treeUpdate(i)` dans `show(i)` ;
-   - lancer `scripts/assemble_page.py builds/<nom>/guide.src.html builds/<nom>`, qui produit `guide.html`. Le code PoB est injecté depuis le fichier, jamais recopié à la main ;
-   - vérifier avec `scripts/screenshot.py guide.html shot.png palier-N y0 y1`, lire l'image, puis supprimer la capture ;
+   - lancer `${CLAUDE_SKILL_DIR}/scripts/assemble_page.py builds/<nom>/guide.src.html builds/<nom>`, qui produit `guide.html`. Le code PoB est injecté depuis le fichier, jamais recopié à la main ;
+   - vérifier avec `${CLAUDE_SKILL_DIR}/scripts/screenshot.py guide.html shot.png palier-N y0 y1`, lire l'image, puis supprimer la capture ;
    - suivre le guide `mcp__claude-artifacts__guide`, topics pages et design, avant la 1re publication de la session.
 10. **Publier** avec `publish_files` : `index.html` plus **toutes** les images en chemins relatifs (`icones/...`, `icones/objets/...`).
     - La CSP de l'artifact bloque les images distantes : il faut publier les fichiers.
@@ -114,16 +116,16 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
 
 ## Fichiers du skill
 
-- `scripts/pob_data.py` : bibliothèque qui lit Gems.lua et tree.lua (positions comme PassiveTree.lua) et calcule les chemins (Steiner glouton).
-- `scripts/make_build.py` : config → codes PoB par palier, code complet, `stages.json`.
-- `scripts/fetch_fr.py` : noms FR (gemmes, passifs) et icônes des gemmes.
-- `scripts/tree_data.py` : `arbre.json` pour la visionneuse.
-- `scripts/gear_data.py` : `gear.json` et images des bases.
-- `scripts/assemble_page.py` : source à marqueurs → `guide.html`.
-- `scripts/screenshot.py` : capture headless avec Zen.
-- `assets/guide-reference.html` : page de référence (le contenu Demon Form est à remplacer).
-- `assets/tree-viewer.*` et `assets/gear-viewer.*` : composants réutilisés tels quels.
-- `assets/fr_stats.json` : traductions FR partagées des petits nœuds.
-- `examples/demon-form-hexblast.json` : config complète d'exemple.
+- `${CLAUDE_SKILL_DIR}/scripts/pob_data.py` : bibliothèque qui lit Gems.lua et tree.lua (positions comme PassiveTree.lua) et calcule les chemins (Steiner glouton).
+- `${CLAUDE_SKILL_DIR}/scripts/make_build.py` : config → codes PoB par palier, code complet, `stages.json`.
+- `${CLAUDE_SKILL_DIR}/scripts/fetch_fr.py` : noms FR (gemmes, passifs) et icônes des gemmes.
+- `${CLAUDE_SKILL_DIR}/scripts/tree_data.py` : `arbre.json` pour la visionneuse.
+- `${CLAUDE_SKILL_DIR}/scripts/gear_data.py` : `gear.json` et images des bases.
+- `${CLAUDE_SKILL_DIR}/scripts/assemble_page.py` : source à marqueurs → `guide.html`.
+- `${CLAUDE_SKILL_DIR}/scripts/screenshot.py` : capture headless avec Zen.
+- `${CLAUDE_SKILL_DIR}/assets/guide-reference.html` : page de référence (le contenu Demon Form est à remplacer).
+- `${CLAUDE_SKILL_DIR}/assets/tree-viewer.*` et `${CLAUDE_SKILL_DIR}/assets/gear-viewer.*` : composants réutilisés tels quels.
+- `${CLAUDE_SKILL_DIR}/assets/fr_stats.json` : traductions FR partagées des petits nœuds.
+- `${CLAUDE_SKILL_DIR}/examples/demon-form-hexblast.json` : config complète d'exemple.
 
 Le pipeline a été validé : sur l'exemple, `make_build.py` redonne un XML identique au build publié, et `assemble_page.py` régénère la même page.

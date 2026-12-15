@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def main():
     cfg = json.load(open(sys.argv[1], encoding='utf-8')); bdir = sys.argv[2]
     v = cfg.get('treeVersion', '1_0')
+    P.set_class(cfg['className'])  # nœuds qui changent selon la classe
     N, R = P.tree(v)
     st = json.load(open(os.path.join(bdir, 'stages.json'), encoding='utf-8'))
     frp = os.path.join(bdir, 'fr.json')

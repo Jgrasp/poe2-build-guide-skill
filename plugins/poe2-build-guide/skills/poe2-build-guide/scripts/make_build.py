@@ -20,6 +20,7 @@ import pob_data as P
 def load(cfg_path):
     cfg = json.load(open(cfg_path, encoding='utf-8'))
     v = cfg.get('treeVersion', '1_0')
+    P.set_class(cfg['className'])  # nœuds qui changent selon la classe
     N = P.tree(v)[0]
     start = P.class_start(cfg['classStart'], v)
     astart = P.asc_start(cfg['ascendClassName'], v)
@@ -117,6 +118,25 @@ def from_code(code):
     return zlib.decompress(base64.urlsafe_b64decode(code.strip() + '=' * (-len(code.strip()) % 4))).decode('utf-8')
 
 
+def check_supports(st):
+    """Règles du jeu que PoB NE vérifie PAS :
+    - chaque gemme de soutien ne peut être utilisée qu'une fois sur tout le personnage ;
+    - un soutien de rang N n'est disponible qu'à partir d'un certain niveau (P.SUPPORT_TIER_LEVEL)."""
+    G = P.gems(); errs = []; seen = {}
+    for s in st['skills']:
+        for g in s['gems'][1:]:
+            if g in seen:
+                errs.append(f'soutien « {g} » utilisé deux fois ({seen[g]} et {s["label"]})')
+            seen[g] = s['label']
+            info = G.get(g)
+            if not info:
+                errs.append(f'gemme inconnue « {g} »'); continue
+            need = P.SUPPORT_TIER_LEVEL.get(int(info['tier'] or 1), 1)
+            if need > st['level']:
+                errs.append(f'« {g} » est de rang {info["tier"]} (disponible vers le niveau {need}), palier niveau {st["level"]}')
+    return errs
+
+
 def main():
     cfg_path, outdir = sys.argv[1], sys.argv[2]
     args = load(cfg_path); cfg = args[0]
@@ -127,6 +147,9 @@ def main():
             print(f'ATTENTION palier {k} : gemmes niv. {st["gemLevel"]} > max {lvl_max} au niv. {st["level"]}')
         if not any(s.get('main') for s in st['skills']):
             raise SystemExit(f'palier {k} : aucune compétence "main": true')
+        errs = check_supports(st)
+        if errs:
+            raise SystemExit(f'palier {k} ({st["title"]}) : ' + ' ; '.join(errs))
     os.makedirs(os.path.join(outdir, 'paliers'), exist_ok=True)
     full = build_xml(cfg, res, active=len(res))
     open(os.path.join(outdir, 'build-complet.xml'), 'w', encoding='utf-8').write(full)

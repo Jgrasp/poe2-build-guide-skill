@@ -155,7 +155,9 @@ footer{color:var(--mute);font-size:15px}
     <tr><td>Forme démoniaque</td><td>+3 % de dégâts des sorts <i>more</i> par Flamme démoniaque, 10 maximum, +12 à 25 % de vitesse d'incantation</td><td>+30 % de dégâts en continu</td></tr>
     <tr><td>Perte de Vie de la Flamme démoniaque</td><td>0,8 PV/s par charge au niveau 1 → 18,5 PV/s par charge au niveau 20</td><td>185 PV/s à compenser en endgame, par de la régénération fixe</td></tr>
     <tr><td>Fin de la forme</td><td>À 1 PV, si tu utilises une compétence qui n'est pas un sort, ou si tu la réactives. Récupération de 15 s</td><td>Elle ne tue pas. Il faut au moins 2 PV, donc pas d'Inoculation du Chaos</td></tr>
-    <tr><td>Explosion calamiteuse</td><td>Fait exploser les malédictions. +200 % <i>more</i> et +100 % de zone après la mi-durée</td><td>PoB ne compte pas ce bonus : le DPS réel est environ 3 fois celui affiché</td></tr>
+    <tr><td>Explosion calamiteuse</td><td>Fait exploser les malédictions. +200 % <i>more</i> et +100 % de zone après la mi-durée</td><td>PoB ne compte pas ce bonus. Le vrai DPS dépend du cycle malédiction → explosion : voir la rotation</td></tr>
+    <tr><td>Fatalité inexorable <span class="en">Imminent Doom</span></td><td>−60 % de durée des malédictions, et un Souffle funeste sans recharge quand une malédiction est retirée</td><td>La mi-durée arrive en 1,5 s au lieu de 5,8 s, et chaque Explosion calamiteuse déclenche aussi un Souffle funeste. PoB ne compte pas la réduction de durée</td></tr>
+    <tr><td>Gemmes de soutien</td><td>Chaque soutien ne peut servir qu'une fois sur tout le personnage. Les rangs 2 à 5 n'apparaissent que vers les niveaux 16, 33, 45 et 55</td><td>PoB ne vérifie ni l'un ni l'autre : les configurations du guide en tiennent compte</td></tr>
     <tr><td>Protection épaisse <span class="en">Heavy Buffer</span></td><td>+40 % de Bouclier d'énergie</td><td>Ne réduit plus la Vie (c'était le cas avant la 1.0)</td></tr>
     <tr><td>Cœur de Ming <span class="en">Ming's Heart</span></td><td>−20 % de Vie, −30 % de Bouclier d'énergie global</td><td>À éviter dans ce build</td></tr>
    </tbody>
@@ -169,8 +171,9 @@ footer{color:var(--mute);font-size:15px}
    <h2>Rotation</h2>
    <ol class="rot">
     <li><div><b>Entrer en Forme démoniaque</b> avant le combat. Les Flammes démoniaques montent à 10 en 10 secondes.</div></li>
-    <li><div><b>Packs</b> : Contagion sur un ennemi, Désespoir sur le groupe, puis Explosion calamiteuse. Les morts déclenchent Fatalité imminente, et Floraison calamiteuse propage la malédiction.</div></li>
-    <li><div><b>Boss</b> : Désespoir, Drain d'essence, attendre la mi-durée de la malédiction, Explosion calamiteuse, puis relancer Désespoir.</div></li>
+    <li><div><b>Packs</b> : Contagion sur un ennemi, Désespoir sur le groupe, puis Explosion calamiteuse sans attendre. Chaque malédiction retirée déclenche un Souffle funeste (Fatalité inexorable), et Floraison calamiteuse propage les malédictions aux voisins quand un ennemi meurt.</div></li>
+    <li><div><b>Boss</b>, un cycle d'environ 3 s : Désespoir → Drain d'essence pendant environ 2 s, le temps que <b>la moitié de la malédiction</b> s'écoule (≈1,5 s après son activation) → Explosion calamiteuse (×3,5 avec une gemme à 20 % de qualité) → recommencer. Garde Drain d'essence et Contagion actifs en permanence.</div></li>
+    <li><div>Pourquoi attendre : à l'endgame, ce cycle fait <b>≈50 000 DPS</b>, contre ≈38 500 en explosant tout de suite et ≈26 000 en ne lançant que Drain d'essence. Avec l'ancienne configuration (Écho de sortilèges, malédiction de 11,6 s), c'était ≈30 600.</div></li>
     <li><div><b>Jamais d'attaque</b> ni de compétence qui n'est pas un sort : ça annule la forme.</div></li>
     <li><div>À 1 PV, la forme s'arrête : recule pendant que le Bouclier d'énergie encaisse, puis relance-la.</div></li>
    </ol>
@@ -212,7 +215,8 @@ footer{color:var(--mute);font-size:15px}
     <li><b>Inoculation du Chaos</b> : la Forme démoniaque demande au moins 2 PV.</li>
     <li><b>Maîtrise des Ténèbres</b> trop tôt : la forme s'arrête en boucle.</li>
     <li><b>Nœuds de Beidat</b> sans grosse réserve de Bouclier d'énergie : en Vie basse, c'est ta seule vraie réserve.</li>
-    <li><b>Mana</b> : Explosion calamiteuse avec Écho de sortilèges coûte cher. Prends une flasque de Mana, ou retire Écho de sortilèges.</li>
+    <li><b>Écho de sortilèges</b> sur Explosion calamiteuse : la première explosion retire la malédiction, donc l'écho ne fait rien sur un boss, et il ralentit l'incantation de 30 %.</li>
+    <li><b>Deux fois la même gemme de soutien</b> : le jeu l'interdit, même sur deux compétences différentes.</li>
    </ul>
   </div>
   <div id="ameliorer">
@@ -222,6 +226,8 @@ footer{color:var(--mute);font-size:15px}
     <li>Régénération nette en forme : +40 PV/s ou plus, pour la marge.</li>
     <li>Bouclier d'énergie au-delà de 7 000, puis 9 000.</li>
     <li>Baguette +4 ou +5 aux gemmes de sorts de chaos.</li>
+    <li><b>20 % de qualité sur Explosion calamiteuse</b> : chaque point de qualité ajoute 2,5 % au bonus de mi-durée, donc ×3,5 au lieu de ×3 (+17 % sur l'explosion).</li>
+    <li>Emplacements de joyau avec les points d'après le niveau 90.</li>
     <li>Gemmes niveau 21+, puis corrompues.</li>
     <li>Tester Maîtrise des Ténèbres ou Reverie dans PoB avant de changer quoi que ce soit.</li>
    </ol>
@@ -232,7 +238,7 @@ footer{color:var(--mute);font-size:15px}
 <section class="band" id="pob">
  <div class="wrap">
   <h2>Code PoB complet (7 sets)</h2>
-  <p>Dans PoB : Import/Export → coller le code. Les nœuds d'attribut sont déjà réglés en Intelligence (un en Dextérité, pour Toucher flétrissant). L'équipement est modélisé par un bloc de mods personnalisés « Equipement cible » : remplace-le par tes vrais objets au fur et à mesure.</p>
+  <p>Dans PoB : Import/Export → coller le code. Les nœuds d'attribut sont déjà réglés en Intelligence (un en Dextérité pour Toucher flétrissant, un en Force pour Durée écourtée II). L'équipement est modélisé par un bloc de mods personnalisés « Equipement cible » : remplace-le par tes vrais objets au fur et à mesure.</p>
   <p><button class="copy" id="copyBtn" type="button">Copier le code</button> <span id="copyMsg" style="margin-left:10px;color:var(--mute)"></span></p>
   <pre id="code">%%CODE%%</pre>
  </div>
@@ -240,7 +246,7 @@ footer{color:var(--mute);font-size:15px}
 
 <footer class="band alt">
  <div class="wrap">
-  <p><b>Limites.</b> Les DPS d'Explosion calamiteuse affichés par PoB sont environ 3 fois en dessous du réel (le bonus de mi-durée n'est pas modélisé). Les points de quête par acte sont estimés. L'équipement est modélisé en mods personnalisés, parce que les outils d'objets du MCP plantent avec PoB 0.26. Les épreuves d'ascension sont placées d'après les guides, pas d'après un test en jeu.</p>
+  <p><b>Limites.</b> PoB ne modélise ni le bonus de mi-durée d'Explosion calamiteuse, ni la réduction de durée de Fatalité inexorable : les « DPS réels » du guide viennent d'un calcul du cycle complet sur un boss, à partir des valeurs de PoB (dégâts par coup, vitesses, délai et durée de la malédiction, Souffle funeste, Drain d'essence et Contagion). La qualité d'Explosion calamiteuse est comptée à 0 % jusqu'au palier 5, 10 % au palier 6, 20 % au palier 7. Les points de quête par acte sont estimés. L'équipement est modélisé en mods personnalisés, parce que les outils d'objets du MCP plantent avec PoB 0.26. Les épreuves d'ascension sont placées d'après les guides, pas d'après un test en jeu.</p>
   <p>Noms français et icônes : <a href="https://poe2db.tw/fr/">poe2db.tw (fr)</a>. Données de jeu : PoB PoE2 0.26.0. Guides : <a href="https://conquestcapped.com/guides/path-of-exile-2/demon-form-infernalist-build/">Conquest Capped (1.0)</a> · <a href="https://poeatlasplanner.com/poe2/builds/demon-form-infernalist">PoE Atlas Planner (1.0)</a> · <a href="https://luxthos.com/guides/path-of-exile-2/builds/infernalist-leveling-guide">Luxthos (1.0)</a>. Guide généré le 15/12/2026.</p>
  </div>
 </footer>
@@ -252,7 +258,7 @@ footer{color:var(--mute);font-size:15px}
 const G={
  essence_drain:["Drain d'essence","Essence Drain"],contagion:["Contagion","Contagion"],unearth:["Exhumation","Unearth"],
  controlled_destruction:["Destruction maîtrisée","Controlled Destruction"],withering_touch:["Toucher flétrissant","Withering Touch"],
- swift_affliction:["Affliction fulgurante","Swift Affliction"],magnified_area:["Zone agrandie I","Magnified Area I"],rapid_casting:["Incantation rapide I","Rapid Casting I"],
+ swift_affliction:["Affliction fulgurante","Swift Affliction"],imminent_doom:["Fatalité inexorable","Imminent Doom"],considered_casting:["Incantation réfléchie","Considered Casting"],concentrated_area:["Zone concentrée","Concentrated Area"],compressed_duration:["Durée écourtée","Compressed Duration"],acrimony:["Acrimonie","Acrimony"],magnified_area:["Zone agrandie I","Magnified Area I"],rapid_casting:["Incantation rapide I","Rapid Casting I"],
  enfeeble:["Affaiblissement","Enfeeble"],focused_curse:["Malédiction focalisée","Focused Curse"],vitality:["Vitalité","Vitality"],
  chaos_mastery:["Maîtrise du chaos","Chaos Mastery"],despair:["Désespoir","Despair"],dark_effigy:["Sombre effigie","Dark Effigy"],
  hexblast:["Explosion calamiteuse","Hexblast"],spell_echo:["Écho de sortilèges","Spell Echo"],impending_doom:["Fatalité imminente","Impending Doom"],
@@ -263,58 +269,58 @@ const G={
 const gem=(k,cls)=>{const[id,suf]=k.split(':');const g=G[id];const s=suf?' '+suf:'';
  return `<span class="gem ${cls}"><img src="icones/${id}.webp" alt="" loading="lazy"><span><b>${g[0]}${s}</b><i>${g[1]}${s}</i></span></span>`};
 const grp=(role,a)=>`<div class="grp"><div class="role">${role}</div><div class="chain">${gem(a[0],'act')}${a.slice(1).map(x=>'<span class="plus">+</span>'+gem(x,'sm')).join('')}</div></div>`;
-const P={"Raw Power":"Puissance brute","Practiced Signs":"Signes expérimentés","Principal Infusion":"Infusion principale","Pure Energy":"Énergie à l'état pur","Dampening Shield":"Bouclier atténuant","Lingering Horror":"Horreur persistante","Potent Incantation":"Incantation percutante","Spiral into Insanity":"Sombrer dans la folie","Insightfulness":"Perspicacité","Sanguimantic Rituals":"Rituels sanguimantiques","Melding":"Fusion","Void":"Néant","Zone of Control":"Zone de contrôle","Heavy Buffer":"Protection épaisse","Dark Entries":"Entrées sombres","Master of Hexes":"Maître des Calamités","Impending Doom":"Fatalité imminente","Pure Chaos":"Chaos pur","Final Barrage":"Barrage final"};
-const END=[["Principal",["hexblast","controlled_destruction","chaos_mastery","spell_echo","withering_touch"]],["Malédiction",["despair","heightened_curse","focused_curse","impending_doom"]],["Nettoyage",["contagion","swift_affliction:II","hex_bloom"]],["DoT sur les boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura",["withering_presence","vitality:II"]],["Forme (donnée par l'ascendance)",["demon_form"]]];
+const P={"Raw Destruction":"Destruction brutale","Practiced Signs":"Signes expérimentés","Entropy":"Désordre","Pure Energy":"Énergie à l'état pur","Dampening Shield":"Bouclier atténuant","Lingering Horror":"Horreur persistante","Potent Incantation":"Incantation percutante","Spiral into Insanity":"Sombrer dans la folie","Insightfulness":"Perspicacité","Sanguimantic Rituals":"Rituels sanguimantiques","Melding":"Fusion","Void":"Néant","Zone of Control":"Zone de contrôle","Heavy Buffer":"Protection épaisse","Dark Entries":"Entrées sombres","Master of Hexes":"Maître des Calamités","Impending Doom":"Fatalité imminente","Pure Chaos":"Chaos pur","Final Barrage":"Barrage final"};
+const END=[["Principal",["hexblast","controlled_destruction","considered_casting","concentrated_area","chaos_mastery"]],["Malédiction",["despair","imminent_doom","focused_curse","compressed_duration:II"]],["Nettoyage",["contagion","hex_bloom","acrimony"]],["DoT sur les boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura",["withering_presence","vitality:II"]],["Forme (donnée par l'ascendance)",["demon_form"]]];
 const S=[
  {n:"Palier 1",lv:"Acte 1 · niv. 1-14",pts:14,asc:"—",regen:null,
-  tree:["Raw Power","Practiced Signs","Principal Infusion","Pure Energy","Dampening Shield"],
+  tree:["Raw Destruction","Practiced Signs","Entropy","Pure Energy","Dampening Shield"],
   gems:[["Boss — gemme sur Le Roi de la Rouille",["essence_drain","controlled_destruction","withering_touch"]],["Packs — gemme de Renly",["contagion","swift_affliction:I","magnified_area"]],["Squelettes en protection — plage du début",["unearth","rapid_casting"]]],
   items:["Baguette avec « +X au niveau des gemmes de sorts de chaos » (la Baguette flétrie du départ suffit)","Résistance au froid pour le boss de fin d'acte","Premières Vies sur l'équipement, suffixes « du Lézard » ou « du Plathelminthe »"],
   gear:"+1 sorts de chaos · 20 % dégâts des sorts · +60 Vie · 5 PV/s · +15 % résistances",
-  k:[["292","Vie"],["63","Bouclier d'énergie"],["15 %","résistances"],["78","DPS"]],
-  dec:"Dans le MCP ou PoB, Puissance brute (Raw Power) peut apparaître sous le nom « Raw Destruction », et Infusion principale (Principal Infusion) sous le nom « Entropy »."},
- {n:"Palier 2",lv:"Acte 2 · niv. 14-25",pts:27,asc:"Possession démoniaque",regen:-6.4,
+  k:[["302","Vie"],["63","Bouclier d'énergie"],["15 %","résistances"],["78","DPS"]],
+  dec:"Destruction brutale et Désordre sont des nœuds propres à la Sorcière : une autre classe aurait Puissance brute et Infusion principale au même endroit. Le 2e nœud d'attribut va en Force (pour Durée écourtée II, plus tard)."},
+ {n:"Palier 2",lv:"Acte 2 · niv. 14-25",pts:27,asc:"Possession démoniaque",regen:-6.3,
   tree:["Lingering Horror","Potent Incantation"],
   gems:[["Boss",["essence_drain","controlled_destruction","withering_touch"]],["Packs",["contagion","swift_affliction:I","magnified_area"]],["Malédiction défensive",["enfeeble","focused_curse"]],["Aura — Présence flétrissante à Freyépine",["withering_presence","vitality:I"]],["Forme",["demon_form"]]],
   items:["Résistance à la foudre pour l'acte 2","Régénération de Vie fixe sur 2 à 3 pièces (« de l'Hydre » dès le niveau 26)"],
   gear:"+1 sorts de chaos · 40 % dégâts des sorts · +100 Bouclier d'énergie · +150 Vie · 15 PV/s · +30 % résistances",
-  k:[["525","Vie"],["174","Bouclier d'énergie"],["297","DPS"],["−6,4","PV/s en forme"]],
+  k:[["536","Vie"],["174","Bouclier d'énergie"],["297","DPS"],["−6,3","PV/s en forme"]],
   dec:"Forme démoniaque en burst seulement (packs denses, boss). S'il manque de l'Esprit, retire Vitalité I en premier."},
- {n:"Palier 3",lv:"Acte 3 · niv. 25-35",pts:39,asc:"+ Chair altérée",regen:2.8,
+ {n:"Palier 3",lv:"Acte 3 · niv. 25-35",pts:39,asc:"+ Chair altérée",regen:2.9,
   tree:["Spiral into Insanity","Insightfulness"],
-  gems:[["Boss",["essence_drain","controlled_destruction","withering_touch","chaos_mastery"]],["Packs",["contagion","swift_affliction:II","magnified_area"]],["Malédiction (niv. 31, remplace Affaiblissement)",["despair","focused_curse"]],["Boss (niv. 31)",["dark_effigy","controlled_destruction"]],["Aura",["withering_presence","vitality:I"]]],
+  gems:[["Boss",["essence_drain","withering_touch","swift_affliction:I","rapid_casting"]],["Packs",["contagion","magnified_area","acrimony"]],["Malédiction (niv. 31, remplace Affaiblissement)",["despair","focused_curse"]],["Boss (niv. 31) — Destruction maîtrisée passe ici",["dark_effigy","controlled_destruction"]],["Aura",["withering_presence","vitality:I"]]],
   items:["Baguette +2 sorts de chaos, Focus avec Bouclier d'énergie","Armures à base de Bouclier d'énergie (Intelligence)","Suffixe « du Troll » (niveau 35, 9 à 13 PV/s)"],
   gear:"+2 sorts de chaos · 60 % dégâts des sorts · 10 % vitesse d'incantation · +300 Bouclier d'énergie · +250 Vie · 30 PV/s · +45 % résistances",
-  k:[["778","Vie"],["716","Bouclier d'énergie"],["971","DPS"],["+2,8","PV/s en forme"]],
-  dec:"La Forme démoniaque devient permanente à partir d'ici."},
+  k:[["788","Vie"],["716","Bouclier d'énergie"],["762 + 865","DPS (coups + DoT)"],["+2,9","PV/s en forme"]],
+  dec:"La Forme démoniaque devient permanente à partir d'ici. Maîtrise du chaos (rang 5) n'est pas encore disponible : elle arrive vers le niveau 55."},
  {n:"Palier 4",lv:"Acte 4 · niv. 35-45",pts:52,asc:"—",regen:25.8,
   tree:["Sanguimantic Rituals","Melding"],
-  gems:[["Principal (niv. 41)",["hexblast","controlled_destruction","chaos_mastery","spell_echo"]],["Malédiction",["despair","focused_curse","impending_doom"]],["Nettoyage",["contagion","swift_affliction:II","hex_bloom"]],["DoT boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura",["withering_presence","vitality:I"]]],
+  gems:[["Principal (niv. 41)",["hexblast","controlled_destruction","considered_casting","concentrated_area"]],["Malédiction",["despair","imminent_doom","compressed_duration:II"]],["Nettoyage",["contagion","hex_bloom","acrimony"]],["DoT boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura",["withering_presence","vitality:I"]]],
   items:["Flasque de Mana et régénération de Mana","Récompense de quête de l'acte 4 : +30 % de récupération de Vie des flasques"],
   gear:"+2 sorts de chaos · 70 % dégâts des sorts · 12 % vitesse d'incantation · +500 Bouclier d'énergie · +300 Vie · 45 PV/s · +60 % résistances",
-  k:[["961","Vie"],["1 459","Bouclier d'énergie"],["≈4 600","DPS réel"],["+25,8","PV/s en forme"]],
-  dec:"Explosion calamiteuse coûte 56 Mana/s pour 21 de régénération : si tu manques de Mana, retire Écho de sortilèges. PoB affiche 1 553 DPS (bonus de mi-durée non compté)."},
- {n:"Palier 5",lv:"Actes 5-6 · niv. 45-60",pts:68,asc:"—",regen:51.9,
+  k:[["972","Vie"],["1 459","Bouclier d'énergie"],["≈3 800","DPS réel (boss)"],["+25,8","PV/s en forme"]],
+  dec:"Rotation boss dès maintenant : Désespoir, Drain d'essence jusqu'à la mi-durée, Explosion calamiteuse. Une explosion toutes les 4,5 s coûte peu de Mana. Ici, Durée écourtée II vaut mieux que Malédiction focalisée : elle raccourcit le cycle de 0,8 s, contre 0,4 s."},
+ {n:"Palier 5",lv:"Actes 5-6 · niv. 45-60",pts:68,asc:"—",regen:52.2,
   tree:["Void","Zone of Control","Heavy Buffer"],
-  gems:[["Principal (5 supports)",["hexblast","controlled_destruction","chaos_mastery","spell_echo","withering_touch"]],["Malédiction",["despair","focused_curse","impending_doom","heightened_curse"]],["Nettoyage",["contagion","swift_affliction:II","hex_bloom"]],["DoT boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura (Vitalité II remplace Vitalité I)",["withering_presence","vitality:II"]]],
+  gems:[["Principal (5 supports, Maîtrise du chaos vers le niv. 55)",["hexblast","controlled_destruction","considered_casting","concentrated_area","chaos_mastery"]],["Malédiction",["despair","imminent_doom","focused_curse","compressed_duration:II"]],["Nettoyage",["contagion","hex_bloom","acrimony"]],["DoT boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura (Vitalité II remplace Vitalité I)",["withering_presence","vitality:II"]]],
   items:["« de la Convalescence » (niv. 47, 13 à 18 PV/s) partout, puis « de la Récupération » (niv. 58, sauf anneaux)","Résistances au cap : pénalité de −50 % à la fin de l'acte 6"],
   gear:"+3 sorts de chaos · 80 % dégâts des sorts · 15 % vitesse d'incantation · +800 Bouclier d'énergie · +350 Vie · 70 PV/s · +90 % résistances · +60 Intelligence",
-  k:[["1 210","Vie"],["3 127","Bouclier d'énergie"],["≈9 400","DPS réel"],["+51,9","PV/s en forme"]],
+  k:[["1 220","Vie"],["3 127","Bouclier d'énergie"],["≈9 600","DPS réel (boss)"],["+52,2","PV/s en forme"]],
   dec:"Avec cet équipement, PoB donne 50 % de résistances : monte-les à 75 % avant les cartes."},
- {n:"Palier 6",lv:"Cartes · niv. 60-80",pts:86,asc:"+ Main de Beidat",regen:53.9,
+ {n:"Palier 6",lv:"Cartes · niv. 60-80",pts:86,asc:"+ Main de Beidat",regen:54.3,
   tree:["Dark Entries","Master of Hexes"],
   gems:"end",
   items:["« de la Résurgence » (niv. 68, 23 à 29 PV/s : armure, ceinture, amulette)","Résistance au chaos à 20 % ou plus","+Esprit sur l'amulette ou l'armure"],
   gear:"+3 sorts de chaos · 90 % dégâts des sorts · 18 % vitesse d'incantation · +1 200 Bouclier d'énergie · +350 Vie · 110 PV/s · résistances au cap · 20 % chaos · +30 Esprit · +100 Intelligence",
-  k:[["1 443","Vie"],["5 365","Bouclier d'énergie"],["≈20 000","DPS réel"],["+53,9","PV/s en forme"]],
+  k:[["1 454","Vie"],["5 369","Bouclier d'énergie"],["≈22 700","DPS réel (boss)"],["+54,3","PV/s en forme"]],
   dec:"Résistances à 75/75/75 dans PoB à ce stade."},
- {n:"Palier 7",lv:"Endgame · niv. 90",pts:110,asc:"+ Regard de Beidat",regen:43.4,
+ {n:"Palier 7",lv:"Endgame · niv. 90",pts:110,asc:"+ Regard de Beidat",regen:43.9,
   tree:["Impending Doom","Pure Chaos","Final Barrage"],
   gems:"end",
   items:["« de l'Immortalité » / « du Phénix » sur l'armure et l'amulette","Chaos à 35 %, Esprit +40, Intelligence +120"],
   gear:"+3 sorts de chaos · 90 % dégâts des sorts · 20 % vitesse d'incantation · +1 600 Bouclier d'énergie · +350 Vie · 140 PV/s · résistances au cap · 35 % chaos · +40 Esprit · +120 Intelligence",
-  k:[["7 025","Bouclier d'énergie"],["573 / 1 687","Vie libre / max"],["≈47 000","DPS réel"],["+43,4","PV/s en forme"]],
-  dec:"34 % de Vie non réservée, donc Vie basse permanente (Barrage final actif). Plus gros coup encaissable : 8 561 physique, 30 392 feu, 6 285 chaos."}
+  k:[["7 033","Bouclier d'énergie"],["577 / 1 699","Vie libre / max"],["≈50 000","DPS réel (boss)"],["+43,9","PV/s en forme"]],
+  dec:"34 % de Vie non réservée, donc Vie basse permanente (Barrage final actif). Plus gros coup encaissable : 8 574 physique, 30 440 feu, 6 298 chaos. Après le niveau 90 : les 4 premiers points vont dans deux emplacements de joyau (1 point, puis 3), avec des Saphirs rares (Bouclier d'énergie %, dégâts de chaos ou des sorts, vitesse d'incantation, régénération de Mana) : environ +7 % de Bouclier d'énergie et +6 % de dégâts."}
 ];
 const track=document.getElementById('track'),stage=document.getElementById('stage');
 track.innerHTML=S.map((s,i)=>`<button class="step" role="tab" id="t${i+1}" aria-selected="false" type="button"><b>${s.n}</b><span>${s.lv}</span></button>`).join('');

@@ -32,6 +32,11 @@ GEM_LEVEL_REQ = {1: 1, 2: 3, 3: 6, 4: 10, 5: 14, 6: 18, 7: 22, 8: 26, 9: 31, 10:
                  13: 52, 14: 58, 15: 64, 16: 66, 17: 72, 18: 78, 19: 84, 20: 90}
 
 
+# rang (Tier) d'une gemme de soutien -> niveau de zone approximatif où les gemmes de soutien brutes de ce rang tombent
+# (poe2wiki « Uncut gem », jeu 1.0 : rang 2 ~16, 3 ~33, 4 ~45, 5 ~55). À revérifier si le jeu change.
+SUPPORT_TIER_LEVEL = {1: 1, 2: 16, 3: 33, 4: 45, 5: 55}
+
+
 def max_gem_level(char_level):
     return max(g for g, req in GEM_LEVEL_REQ.items() if req <= char_level)
 
@@ -45,8 +50,21 @@ def _block(t, name):
             if depth == 0: return t[i:j + 1]
 
 
+CLASS = None  # classe du perso (ex. 'Witch') : les nœuds « isSwitchable » prennent sa variante
+
+
+def set_class(cls):
+    """À appeler avant tree() : sans ça, les nœuds qui changent selon la classe gardent leur version générique."""
+    global CLASS
+    CLASS = cls
+
+
+def tree(version='1_0', cls=None):
+    return _tree(version, cls or CLASS)
+
+
 @functools.lru_cache(None)
-def tree(version='1_0'):
+def _tree(version, cls):
     """id -> dict(x, y, c=[(id, orbit)], n=nom, t=type, a=ascendance, s=[stats], start=bool).
     Types : k keystone, n notable, j joyau, s départ de classe, m petit nœud.
     Positions calculées comme PassiveTree.lua:ProcessNode."""
@@ -72,12 +90,21 @@ def tree(version='1_0'):
         cb = b.split('\n\t\t\tconnections=')[1].split('\n\t\t\t}')[0] if '\n\t\t\tconnections=' in b else ''
         typ = ('k' if 'isKeystone=true' in b else 'n' if 'isNotable=true' in b else
                'j' if 'isJewelSocket=true' in b else 's' if 'classesStart' in b else 'm')
+        name = (re.search(r'\n\t\t\tname="([^"]*)"', b) or [0, ''])[1]
+        stats = re.findall(r'\[\d+\]="([^"]*)"', b.split('\n\t\t\tstats=')[1]) if '\n\t\t\tstats=' in b else []
+        sw = None
+        if cls and '\n\t\t\toptions={' in b:
+            ob = re.search(r'\n\t\t\t\t' + re.escape(cls) + r'=\{(.*?)\n\t\t\t\t\}', b, re.S)
+            if ob:  # nœud qui change selon la classe (ex. Principal Infusion -> Entropy pour la Sorcière)
+                sw = name
+                name = re.search(r'name="([^"]*)"', ob.group(1)).group(1)
+                stats = re.findall(r'\[\d+\]="([^"]*)"', ob.group(1).split('stats=')[1]) if 'stats=' in ob.group(1) else []
         N[nid] = dict(
             x=round(gx + math.sin(a) * r), y=round(gy - math.cos(a) * r),
             c=[(int(i), int(ob)) for i, ob in re.findall(r'id=(\d+),\s*orbit=(-?\d+)', cb)],
-            n=(re.search(r'\n\t\t\tname="([^"]*)"', b) or [0, ''])[1], t=typ,
+            n=name, t=typ, sw=sw,
             a=(re.search(r'ascendancyName="([^"]*)"', b) or [0, None])[1],
-            s=re.findall(r'\[\d+\]="([^"]*)"', b.split('\n\t\t\tstats=')[1]) if '\n\t\t\tstats=' in b else [],
+            s=stats,
             ascstart='isAscendancyStart=true' in b)
     return N, radii
 
@@ -97,12 +124,12 @@ def adjacency(version='1_0'):
 
 
 def node_id(name_or_id, asc=None, version='1_0'):
-    """Résout un nom de nœud (noms du JEU 1.0 de tree.lua, ex. 'Raw Power') ou un id.
-    Attention : le MCP pob peut afficher d'autres noms (ex. 'Raw Destruction' = Raw Power)."""
+    """Résout un nom de nœud ou un id. Accepte le nom générique (ex. 'Raw Power') et le nom propre à la
+    classe fixée par set_class (ex. 'Raw Destruction' pour la Sorcière) : c'est ce dernier qui est affiché en jeu."""
     if isinstance(name_or_id, int) or str(name_or_id).isdigit():
         return int(name_or_id)
     N = tree(version)[0]
-    r = [i for i, n in N.items() if n['n'] == name_or_id and (n['a'] == asc if asc else not n['a'])]
+    r = [i for i, n in N.items() if name_or_id in (n['n'], n['sw']) and (n['a'] == asc if asc else not n['a'])]
     if not r:
         raise KeyError(f'nœud introuvable : {name_or_id!r} (asc={asc})')
     big = [i for i in r if N[i]['t'] in 'nk']

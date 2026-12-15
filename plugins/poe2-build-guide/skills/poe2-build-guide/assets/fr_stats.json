@@ -18,10 +18,11 @@
   "WITCH": "Sorcière (départ)",
   "Life Regeneration Rate": "Taux de régénération de Vie",
   "Life": "Vie",
-  "Infernalist": "Infernaliste (départ)"
+  "Infernalist": "Infernaliste (départ)",
+  "Spell and Minion Damage": "Dégâts des sorts et des créatures"
  },
  "stats": {
-  "+5 to any Attribute": "+5 à n'importe quel Attribut (réglé sur Intelligence)",
+  "+5 to any Attribute": "+5 à n'importe quel Attribut (Intelligence par défaut ; voir le code PoB pour la Force et la Dextérité)",
   "5% increased Life Regeneration rate": "5% d'Augmentation du Taux de Régénération de Vie",
   "10% increased effect of Arcane Surge on you": "10% d'Augmentation de l'Effet d'Éruption arcanique sur vous",
   "15% increased maximum Energy Shield": "15% d'Augmentation du Bouclier d'énergie maximal",
@@ -43,6 +44,9 @@
   "3% increased Curse Magnitudes": "Les Malédictions ont 3% d'Augmentation d'Amplitude",
   "10% faster Curse Activation": "Activation des Malédictions 10% plus rapide",
   "10% increased Life Regeneration rate": "10% d'Augmentation du Taux de Régénération de Vie",
-  "3% increased maximum Life": "3% d'Augmentation de la Vie maximale"
+  "3% increased maximum Life": "3% d'Augmentation de la Vie maximale",
+  "10% increased Chaos Damage": "10% d'Augmentation des Dégâts de Chaos",
+  "8% increased Spell Damage": "8% d'Augmentation des Dégâts des Sorts",
+  "Minions deal 8% increased Damage": "Les Créatures ont 8% d'Augmentation de Dégâts"
  }
 }

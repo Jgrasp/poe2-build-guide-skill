@@ -11,7 +11,6 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
 - `${CLAUDE_SKILL_DIR}/assets/guide-reference.html` : la page de référence, avec ses marqueurs (si le projet contient `builds/demon-form-hexblast/`, lire aussi son README et son `guide.src.html`) ;
 - `${CLAUDE_SKILL_DIR}/examples/demon-form-hexblast.json` : la config qui pilote tous les scripts.
 
-
 ## Ce que l'utilisateur veut (ses remarques, à respecter)
 
 1. **Le jeu est en français.** Partout, utiliser les noms officiels français : gemmes, passifs, ascendance, uniques, bases, affixes, zones, épreuves. Le nom anglais figure en petit, seulement pour chercher dans PoB, qui n'existe qu'en anglais. Source des noms : poe2db.tw/fr, jamais une traduction inventée. Le README contient un glossaire FR ↔ EN.
@@ -35,16 +34,25 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
 6. **Un impact chiffré pour chaque proposition** (règle du CLAUDE.md) : DPS, PV et BE, résistances (cap 75 %), et ce qu'on perd.
 7. **Ne jamais sauvegarder** (`build_save`) sans son accord explicite. Faire `snapshot_create` avant toute modification.
 8. Pour les captures headless, utiliser **Zen**, jamais Brave (`${CLAUDE_SKILL_DIR}/scripts/screenshot.py`).
+9. **Chercher le meilleur résultat soi-même**, sans copier les builds existants, et **n'omettre aucune possibilité** : emplacements de joyau (rares, uniques), toutes les gemmes de soutien compatibles, branches de notables, alternatives d'ascendance. Chaque option est chiffrée contre ce qu'elle coûte (points, emplacement de soutien, attributs).
+10. **Juger sur le vrai rythme de jeu, pas sur le chiffre de PoB.** Quand une compétence consomme quelque chose ou dépend d'une condition, reconstruire le cycle réel (étape 3 bis). L'utilisateur a repéré lui-même un « DPS réel » faux, multiplié par 3 sans tenir compte du cycle : ne pas reproduire ça.
 
 ## Déroulé
 
 0. **Cadrer** avec AskUserQuestion : variante du build, mode (trade ou SSF, softcore ou hardcore), format de sortie. Sur ce projet, la page web est attendue en plus du README.
 1. **État de PoB** : `pob_state`. PoB doit être lancé via le raccourci « Path of Building (PoE2) + Claude ». Voir aussi « Pièges rencontrés » plus bas.
-2. **Mécaniques 1.0 à vérifier dans les données de PoB**, pas dans les vieux guides : `%APPDATA%\Path of Building Community (PoE2)\Data` (Gems.lua, Skills/*.lua, ModItem.lua, TreeData/1_0/tree.lua). Noter ce que PoB ne modélise pas : par exemple le bonus de mi-durée d'Hexblast (DPS réel ≈ 3× l'affiché). Le dire dans le guide.
+2. **Mécaniques 1.0 à vérifier dans les données de PoB**, pas dans les vieux guides : `%APPDATA%\Path of Building Community (PoE2)\Data` (Gems.lua, Skills/*.lua, ModItem.lua, TreeData/1_0/tree.lua). Noter ce que PoB ne modélise pas, et le dire dans le guide. **Méthode** : pour chaque stat d'une gemme active ou de soutien (`Skills/act_*.lua`, `Skills/sup_*.lua`), chercher son nom dans `Data/SkillStatMap.lua` et dans le `statMap` de la gemme. Si on ne la trouve nulle part, PoB l'ignore. Exemples : `hexblast_damage_+%_final_while_curse_is_50%_expired` (bonus de mi-durée d'Hexblast) et `support_impending_doom_curse_duration_+%_final` (−60 % de durée d'Imminent Doom).
+   - Vérifier aussi les conditions réglables dans `Modules/ConfigOptions.lua`. Par exemple `multiplierCurseExpiredOnEnemy` = 50 active les nœuds « si 50 % de la durée de la malédiction est écoulée ». Les mettre dans le `config` des paliers concernés.
 3. **Arbre final** : le concevoir dans PoB (`tree_search`, `tree_path_to`, `tree_allocate`), puis lire la liste des nœuds (`tree_get`). Elle devient `endgameNodes` dans la config. Choisir les 4 notables d'ascendance (8 points).
+3 bis. **Optimiser sur la vraie métrique.**
+   - Définir comment le build joue réellement : contre un boss et contre des packs. Si le « TotalDPS » de PoB ne correspond pas à ce rythme (compétence qui consomme une malédiction ou des charges, temps d'attente, sort de remplissage), reconstruire le cycle à partir des valeurs de PoB. Exemple : `${CLAUDE_SKILL_DIR}/scripts/cycle_dps.py` (Hexblast : malédiction → attente de la mi-durée en lançant Essence Drain → détonation). Lire chaque valeur avec `main_skill_set` (groupe, `activeSkill`, `statSet`) puis `stats_get` : AverageHit, Speed, CurseDelay, Duration, TotalDotDPS.
+   - Passer en revue **toutes** les gemmes de soutien compatibles (`requireSkillTypes` dans `sup_*.lua`). Chercher en particulier celles qui changent le rythme (durée, délai, déclenchement), pas seulement les « more damage ».
+   - Mesurer chaque branche de l'arbre : retirer le notable (`build_simulate removeNodes`) et passer le résultat dans la métrique réelle. Ajouter les **emplacements de joyau** proches (coût en points, puis gain avec des joyaux rares plausibles, mesuré dans une variante importée).
+   - Présenter les options avec ce qu'on gagne et ce qu'on perd, et dire ce qui reste estimé.
 4. **Écrire la config** `builds/<nom>/config.json`, sur le modèle de `${CLAUDE_SKILL_DIR}/examples/demon-form-hexblast.json` :
-   - classe, ascendance, `classStart` (nom tree.lua en majuscules) ;
-   - `notablePriority` : ordre de leveling, noms du JEU 1.0 tels que dans tree.lua ;
+   - classe (`className`, qui fixe aussi la variante des nœuds propres à la classe), ascendance, `classStart` (nom tree.lua en majuscules) ;
+   - `notablePriority` : ordre de leveling, nom du nœud pour la classe (ex. « Raw Destruction ») ou nom générique (« Raw Power ») ;
+   - `attributes` : nœuds d'attribut en Dextérité ou en Force si un soutien le demande (Toucher flétrissant 10 Dex, Durée écourtée II 10 For…) ;
    - les paliers : `title`, `level`, `gemLevel`, `budget` de points, `asc`, `skills` avec un seul `"main": true`, `gear` en mods PoB anglais, `config` en Inputs PoB ;
    - `extraGems` et `extraNodes` : les éléments cités dans le texte, pour leur nom français ;
    - la section `gear` : emplacements, pages poe2db, bases, lignes ordonnées, `implicit_fr`, `focus` par palier.
@@ -77,8 +85,11 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
 - **Outils d'objets du MCP cassés avec PoB 0.26** (`item_parse` et `item_add` plantent avec « Extra argument passed to new() »). L'équipement cible est modélisé par un `<CustomModifierBlock title="Equipement cible" enabled="true">` dans chaque ConfigSet. L'ancien `<Input name="customMods">` n'est pas appliqué à l'import.
 - **Aucun outil de set dans le MCP** : on génère un XML multi-sets et on l'importe par code (`build_import`). Format du code : base64url(zlib(xml)).
 - **`mainSocketGroup`** = index du groupe principal dans la liste des compétences. Marquer `"main": true`.
-- **Nœuds d'attribut** : par défaut, PoB les met en Force. `AttributeOverride` règle le reste en Intelligence, avec N nœuds en Dextérité si une gemme le demande (`attributes` dans la config).
-- **Noms de nœuds** : tree.lua donne les noms 1.0 (Raw Power), le MCP peut en afficher d'autres (« Raw Destruction », « Entropy »). Dans la config, utiliser les noms tree.lua ou les ids.
+- **Nœuds d'attribut** : par défaut, PoB les met en Force. `AttributeOverride` règle le reste en Intelligence, avec N nœuds en Dextérité ou en Force si une gemme le demande (`attributes` dans la config). Vérifier avec `build_issues` (« Str requirement not met »).
+- **Nœuds propres à la classe** (`isSwitchable` + `options` dans tree.lua) : pour la Sorcière, Raw Power devient **Raw Destruction** et Principal Infusion devient **Entropy** (20 % de dégâts de chaos, 18 % de durée, au lieu de stats d'infusion élémentaire). Il y en a 23. `pob_data.set_class()` applique la variante : c'est elle qu'on voit en jeu, il faut donc afficher son nom FR et ses stats. Ne jamais juger un nœud sur sa version générique.
+- **Gemmes de soutien : une seule copie de chacune sur tout le personnage**, et chaque rang n'apparaît qu'à partir d'un niveau (rang 2 ≈ 16, 3 ≈ 33, 4 ≈ 45, 5 ≈ 55 : `pob_data.SUPPORT_TIER_LEVEL`). PoB ne vérifie ni l'un ni l'autre. `make_build.py` refuse une config qui enfreint ces règles.
+- **Le DPS de PoB n'est pas le DPS en jeu** pour une détonation : il suppose qu'on la spamme. Voir l'étape 3 bis.
+- **`build_simulate`** : `equip` échoue (« no items could be parsed ») et `config: {customMods}` est ignoré. Pour tester des joyaux ou objets, générer une variante XML et l'importer. `config_set` fonctionne, mais `build_import` remet la config du code : refaire `config_set` après chaque import.
 - **Niveau de gemme** : il est plafonné par le niveau du perso (`pob_data.GEM_LEVEL_REQ`, par exemple gemme 11 au niveau 41, 12 au niveau 46). `make_build.py` avertit en cas de dépassement.
 - **Budget de points** : un palier peut rester sous son budget si le notable suivant est trop loin. L'algorithme glouton prend le premier notable abordable, dans l'ordre de priorité.
 - **Pénalités de résistances** : −50 % en fin d'acte 6, à vérifier avec `build_issues act=6`.
@@ -123,9 +134,10 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
 - `${CLAUDE_SKILL_DIR}/scripts/gear_data.py` : `gear.json` et images des bases.
 - `${CLAUDE_SKILL_DIR}/scripts/assemble_page.py` : source à marqueurs → `guide.html`.
 - `${CLAUDE_SKILL_DIR}/scripts/screenshot.py` : capture headless avec Zen.
+- `${CLAUDE_SKILL_DIR}/scripts/cycle_dps.py` : DPS réel d'une rotation malédiction → détonation, à partir des valeurs de PoB (modèle à adapter au build).
 - `${CLAUDE_SKILL_DIR}/assets/guide-reference.html` : page de référence (le contenu Demon Form est à remplacer).
 - `${CLAUDE_SKILL_DIR}/assets/tree-viewer.*` et `${CLAUDE_SKILL_DIR}/assets/gear-viewer.*` : composants réutilisés tels quels.
 - `${CLAUDE_SKILL_DIR}/assets/fr_stats.json` : traductions FR partagées des petits nœuds.
 - `${CLAUDE_SKILL_DIR}/examples/demon-form-hexblast.json` : config complète d'exemple.
 
-Le pipeline a été validé : sur l'exemple, `make_build.py` redonne un XML identique au build publié, et `assemble_page.py` régénère la même page.
+Le pipeline a été validé sur l'exemple : `make_build.py` et `assemble_page.py` régénèrent le build et la page publiés.

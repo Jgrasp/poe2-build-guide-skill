@@ -154,6 +154,7 @@ footer{color:var(--mute);font-size:15px}
    <tbody>
     <tr><td>Forme démoniaque</td><td>+3 % de dégâts des sorts <i>more</i> par Flamme démoniaque, 10 maximum, +12 à 25 % de vitesse d'incantation</td><td>+30 % de dégâts en continu</td></tr>
     <tr><td>Perte de Vie de la Flamme démoniaque</td><td>0,8 PV/s par charge au niveau 1 → 18,5 PV/s par charge au niveau 20</td><td>185 PV/s à compenser en endgame, par de la régénération fixe</td></tr>
+    <tr><td>PV maximum</td><td>La perte est fixe par charge depuis la 0.2.0 (avril 2025). En 0.1, elle valait 0,5 % de la Vie max par charge, sans limite</td><td>Le vieux conseil « le moins de PV possible » ne vaut plus. Plus de PV = plus de régénération en %, de Bouclier d'énergie et de Mana via les Beidat</td></tr>
     <tr><td>Fin de la forme</td><td>À 1 PV, si tu utilises une compétence qui n'est pas un sort, ou si tu la réactives. Récupération de 15 s</td><td>Elle ne tue pas. Il faut au moins 2 PV, donc pas d'Inoculation du Chaos</td></tr>
     <tr><td>Explosion calamiteuse</td><td>Fait exploser les malédictions. +200 % <i>more</i> et +100 % de zone après la mi-durée</td><td>PoB ne compte pas ce bonus. Le vrai DPS dépend du cycle malédiction → explosion : voir la rotation</td></tr>
     <tr><td>Fatalité inexorable <span class="en">Imminent Doom</span></td><td>−60 % de durée des malédictions, et un Souffle funeste sans recharge quand une malédiction est retirée</td><td>La mi-durée arrive en 1,5 s au lieu de 5,8 s, et chaque Explosion calamiteuse déclenche aussi un Souffle funeste. PoB ne compte pas la réduction de durée</td></tr>
@@ -213,6 +214,7 @@ footer{color:var(--mute);font-size:15px}
    <ul>
     <li><b>Horizon des événements</b> <span class="en">(Event Horizon)</span> : tu perds 3 % de Vie et de Bouclier d'énergie à chaque sort de chaos. Incompatible avec la Forme démoniaque.</li>
     <li><b>Inoculation du Chaos</b> : la Forme démoniaque demande au moins 2 PV.</li>
+    <li><b>Chercher une Vie max minuscule</b> : c'était vrai en 0.1. Depuis la 0.2.0, la perte de Vie est fixe et plafonnée à 10 charges : moins de PV ne rapporte rien et affaiblit la régénération. Prends l'<b>Essence de Candlemass</b> (acte 1, +20 PV).</li>
     <li><b>Maîtrise des Ténèbres</b> trop tôt : la forme s'arrête en boucle.</li>
     <li><b>Nœuds de Beidat</b> sans grosse réserve de Bouclier d'énergie : en Vie basse, c'est ta seule vraie réserve.</li>
     <li><b>Écho de sortilèges</b> sur Explosion calamiteuse : la première explosion retire la malédiction, donc l'écho ne fait rien sur un boss, et il ralentit l'incantation de 30 %.</li>
@@ -275,7 +277,7 @@ const S=[
  {n:"Palier 1",lv:"Acte 1 · niv. 1-14",pts:14,asc:"—",regen:null,
   tree:["Raw Destruction","Practiced Signs","Entropy","Pure Energy","Dampening Shield"],
   gems:[["Boss — gemme sur Le Roi de la Rouille",["essence_drain","controlled_destruction","withering_touch"]],["Packs — gemme de Renly",["contagion","swift_affliction:I","magnified_area"]],["Squelettes en protection — plage du début",["unearth","rapid_casting"]]],
-  items:["Baguette avec « +X au niveau des gemmes de sorts de chaos » (la Baguette flétrie du départ suffit)","Résistance au froid pour le boss de fin d'acte","Premières Vies sur l'équipement, suffixes « du Lézard » ou « du Plathelminthe »"],
+  items:["Baguette avec « +X au niveau des gemmes de sorts de chaos » (la Baguette flétrie du départ suffit)","Résistance au froid pour le boss de fin d'acte","Premières Vies sur l'équipement, suffixes « du Lézard » ou « du Plathelminthe »","Tuer Candlemass (boss optionnel du Manoir d'Ogham) et consommer son Essence : +20 Vie max, bon pour le build"],
   gear:"+1 sorts de chaos · 20 % dégâts des sorts · +60 Vie · 5 PV/s · +15 % résistances",
   k:[["302","Vie"],["63","Bouclier d'énergie"],["15 %","résistances"],["78","DPS"]],
   dec:"Destruction brutale et Désordre sont des nœuds propres à la Sorcière : une autre classe aurait Puissance brute et Infusion principale au même endroit. Le 2e nœud d'attribut va en Force (pour Durée écourtée II, plus tard)."},

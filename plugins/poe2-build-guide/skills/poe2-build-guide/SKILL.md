@@ -83,6 +83,8 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
 
 ## Pièges rencontrés (et parades)
 
+- **Conseils de vieux guides** (« le moins de PV possible », etc.) : la mécanique a pu changer depuis. Vérifier la stat actuelle dans `Data/Skills/*.lua` de PoB et l'historique des versions (poe2wiki), et le dire dans le guide quand un mythe circule. Exemple : la perte de Vie de la Forme démoniaque valait 0,5 % de la Vie max par cumul en 0.1, elle est fixe depuis la 0.2.0.
+
 - **Outils d'objets du MCP cassés avec PoB 0.26** (`item_parse` et `item_add` plantent avec « Extra argument passed to new() »). L'équipement cible est modélisé par un `<CustomModifierBlock title="Equipement cible" enabled="true">` dans chaque ConfigSet. L'ancien `<Input name="customMods">` n'est pas appliqué à l'import.
 - **Aucun outil de set dans le MCP** : on génère un XML multi-sets et on l'importe par code (`build_import`). Format du code : base64url(zlib(xml)).
 - **`mainSocketGroup`** = index du groupe principal dans la liste des compétences. Marquer `"main": true`.

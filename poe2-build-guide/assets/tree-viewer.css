@@ -1,0 +1,37 @@
+.treeBox{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.treeHead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.treeHead h3{margin:0;color:var(--ember)}
+.tLegend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);align-items:center}
+.tLegend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.tBtns{display:flex;gap:6px}
+.tBtns button{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-width:44px;min-height:40px;font:700 16px "Alegreya Sans",sans-serif;cursor:pointer;padding:0 10px}
+.treeGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+@media(max-width:900px){.treeGrid{grid-template-columns:minmax(0,1fr)}}
+.tView{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none;height:min(68vh,620px);cursor:grab}
+.tView.drag{cursor:grabbing}
+.tView svg{width:100%;height:100%;display:block}
+.tE path{fill:none;stroke:var(--line);stroke-width:14;stroke-linecap:round}
+.tE path.on{stroke:var(--ember);stroke-width:30}
+.tE path.new{stroke:var(--ok);stroke-width:36}
+.tN circle{fill:var(--bg2);stroke:var(--mute);stroke-opacity:.45;stroke-width:10}
+.tN circle.n{stroke-width:14}
+.tN circle.k{stroke-width:18}
+.tN circle.on{fill:var(--ember);stroke:var(--bone);stroke-opacity:1}
+.tN circle.new{fill:var(--ok);stroke:#fff;stroke-opacity:1}
+.tN circle.hl{stroke:#fff;stroke-width:22}
+.tL text{fill:var(--bone);font:700 230px "Alegreya Sans",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:60;stroke-linejoin:round;pointer-events:none;display:none}
+.tL text.on{display:block}
+.tL text.new{fill:var(--ok)}
+.tAsc{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.tAsc svg{width:100%;height:auto;display:block}
+.tAsc .tL text{font-size:62px;stroke-width:18}
+.tAsc .tE path{stroke-width:6}.tAsc .tE path.on{stroke-width:10}.tAsc .tE path.new{stroke-width:12}
+.tAsc .tN circle{stroke-width:4}.tAsc .tN circle.n{stroke-width:6}
+.tSide h4{font-family:Cinzel,serif;margin:0 0 6px;font-size:16px}
+.tSum{font-size:15px;color:var(--mute);margin:10px 0 0}
+.tSum b{color:var(--ink)}
+.tTip{position:absolute;z-index:3;max-width:300px;background:var(--card);border:1px solid var(--ember);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.45);display:none}
+.tTip b{font-family:Cinzel,serif;font-size:15px;display:block}
+.tTip .en{display:block;margin-bottom:4px}
+.tTip ul{margin:4px 0 0;padding-left:1.1em}
+.tTip .st{margin-top:6px;color:var(--ok);font-weight:700}

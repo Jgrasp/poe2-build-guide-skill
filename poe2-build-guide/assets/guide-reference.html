@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demon Form Hexblast</title>
+<meta name="claude:search" content="Guide de progression Path of Exile 2 en français pour une Infernaliste en Forme démoniaque avec Explosion calamiteuse (Hexblast), en Vie basse et Bouclier d'énergie. On choisit une étape de l'acte 1 à l'endgame pour voir les passifs, les gemmes avec leurs icônes, les objets à chercher et les chiffres Path of Building. Page sombre aux couleurs de braise, avec une frise de progression et un graphique de régénération nette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a08;--bg2:#1d110d;--card:#26160f;--ink:#f1e6d8;--mute:#bfa894;--ember:#ff5a1f;--blood:#c2342b;--bone:#e9d9bf;--ok:#f2b84b;--line:#4a2a1d;--glow:#5a1a0a}
+:root[data-theme=light]{color-scheme:light;--bg:#f6ece0;--bg2:#efe0cf;--card:#fff8ef;--ink:#21120c;--mute:#6b4f3d;--ember:#c43d0c;--blood:#9a1f17;--bone:#5a3b26;--ok:#9a6a00;--line:#dcc3aa;--glow:#f7c9a6}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f6ece0;--bg2:#efe0cf;--card:#fff8ef;--ink:#21120c;--mute:#6b4f3d;--ember:#c43d0c;--blood:#9a1f17;--bone:#5a3b26;--ok:#9a6a00;--line:#dcc3aa;--glow:#f7c9a6}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(34px,5.4vw,54px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--ember)}
+.en{color:var(--mute);font-size:14px;font-style:normal}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--glow) 0%,var(--bg) 60%);border-bottom:1px solid var(--line)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+.sigil{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sigil img{width:72px;height:72px;border-radius:12px;border:2px solid var(--ember);box-shadow:0 0 24px rgba(255,90,31,.45)}
+.sigil span{font-family:Cinzel,serif;color:var(--bone);font-size:17px;line-height:1.3}
+.lede{font-size:19px;color:var(--bone);max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.chart h3{font-size:18px;margin-bottom:4px}
+.chart small{color:var(--mute);display:block;margin-bottom:12px;font-size:14px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.6em;align-items:center;gap:8px;font-size:14px}
+.bar .t{height:22px;position:relative;background:var(--bg2);border-radius:4px}
+.bar .zero{position:absolute;left:20%;top:-3px;bottom:-3px;width:2px;background:var(--mute);opacity:.6}
+.bar .f{position:absolute;top:0;bottom:0;border-radius:3px}
+.bar .v{text-align:right;font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
+.track{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-top:6px}
+.step{flex:1 0 128px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.step b{display:block;font-family:Cinzel,serif;font-size:15px}
+.step span{font-size:13px;color:var(--mute)}
+.step[aria-selected=true]{border-color:var(--ember);background:linear-gradient(180deg,rgba(255,90,31,.18),var(--card))}
+.step:focus-visible,button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-top:18px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h3{color:var(--ember)}
+.box ul,.box ol{margin:0;padding-left:1.2em}
+.box li{margin:.3em 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:4px}
+.kpi{background:var(--bg2);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;font-family:Cinzel,serif}
+.kpi span{font-size:13px;color:var(--mute)}
+.note{border-left:3px solid var(--ember);padding:8px 12px;background:var(--bg2);border-radius:0 8px 8px 0;margin:10px 0;font-size:16px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);font-size:15px}
+.nav a{flex:none;text-decoration:none;color:var(--bone)}
+.nav a:hover{color:var(--ember)}
+@media(max-width:900px){.nav{position:static}}
+.alt{background:var(--bg2)}
+.grp{background:var(--bg2);border-radius:10px;padding:10px 12px;margin:8px 0}
+.grp .role{font-size:13px;color:var(--mute);margin-bottom:6px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gem{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;line-height:1.15}
+.gem img{width:34px;height:34px;border-radius:50%;flex:none}
+.gem b{font-weight:700;font-size:15px;display:block}
+.gem i{font-style:normal;font-size:12px;color:var(--mute);display:block}
+.gem.act{border-color:var(--ember)}
+.gem.act img{width:42px;height:42px}
+.gem.sm img{width:28px;height:28px}
+.plus{color:var(--mute);font-weight:700}
+.asc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.asc .box b{font-family:Cinzel,serif;font-size:18px;display:block;margin:2px 0 0}
+.asc .n{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rot{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rot li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.rot li::before{content:counter(r);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ember);color:#fff;font-family:Cinzel,serif;font-weight:700}
+.regen .bar{grid-template-columns:10.5em minmax(0,1fr) 5.5em}
+button.copy{background:var(--ember);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:700 16px "Alegreya Sans",sans-serif;cursor:pointer;min-height:44px}
+pre{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:130px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-all}
+footer{color:var(--mute);font-size:15px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar .f{transition:width .4s}}
+%%GEAR_CSS%%
+%%TREE_CSS%%
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap heroGrid">
+  <div>
+   <div class="sigil"><img src="icones/demon_form.webp" alt="Icône de Forme démoniaque"><span>Sorcière · Infernaliste<br>Forme démoniaque + Explosion calamiteuse</span></div>
+   <h1>Demon Form Hexblast, de l'acte 1 à la Vie basse</h1>
+   <p class="lede">Explosion calamiteuse fait exploser tes malédictions. La Forme démoniaque reste active en permanence grâce à la régénération de Vie fixe. Main de Beidat et Regard de Beidat te mettent en Vie basse permanente, avec environ 7 000 de Bouclier d'énergie. Pas de respec : chaque arbre complète le précédent.</p>
+   <div class="tags"><span class="tag">PoE2 1.0, noms du jeu en français</span><span class="tag">Vérifié dans PoB 0.26</span><span class="tag">Échange · softcore</span><span class="tag">Aucun unique requis</span></div>
+   <div class="note">La Forme démoniaque devient permanente au <b>palier 3</b> (acte 3) : à partir de là, la régénération dépasse la perte de Vie à 10 charges de Flamme démoniaque.</div>
+  </div>
+  <div class="chart">
+   <h3>Régénération nette en Forme démoniaque (10 Flammes)</h3>
+   <small>Vie par seconde gagnée ou perdue selon PoB, avec l'équipement cible de chaque palier. Au-dessus de 0, la forme tient indéfiniment.</small>
+   <div class="bars" id="regenBars"></div>
+   <div class="legend"><span>Trait vertical = 0 PV/s</span><span>Palier 1 : pas encore de Forme démoniaque</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#progression">Progression</a><a href="#equipement">Équipement</a><a href="#arbre">Arbre</a><a href="#ascendance">Ascendance</a><a href="#mecaniques">Mécaniques 1.0</a><a href="#rotation">Rotation et gemmes</a><a href="#objets">Objets</a><a href="#pieges">Pièges</a><a href="#ameliorer">Améliorer</a><a href="#pob">Code PoB</a>
+</nav>
+
+<section class="band" id="progression">
+ <div class="wrap">
+  <h2>Choisis ton étape</h2>
+  <p>Les noms sont ceux du jeu en français. Le nom anglais en petit sert pour chercher dans PoB, qui n'existe qu'en anglais. Dans PoB, prends le set du même nom dans les menus arbre, compétences et configuration. Sous chaque étape : l'équipement à porter (bases et lignes à privilégier), puis l'arbre qui montre les passifs déjà pris et ceux à ajouter. Les points passifs sont estimés : si tu en as moins, suis l'ordre et termine le palier un peu plus tard.</p>
+  <div class="track" role="tablist" id="track"></div>
+  <div id="stage"></div>
+%%GEAR_HTML%%
+%%TREE_HTML%%
+ </div>
+</section>
+
+<section class="band alt" id="ascendance">
+ <div class="wrap">
+  <h2>Ascendance : quatre choix, dans cet ordre</h2>
+  <div class="asc">
+   <div class="box"><span class="n">1re ascension · acte 2, L'Épreuve des Sekhemas</span><b>Possession démoniaque</b><span class="en">Demonic Possession</span><p style="margin-top:6px">Donne la Forme démoniaque.</p></div>
+   <div class="box"><span class="n">2e ascension · acte 3, L'Épreuve de Chaos</span><b>Chair altérée</b><span class="en">Altered Flesh</span><p style="margin-top:6px">Passage obligé vers les nœuds de Beidat. Une partie des dégâts physiques, de froid et de foudre subis est convertie en feu.</p></div>
+   <div class="box"><span class="n">3e ascension · endgame</span><b>Main de Beidat</b><span class="en">Beidat's Hand</span><p style="margin-top:6px">+1 Bouclier d'énergie par tranche de 8 Vie max. Réserve 33 % de la Vie.</p></div>
+   <div class="box"><span class="n">4e ascension · endgame</span><b>Regard de Beidat</b><span class="en">Beidat's Gaze</span><p style="margin-top:6px">+1 Mana par tranche de 6 Vie max. Réserve 33 % : il reste 34 % de Vie, donc <b style="display:inline;font-size:inherit">Vie basse permanente</b>.</p></div>
+  </div>
+  <div class="note">Alternative pour le 4e point : <b>Maîtrise des Ténèbres</b> <span class="en">(Mastered Darkness)</span>, qui supprime la limite de Flamme démoniaque. Testé dans PoB à 20 charges : +25 % de DPS, mais −1 000 de Bouclier d'énergie, −33 % de Mana, une régénération à −129 PV/s et plus de Vie basse. C'est une fenêtre de burst, pas un état stable.</div>
+ </div>
+</section>
+
+<section class="band" id="mecaniques">
+ <div class="wrap">
+  <h2>Ce que les données 1.0 changent par rapport aux vieux guides</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Mécanique</th><th>Valeur dans PoB 0.26</th><th>Conséquence</th></tr></thead>
+   <tbody>
+    <tr><td>Forme démoniaque</td><td>+3 % de dégâts des sorts <i>more</i> par Flamme démoniaque, 10 maximum, +12 à 25 % de vitesse d'incantation</td><td>+30 % de dégâts en continu</td></tr>
+    <tr><td>Perte de Vie de la Flamme démoniaque</td><td>0,8 PV/s par charge au niveau 1 → 18,5 PV/s par charge au niveau 20</td><td>185 PV/s à compenser en endgame, par de la régénération fixe</td></tr>
+    <tr><td>Fin de la forme</td><td>À 1 PV, si tu utilises une compétence qui n'est pas un sort, ou si tu la réactives. Récupération de 15 s</td><td>Elle ne tue pas. Il faut au moins 2 PV, donc pas d'Inoculation du Chaos</td></tr>
+    <tr><td>Explosion calamiteuse</td><td>Fait exploser les malédictions. +200 % <i>more</i> et +100 % de zone après la mi-durée</td><td>PoB ne compte pas ce bonus : le DPS réel est environ 3 fois celui affiché</td></tr>
+    <tr><td>Protection épaisse <span class="en">Heavy Buffer</span></td><td>+40 % de Bouclier d'énergie</td><td>Ne réduit plus la Vie (c'était le cas avant la 1.0)</td></tr>
+    <tr><td>Cœur de Ming <span class="en">Ming's Heart</span></td><td>−20 % de Vie, −30 % de Bouclier d'énergie global</td><td>À éviter dans ce build</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band alt" id="rotation">
+ <div class="wrap grid2">
+  <div>
+   <h2>Rotation</h2>
+   <ol class="rot">
+    <li><div><b>Entrer en Forme démoniaque</b> avant le combat. Les Flammes démoniaques montent à 10 en 10 secondes.</div></li>
+    <li><div><b>Packs</b> : Contagion sur un ennemi, Désespoir sur le groupe, puis Explosion calamiteuse. Les morts déclenchent Fatalité imminente, et Floraison calamiteuse propage la malédiction.</div></li>
+    <li><div><b>Boss</b> : Désespoir, Drain d'essence, attendre la mi-durée de la malédiction, Explosion calamiteuse, puis relancer Désespoir.</div></li>
+    <li><div><b>Jamais d'attaque</b> ni de compétence qui n'est pas un sort : ça annule la forme.</div></li>
+    <li><div>À 1 PV, la forme s'arrête : recule pendant que le Bouclier d'énergie encaisse, puis relance-la.</div></li>
+   </ol>
+  </div>
+  <div>
+   <h2>Gemmes endgame</h2>
+   <div id="endGems"></div>
+   <p style="margin-top:10px;color:var(--mute)">À tester : Second souffle <span class="en">(Second Wind)</span> sur la Forme démoniaque, pour une charge de plus. Pas encore vérifié dans PoB.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="objets">
+ <div class="wrap grid2">
+  <div class="regen">
+   <h2>La régénération de Vie fixe d'abord</h2>
+   <p>C'est la stat qui garde la Forme démoniaque permanente, quelle que soit ta Vie max. Le mod en jeu : « X de Vie Régénérée par seconde ». Valeur maximale de chaque suffixe :</p>
+   <div class="bars" id="sufBars"></div>
+  </div>
+  <div>
+   <h2>Ensuite, dans cet ordre</h2>
+   <ol>
+    <li><b>Bouclier d'énergie</b> (bases Intelligence, % de Bouclier d'énergie) et <b>résistances à 75 %</b>, chaos au-dessus de 0 puis 35 % ou plus.</li>
+    <li><b>Baguette</b> avec « +X au niveau de toutes les gemmes de sorts de chaos » et % de dégâts des sorts. <b>Focus</b> avec Bouclier d'énergie.</li>
+    <li><b>Esprit</b> pour Présence flétrissante + Vitalité II, et <b>Mana</b> + régénération de Mana pour Explosion calamiteuse.</li>
+    <li>De la <b>Vie</b> reste utile : elle augmente la régénération en % et ce que donnent les nœuds de Beidat.</li>
+   </ol>
+   <div class="note">Uniques : aucun n'est requis. <b>Cœur de Ming</b> et <b>Torsesprit</b> <span class="en">(Ghostwrithe)</span> sont à éviter. <b>Reverie</b> est une piste pour la variante Maîtrise des Ténèbres, pas encore testée.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="pieges">
+ <div class="wrap grid2">
+  <div>
+   <h2>Pièges</h2>
+   <ul>
+    <li><b>Horizon des événements</b> <span class="en">(Event Horizon)</span> : tu perds 3 % de Vie et de Bouclier d'énergie à chaque sort de chaos. Incompatible avec la Forme démoniaque.</li>
+    <li><b>Inoculation du Chaos</b> : la Forme démoniaque demande au moins 2 PV.</li>
+    <li><b>Maîtrise des Ténèbres</b> trop tôt : la forme s'arrête en boucle.</li>
+    <li><b>Nœuds de Beidat</b> sans grosse réserve de Bouclier d'énergie : en Vie basse, c'est ta seule vraie réserve.</li>
+    <li><b>Mana</b> : Explosion calamiteuse avec Écho de sortilèges coûte cher. Prends une flasque de Mana, ou retire Écho de sortilèges.</li>
+   </ul>
+  </div>
+  <div id="ameliorer">
+   <h2>Améliorer en continu</h2>
+   <ol>
+    <li>Résistances au cap, chaos à 35 % ou plus.</li>
+    <li>Régénération nette en forme : +40 PV/s ou plus, pour la marge.</li>
+    <li>Bouclier d'énergie au-delà de 7 000, puis 9 000.</li>
+    <li>Baguette +4 ou +5 aux gemmes de sorts de chaos.</li>
+    <li>Gemmes niveau 21+, puis corrompues.</li>
+    <li>Tester Maîtrise des Ténèbres ou Reverie dans PoB avant de changer quoi que ce soit.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pob">
+ <div class="wrap">
+  <h2>Code PoB complet (7 sets)</h2>
+  <p>Dans PoB : Import/Export → coller le code. Les nœuds d'attribut sont déjà réglés en Intelligence (un en Dextérité, pour Toucher flétrissant). L'équipement est modélisé par un bloc de mods personnalisés « Equipement cible » : remplace-le par tes vrais objets au fur et à mesure.</p>
+  <p><button class="copy" id="copyBtn" type="button">Copier le code</button> <span id="copyMsg" style="margin-left:10px;color:var(--mute)"></span></p>
+  <pre id="code">%%CODE%%</pre>
+ </div>
+</section>
+
+<footer class="band alt">
+ <div class="wrap">
+  <p><b>Limites.</b> Les DPS d'Explosion calamiteuse affichés par PoB sont environ 3 fois en dessous du réel (le bonus de mi-durée n'est pas modélisé). Les points de quête par acte sont estimés. L'équipement est modélisé en mods personnalisés, parce que les outils d'objets du MCP plantent avec PoB 0.26. Les épreuves d'ascension sont placées d'après les guides, pas d'après un test en jeu.</p>
+  <p>Noms français et icônes : <a href="https://poe2db.tw/fr/">poe2db.tw (fr)</a>. Données de jeu : PoB PoE2 0.26.0. Guides : <a href="https://conquestcapped.com/guides/path-of-exile-2/demon-form-infernalist-build/">Conquest Capped (1.0)</a> · <a href="https://poeatlasplanner.com/poe2/builds/demon-form-infernalist">PoE Atlas Planner (1.0)</a> · <a href="https://luxthos.com/guides/path-of-exile-2/builds/infernalist-leveling-guide">Luxthos (1.0)</a>. Guide généré le 15/12/2026.</p>
+ </div>
+</footer>
+
+
+%%GEAR_SCRIPT%%%%TREE_SCRIPT%%
+<script>
+{
+const G={
+ essence_drain:["Drain d'essence","Essence Drain"],contagion:["Contagion","Contagion"],unearth:["Exhumation","Unearth"],
+ controlled_destruction:["Destruction maîtrisée","Controlled Destruction"],withering_touch:["Toucher flétrissant","Withering Touch"],
+ swift_affliction:["Affliction fulgurante","Swift Affliction"],magnified_area:["Zone agrandie I","Magnified Area I"],rapid_casting:["Incantation rapide I","Rapid Casting I"],
+ enfeeble:["Affaiblissement","Enfeeble"],focused_curse:["Malédiction focalisée","Focused Curse"],vitality:["Vitalité","Vitality"],
+ chaos_mastery:["Maîtrise du chaos","Chaos Mastery"],despair:["Désespoir","Despair"],dark_effigy:["Sombre effigie","Dark Effigy"],
+ hexblast:["Explosion calamiteuse","Hexblast"],spell_echo:["Écho de sortilèges","Spell Echo"],impending_doom:["Fatalité imminente","Impending Doom"],
+ hex_bloom:["Floraison calamiteuse","Hex Bloom"],heightened_curse:["Malédiction intensifiée","Heightened Curse"],
+ withering_presence:["Présence flétrissante","Withering Presence"],demon_form:["Forme démoniaque","Demon Form"]
+};
+/* key or "key:suffix" (suffix = I / II appended to both names) */
+const gem=(k,cls)=>{const[id,suf]=k.split(':');const g=G[id];const s=suf?' '+suf:'';
+ return `<span class="gem ${cls}"><img src="icones/${id}.webp" alt="" loading="lazy"><span><b>${g[0]}${s}</b><i>${g[1]}${s}</i></span></span>`};
+const grp=(role,a)=>`<div class="grp"><div class="role">${role}</div><div class="chain">${gem(a[0],'act')}${a.slice(1).map(x=>'<span class="plus">+</span>'+gem(x,'sm')).join('')}</div></div>`;
+const P={"Raw Power":"Puissance brute","Practiced Signs":"Signes expérimentés","Principal Infusion":"Infusion principale","Pure Energy":"Énergie à l'état pur","Dampening Shield":"Bouclier atténuant","Lingering Horror":"Horreur persistante","Potent Incantation":"Incantation percutante","Spiral into Insanity":"Sombrer dans la folie","Insightfulness":"Perspicacité","Sanguimantic Rituals":"Rituels sanguimantiques","Melding":"Fusion","Void":"Néant","Zone of Control":"Zone de contrôle","Heavy Buffer":"Protection épaisse","Dark Entries":"Entrées sombres","Master of Hexes":"Maître des Calamités","Impending Doom":"Fatalité imminente","Pure Chaos":"Chaos pur","Final Barrage":"Barrage final"};
+const END=[["Principal",["hexblast","controlled_destruction","chaos_mastery","spell_echo","withering_touch"]],["Malédiction",["despair","heightened_curse","focused_curse","impending_doom"]],["Nettoyage",["contagion","swift_affliction:II","hex_bloom"]],["DoT sur les boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura",["withering_presence","vitality:II"]],["Forme (donnée par l'ascendance)",["demon_form"]]];
+const S=[
+ {n:"Palier 1",lv:"Acte 1 · niv. 1-14",pts:14,asc:"—",regen:null,
+  tree:["Raw Power","Practiced Signs","Principal Infusion","Pure Energy","Dampening Shield"],
+  gems:[["Boss — gemme sur Le Roi de la Rouille",["essence_drain","controlled_destruction","withering_touch"]],["Packs — gemme de Renly",["contagion","swift_affliction:I","magnified_area"]],["Squelettes en protection — plage du début",["unearth","rapid_casting"]]],
+  items:["Baguette avec « +X au niveau des gemmes de sorts de chaos » (la Baguette flétrie du départ suffit)","Résistance au froid pour le boss de fin d'acte","Premières Vies sur l'équipement, suffixes « du Lézard » ou « du Plathelminthe »"],
+  gear:"+1 sorts de chaos · 20 % dégâts des sorts · +60 Vie · 5 PV/s · +15 % résistances",
+  k:[["292","Vie"],["63","Bouclier d'énergie"],["15 %","résistances"],["78","DPS"]],
+  dec:"Dans le MCP ou PoB, Puissance brute (Raw Power) peut apparaître sous le nom « Raw Destruction », et Infusion principale (Principal Infusion) sous le nom « Entropy »."},
+ {n:"Palier 2",lv:"Acte 2 · niv. 14-25",pts:27,asc:"Possession démoniaque",regen:-6.4,
+  tree:["Lingering Horror","Potent Incantation"],
+  gems:[["Boss",["essence_drain","controlled_destruction","withering_touch"]],["Packs",["contagion","swift_affliction:I","magnified_area"]],["Malédiction défensive",["enfeeble","focused_curse"]],["Aura — Présence flétrissante à Freyépine",["withering_presence","vitality:I"]],["Forme",["demon_form"]]],
+  items:["Résistance à la foudre pour l'acte 2","Régénération de Vie fixe sur 2 à 3 pièces (« de l'Hydre » dès le niveau 26)"],
+  gear:"+1 sorts de chaos · 40 % dégâts des sorts · +100 Bouclier d'énergie · +150 Vie · 15 PV/s · +30 % résistances",
+  k:[["525","Vie"],["174","Bouclier d'énergie"],["297","DPS"],["−6,4","PV/s en forme"]],
+  dec:"Forme démoniaque en burst seulement (packs denses, boss). S'il manque de l'Esprit, retire Vitalité I en premier."},
+ {n:"Palier 3",lv:"Acte 3 · niv. 25-35",pts:39,asc:"+ Chair altérée",regen:2.8,
+  tree:["Spiral into Insanity","Insightfulness"],
+  gems:[["Boss",["essence_drain","controlled_destruction","withering_touch","chaos_mastery"]],["Packs",["contagion","swift_affliction:II","magnified_area"]],["Malédiction (niv. 31, remplace Affaiblissement)",["despair","focused_curse"]],["Boss (niv. 31)",["dark_effigy","controlled_destruction"]],["Aura",["withering_presence","vitality:I"]]],
+  items:["Baguette +2 sorts de chaos, Focus avec Bouclier d'énergie","Armures à base de Bouclier d'énergie (Intelligence)","Suffixe « du Troll » (niveau 35, 9 à 13 PV/s)"],
+  gear:"+2 sorts de chaos · 60 % dégâts des sorts · 10 % vitesse d'incantation · +300 Bouclier d'énergie · +250 Vie · 30 PV/s · +45 % résistances",
+  k:[["778","Vie"],["716","Bouclier d'énergie"],["971","DPS"],["+2,8","PV/s en forme"]],
+  dec:"La Forme démoniaque devient permanente à partir d'ici."},
+ {n:"Palier 4",lv:"Acte 4 · niv. 35-45",pts:52,asc:"—",regen:25.8,
+  tree:["Sanguimantic Rituals","Melding"],
+  gems:[["Principal (niv. 41)",["hexblast","controlled_destruction","chaos_mastery","spell_echo"]],["Malédiction",["despair","focused_curse","impending_doom"]],["Nettoyage",["contagion","swift_affliction:II","hex_bloom"]],["DoT boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura",["withering_presence","vitality:I"]]],
+  items:["Flasque de Mana et régénération de Mana","Récompense de quête de l'acte 4 : +30 % de récupération de Vie des flasques"],
+  gear:"+2 sorts de chaos · 70 % dégâts des sorts · 12 % vitesse d'incantation · +500 Bouclier d'énergie · +300 Vie · 45 PV/s · +60 % résistances",
+  k:[["961","Vie"],["1 459","Bouclier d'énergie"],["≈4 600","DPS réel"],["+25,8","PV/s en forme"]],
+  dec:"Explosion calamiteuse coûte 56 Mana/s pour 21 de régénération : si tu manques de Mana, retire Écho de sortilèges. PoB affiche 1 553 DPS (bonus de mi-durée non compté)."},
+ {n:"Palier 5",lv:"Actes 5-6 · niv. 45-60",pts:68,asc:"—",regen:51.9,
+  tree:["Void","Zone of Control","Heavy Buffer"],
+  gems:[["Principal (5 supports)",["hexblast","controlled_destruction","chaos_mastery","spell_echo","withering_touch"]],["Malédiction",["despair","focused_curse","impending_doom","heightened_curse"]],["Nettoyage",["contagion","swift_affliction:II","hex_bloom"]],["DoT boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura (Vitalité II remplace Vitalité I)",["withering_presence","vitality:II"]]],
+  items:["« de la Convalescence » (niv. 47, 13 à 18 PV/s) partout, puis « de la Récupération » (niv. 58, sauf anneaux)","Résistances au cap : pénalité de −50 % à la fin de l'acte 6"],
+  gear:"+3 sorts de chaos · 80 % dégâts des sorts · 15 % vitesse d'incantation · +800 Bouclier d'énergie · +350 Vie · 70 PV/s · +90 % résistances · +60 Intelligence",
+  k:[["1 210","Vie"],["3 127","Bouclier d'énergie"],["≈9 400","DPS réel"],["+51,9","PV/s en forme"]],
+  dec:"Avec cet équipement, PoB donne 50 % de résistances : monte-les à 75 % avant les cartes."},
+ {n:"Palier 6",lv:"Cartes · niv. 60-80",pts:86,asc:"+ Main de Beidat",regen:53.9,
+  tree:["Dark Entries","Master of Hexes"],
+  gems:"end",
+  items:["« de la Résurgence » (niv. 68, 23 à 29 PV/s : armure, ceinture, amulette)","Résistance au chaos à 20 % ou plus","+Esprit sur l'amulette ou l'armure"],
+  gear:"+3 sorts de chaos · 90 % dégâts des sorts · 18 % vitesse d'incantation · +1 200 Bouclier d'énergie · +350 Vie · 110 PV/s · résistances au cap · 20 % chaos · +30 Esprit · +100 Intelligence",
+  k:[["1 443","Vie"],["5 365","Bouclier d'énergie"],["≈20 000","DPS réel"],["+53,9","PV/s en forme"]],
+  dec:"Résistances à 75/75/75 dans PoB à ce stade."},
+ {n:"Palier 7",lv:"Endgame · niv. 90",pts:110,asc:"+ Regard de Beidat",regen:43.4,
+  tree:["Impending Doom","Pure Chaos","Final Barrage"],
+  gems:"end",
+  items:["« de l'Immortalité » / « du Phénix » sur l'armure et l'amulette","Chaos à 35 %, Esprit +40, Intelligence +120"],
+  gear:"+3 sorts de chaos · 90 % dégâts des sorts · 20 % vitesse d'incantation · +1 600 Bouclier d'énergie · +350 Vie · 140 PV/s · résistances au cap · 35 % chaos · +40 Esprit · +120 Intelligence",
+  k:[["7 025","Bouclier d'énergie"],["573 / 1 687","Vie libre / max"],["≈47 000","DPS réel"],["+43,4","PV/s en forme"]],
+  dec:"34 % de Vie non réservée, donc Vie basse permanente (Barrage final actif). Plus gros coup encaissable : 8 561 physique, 30 392 feu, 6 285 chaos."}
+];
+const track=document.getElementById('track'),stage=document.getElementById('stage');
+track.innerHTML=S.map((s,i)=>`<button class="step" role="tab" id="t${i+1}" aria-selected="false" type="button"><b>${s.n}</b><span>${s.lv}</span></button>`).join('');
+function show(i){
+ const s=S[i];
+ track.querySelectorAll('.step').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ const gems=s.gems==="end"?END:s.gems;
+ stage.innerHTML=`<div class="stage">
+  <div class="box"><h3>${s.n} · ${s.lv}</h3>
+   <div class="kpis">${s.k.map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+   <p style="margin-top:12px"><b>${s.pts} points passifs</b> · Ascendance : <b>${s.asc}</b></p>
+   <h3 style="margin-top:10px">Passifs à prendre, dans l'ordre</h3><ol>${s.tree.map(t=>`<li><b>${P[t]}</b> <span class="en">${t}</span></li>`).join('')}</ol>
+   <div class="note">${s.dec}</div>
+   <h3 style="margin-top:14px">À retenir pour ce palier</h3><ul>${s.items.map(g=>`<li>${g}</li>`).join('')}</ul>
+   <p style="margin-top:12px;color:var(--mute);font-size:15px"><b>Équipement cible (modélisé dans PoB)</b> : ${s.gear}</p></div>
+  <div class="box"><h3>Gemmes</h3>${gems.map(g=>grp(g[0],g[1])).join('')}</div>
+ </div>`;
+ if(window.gearRender)gearRender(i);
+ if(window.treeUpdate)treeUpdate(i);
+ try{history.replaceState(null,'','#palier-'+(i+1))}catch(e){}
+}
+track.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)show([...track.children].indexOf(b))});
+track.addEventListener('keydown',e=>{const c=[...track.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'&&c<6){show(c+1);track.children[c+1].focus()}if(e.key==='ArrowLeft'&&c>0){show(c-1);track.children[c-1].focus()}});
+function fromHash(){const m=/^#palier-([1-7])$/.exec(location.hash);show(m?+m[1]-1:0)}
+window.addEventListener('hashchange',fromHash);fromHash();
+document.getElementById('endGems').innerHTML=END.map(g=>grp(g[0],g[1])).join('');
+const min=-15,max=60,pos=v=>(v-min)/(max-min)*100;
+document.getElementById('regenBars').innerHTML=S.map(s=>{
+ if(s.regen===null)return `<div class="bar"><span>${s.n}</span><div class="t"><div class="zero"></div></div><span class="v" style="color:var(--mute)">—</span></div>`;
+ const a=pos(Math.min(0,s.regen)),b=pos(Math.max(0,s.regen)),neg=s.regen<0;
+ return `<div class="bar"><span>${s.n}</span><div class="t"><div class="f" style="left:${a}%;width:${b-a}%;background:${neg?'var(--blood)':'var(--ember)'}"></div><div class="zero"></div></div><span class="v" style="color:${neg?'var(--blood)':'var(--ink)'}">${s.regen>0?'+':''}${String(s.regen).replace('.',',')}</span></div>`}).join('');
+const SUF=[["de la Convalescence · 47",18,"aussi sur les anneaux"],["de la Récupération · 58",23,"+ casque, bottes"],["de la Résurgence · 68",29,"armure, ceinture, amulette"],["de l'Immortalité · 75",33,"armure, amulette"],["du Phénix · 81",36,"armure seulement"]];
+document.getElementById('sufBars').innerHTML=SUF.map(s=>`<div class="bar"><span>${s[0]}</span><div class="t"><div class="f" style="left:0;width:${s[1]/36*100}%;background:var(--ember)"></div></div><span class="v">${s[1]} PV/s</span></div><div style="font-size:13px;color:var(--mute);margin:-4px 0 4px 11.2em">${s[2]}</div>`).join('');
+document.getElementById('copyBtn').addEventListener('click',async()=>{const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(document.getElementById('code').textContent.trim());m.textContent='Copié.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);m.textContent='Sélectionné : Ctrl+C pour copier.'}});
+}
+</script>
+</body>
+</html>

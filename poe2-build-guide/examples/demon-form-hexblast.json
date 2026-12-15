@@ -1,0 +1,1011 @@
+{
+ "name": "Demon Form Hexblast",
+ "className": "Witch",
+ "classStart": "WITCH",
+ "classId": 1,
+ "ascendClassName": "Infernalist",
+ "ascendClassId": 1,
+ "treeVersion": "1_0",
+ "attributes": {
+  "default": "int",
+  "dex": 1,
+  "str": 0
+ },
+ "notes": "Demon Form Hexblast Low-Life Infernalist - genere par Claude (PoB 0.26 / PoE2 1.0). Voir builds/demon-form-hexblast/README.md",
+ "endgameNodes": [
+  116,
+  517,
+  858,
+  1433,
+  2138,
+  2254,
+  2999,
+  3025,
+  3041,
+  3215,
+  3492,
+  4059,
+  4061,
+  4328,
+  4925,
+  5186,
+  5314,
+  6715,
+  6800,
+  7424,
+  7793,
+  8540,
+  8569,
+  9485,
+  9642,
+  10382,
+  11572,
+  11672,
+  11679,
+  12367,
+  12419,
+  14446,
+  14543,
+  14666,
+  15885,
+  17505,
+  18348,
+  18913,
+  19112,
+  19125,
+  19240,
+  19482,
+  19779,
+  21208,
+  21748,
+  22314,
+  23382,
+  23825,
+  24039,
+  24165,
+  25239,
+  25557,
+  27491,
+  28229,
+  28774,
+  29009,
+  29432,
+  29502,
+  30979,
+  31238,
+  32438,
+  32699,
+  32923,
+  33254,
+  36302,
+  36358,
+  36564,
+  36994,
+  37991,
+  38732,
+  39037,
+  39987,
+  40345,
+  41029,
+  41372,
+  42290,
+  42999,
+  44495,
+  44733,
+  44871,
+  45230,
+  45522,
+  46016,
+  46034,
+  46358,
+  46554,
+  46604,
+  47177,
+  47307,
+  47555,
+  48030,
+  48552,
+  48736,
+  49512,
+  50485,
+  51184,
+  52254,
+  52454,
+  53697,
+  53975,
+  54447,
+  54725,
+  55104,
+  55149,
+  56063,
+  56216,
+  56336,
+  57710,
+  58022,
+  58215,
+  58387,
+  59362,
+  60685,
+  61403,
+  62436,
+  62677,
+  63074,
+  63891,
+  64046,
+  64379
+ ],
+ "notablePriority": [
+  "Raw Power",
+  "Practiced Signs",
+  "Principal Infusion",
+  "Lingering Horror",
+  "Potent Incantation",
+  "Sanguimantic Rituals",
+  "Pure Energy",
+  "Spiral into Insanity",
+  "Dark Entries",
+  "Void",
+  "Zone of Control",
+  "Master of Hexes",
+  "Impending Doom",
+  "Dampening Shield",
+  "Pure Chaos",
+  "Insightfulness",
+  "Melding",
+  "Heavy Buffer",
+  "Final Barrage"
+ ],
+ "stages": [
+  {
+   "title": "1 - Acte 1 (niv. 1-14)",
+   "level": 14,
+   "gemLevel": 5,
+   "budget": 14,
+   "asc": [],
+   "skills": [
+    {
+     "label": "Essence Drain",
+     "gems": [
+      "Essence Drain",
+      "Controlled Destruction",
+      "Withering Touch"
+     ],
+     "main": true
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Swift Affliction I",
+      "Magnified Area I"
+     ]
+    },
+    {
+     "label": "Unearth",
+     "gems": [
+      "Unearth",
+      "Rapid Casting I"
+     ]
+    }
+   ],
+   "gear": [
+    "+1 to Level of all Chaos Spell Skills",
+    "20% increased Spell Damage",
+    "+30 to maximum Energy Shield",
+    "+60 to maximum Life",
+    "5 Life Regeneration per second",
+    "+15% to all Elemental Resistances"
+   ],
+   "config": {
+    "demonFormStacks": 10,
+    "enemyIsBoss": "Boss"
+   }
+  },
+  {
+   "title": "2 - Acte 2 (niv. 14-25) + Demon Form",
+   "level": 25,
+   "gemLevel": 7,
+   "budget": 27,
+   "asc": [
+    "Demonic Possession"
+   ],
+   "skills": [
+    {
+     "label": "Essence Drain",
+     "gems": [
+      "Essence Drain",
+      "Controlled Destruction",
+      "Withering Touch"
+     ],
+     "main": true
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Swift Affliction I",
+      "Magnified Area I"
+     ]
+    },
+    {
+     "label": "Enfeeble",
+     "gems": [
+      "Enfeeble",
+      "Focused Curse"
+     ]
+    },
+    {
+     "label": "Aura",
+     "gems": [
+      "Withering Presence",
+      "Vitality I"
+     ]
+    }
+   ],
+   "gear": [
+    "+1 to Level of all Chaos Spell Skills",
+    "40% increased Spell Damage",
+    "+100 to maximum Energy Shield",
+    "+150 to maximum Life",
+    "15 Life Regeneration per second",
+    "+30% to all Elemental Resistances"
+   ],
+   "config": {
+    "demonFormStacks": 10,
+    "enemyIsBoss": "Boss"
+   }
+  },
+  {
+   "title": "3 - Acte 3 (niv. 25-35) + 2e ascension",
+   "level": 35,
+   "gemLevel": 9,
+   "budget": 39,
+   "asc": [
+    "Altered Flesh"
+   ],
+   "skills": [
+    {
+     "label": "Essence Drain",
+     "gems": [
+      "Essence Drain",
+      "Controlled Destruction",
+      "Withering Touch",
+      "Chaos Mastery"
+     ],
+     "main": true
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Swift Affliction II",
+      "Magnified Area I"
+     ]
+    },
+    {
+     "label": "Despair",
+     "gems": [
+      "Despair",
+      "Focused Curse"
+     ]
+    },
+    {
+     "label": "Dark Effigy",
+     "gems": [
+      "Dark Effigy",
+      "Controlled Destruction"
+     ]
+    },
+    {
+     "label": "Aura",
+     "gems": [
+      "Withering Presence",
+      "Vitality I"
+     ]
+    }
+   ],
+   "gear": [
+    "+2 to Level of all Chaos Spell Skills",
+    "60% increased Spell Damage",
+    "10% increased Cast Speed",
+    "+300 to maximum Energy Shield",
+    "+250 to maximum Life",
+    "30 Life Regeneration per second",
+    "+45% to all Elemental Resistances"
+   ],
+   "config": {
+    "demonFormStacks": 10,
+    "enemyIsBoss": "Boss"
+   }
+  },
+  {
+   "title": "4 - Acte 4 (niv. 35-45) + Hexblast",
+   "level": 45,
+   "gemLevel": 11,
+   "budget": 52,
+   "asc": [],
+   "skills": [
+    {
+     "label": "Hexblast",
+     "gems": [
+      "Hexblast",
+      "Controlled Destruction",
+      "Chaos Mastery",
+      "Spell Echo"
+     ],
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "gems": [
+      "Despair",
+      "Focused Curse",
+      "Impending Doom"
+     ]
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Swift Affliction II",
+      "Hex Bloom"
+     ]
+    },
+    {
+     "label": "Essence Drain",
+     "gems": [
+      "Essence Drain",
+      "Withering Touch",
+      "Swift Affliction II"
+     ]
+    },
+    {
+     "label": "Aura",
+     "gems": [
+      "Withering Presence",
+      "Vitality I"
+     ]
+    }
+   ],
+   "gear": [
+    "+2 to Level of all Chaos Spell Skills",
+    "70% increased Spell Damage",
+    "12% increased Cast Speed",
+    "+500 to maximum Energy Shield",
+    "+300 to maximum Life",
+    "45 Life Regeneration per second",
+    "+60% to all Elemental Resistances"
+   ],
+   "config": {
+    "demonFormStacks": 10,
+    "enemyIsBoss": "Boss"
+   }
+  },
+  {
+   "title": "5 - Actes 5-6 (niv. 45-60)",
+   "level": 60,
+   "gemLevel": 14,
+   "budget": 70,
+   "asc": [],
+   "skills": [
+    {
+     "label": "Hexblast",
+     "gems": [
+      "Hexblast",
+      "Controlled Destruction",
+      "Chaos Mastery",
+      "Spell Echo",
+      "Withering Touch"
+     ],
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "gems": [
+      "Despair",
+      "Focused Curse",
+      "Impending Doom",
+      "Heightened Curse"
+     ]
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Swift Affliction II",
+      "Hex Bloom"
+     ]
+    },
+    {
+     "label": "Essence Drain",
+     "gems": [
+      "Essence Drain",
+      "Withering Touch",
+      "Swift Affliction II"
+     ]
+    },
+    {
+     "label": "Aura",
+     "gems": [
+      "Withering Presence",
+      "Vitality II"
+     ]
+    }
+   ],
+   "gear": [
+    "+3 to Level of all Chaos Spell Skills",
+    "80% increased Spell Damage",
+    "15% increased Cast Speed",
+    "+800 to maximum Energy Shield",
+    "+350 to maximum Life",
+    "70 Life Regeneration per second",
+    "+90% to all Elemental Resistances",
+    "+60 to Intelligence"
+   ],
+   "config": {
+    "demonFormStacks": 10,
+    "enemyIsBoss": "Boss"
+   }
+  },
+  {
+   "title": "6 - Debut cartes (niv. 60-80) + 3e ascension",
+   "level": 75,
+   "gemLevel": 17,
+   "budget": 90,
+   "asc": [
+    "Beidat's Hand"
+   ],
+   "skills": [
+    {
+     "label": "Hexblast",
+     "gems": [
+      "Hexblast",
+      "Controlled Destruction",
+      "Chaos Mastery",
+      "Spell Echo",
+      "Withering Touch"
+     ],
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "gems": [
+      "Despair",
+      "Heightened Curse",
+      "Focused Curse",
+      "Impending Doom"
+     ]
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Swift Affliction II",
+      "Hex Bloom"
+     ]
+    },
+    {
+     "label": "Essence Drain",
+     "gems": [
+      "Essence Drain",
+      "Withering Touch",
+      "Swift Affliction II"
+     ]
+    },
+    {
+     "label": "Aura",
+     "gems": [
+      "Withering Presence",
+      "Vitality II"
+     ]
+    }
+   ],
+   "gear": [
+    "+3 to Level of all Chaos Spell Skills",
+    "90% increased Spell Damage",
+    "18% increased Cast Speed",
+    "+1200 to maximum Energy Shield",
+    "+350 to maximum Life",
+    "110 Life Regeneration per second",
+    "+130% to all Elemental Resistances",
+    "+20% to Chaos Resistance",
+    "+30 to Spirit",
+    "+100 to Intelligence"
+   ],
+   "config": {
+    "demonFormStacks": 10,
+    "enemyIsBoss": "Boss"
+   }
+  },
+  {
+   "title": "7 - Endgame (niv. 90) Low Life",
+   "level": 90,
+   "gemLevel": 20,
+   "budget": 110,
+   "asc": [
+    "Beidat's Gaze"
+   ],
+   "skills": [
+    {
+     "label": "Hexblast",
+     "gems": [
+      "Hexblast",
+      "Controlled Destruction",
+      "Chaos Mastery",
+      "Spell Echo",
+      "Withering Touch"
+     ],
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "gems": [
+      "Despair",
+      "Heightened Curse",
+      "Focused Curse",
+      "Impending Doom"
+     ]
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Swift Affliction II",
+      "Hex Bloom"
+     ]
+    },
+    {
+     "label": "Essence Drain",
+     "gems": [
+      "Essence Drain",
+      "Withering Touch",
+      "Swift Affliction II"
+     ]
+    },
+    {
+     "label": "Aura",
+     "gems": [
+      "Withering Presence",
+      "Vitality II"
+     ]
+    }
+   ],
+   "gear": [
+    "+3 to Level of all Chaos Spell Skills",
+    "90% increased Spell Damage",
+    "20% increased Cast Speed",
+    "+1600 to maximum Energy Shield",
+    "+350 to maximum Life",
+    "140 Life Regeneration per second",
+    "+150% to all Elemental Resistances",
+    "+35% to Chaos Resistance",
+    "+40 to Spirit",
+    "+120 to Intelligence"
+   ],
+   "config": {
+    "demonFormStacks": 10,
+    "enemyIsBoss": "Boss",
+    "conditionLowLife": true
+   }
+  }
+ ],
+ "extraGems": [
+  "Demon Form",
+  "Second Wind I"
+ ],
+ "extraNodes": [
+  "Event Horizon",
+  "Chaos Inoculation",
+  "Mastered Darkness"
+ ],
+ "gear": {
+  "focus": [
+   "Vie et résistances avant tout. Une baguette « +1 au niveau des sorts de chaos » vaut plus que tout le reste.",
+   "Régénération de Vie fixe sur 2 à 3 pièces pour préparer la Forme démoniaque, Vie, résistance à la foudre (acte 2).",
+   "Passe sur les bases Bouclier d'énergie (Intelligence). Régénération fixe partout où elle existe : casque, armure, bottes, ceinture, amulette, anneaux.",
+   "Régénération fixe + Bouclier d'énergie en % sur les armures. Régénération de Mana pour Explosion calamiteuse. Baguette +2 chaos.",
+   "Résistances à 75 % avant la fin de l'acte 6 (pénalité de −50 % ensuite). Esprit sur l'armure ou l'amulette pour Vitalité II.",
+   "Bouclier d'énergie en %, régénération haute (« de la Résurgence »), chaos à 20 % ou plus, Esprit.",
+   "Optimisation : Bouclier d'énergie maximal, régénération maximale (« de l'Immortalité », « du Phénix »), chaos à 35 % ou plus."
+  ],
+  "slots": [
+   {
+    "key": "wand",
+    "label": "Baguette",
+    "page": "Wands",
+    "n": 2,
+    "bases": {
+     "file": "wand.lua",
+     "names": [
+      "Withered Wand",
+      "Acrid Wand",
+      "Torture Wand",
+      "Critical Wand"
+     ],
+     "latest": true
+    },
+    "implicit_fr": {
+     "Withered Wand": "Donne une compétence de chaos (Chaos Bolt)",
+     "Torture Wand": "Donne une compétence de chaos (Chaos Bolt)",
+     "Critical Wand": "Donne une compétence de chaos (Chaos Bolt)",
+     "Acrid Wand": "Donne la compétence Decompose"
+    },
+    "note": "La base compte peu : ce sont les affixes qui font la baguette.",
+    "lines": [
+     {
+      "family": "IncreaseSocketedGemLevel",
+      "match": "[Cc]haos",
+      "key": true,
+      "why": "plus gros gain de DPS : monte Explosion calamiteuse, Désespoir et Drain d'essence"
+     },
+     {
+      "family": "WeaponCasterDamagePrefix",
+      "why": "multiplicateur de dégâts des sorts"
+     },
+     {
+      "family": "IncreasedCastSpeed",
+      "why": "plus d'explosions par seconde"
+     },
+     {
+      "family": "CurseEffectiveness",
+      "why": "Désespoir plus fort"
+     },
+     {
+      "family": "ManaRegeneration",
+      "why": "Explosion calamiteuse coûte cher en Mana"
+     }
+    ]
+   },
+   {
+    "key": "focus",
+    "label": "Focus",
+    "page": "Foci",
+    "n": 3,
+    "bases": {
+     "file": "focus.lua",
+     "tag": "int_armour"
+    },
+    "lines": [
+     {
+      "family": "DefencesPercent",
+      "key": true,
+      "why": "gros bloc de Bouclier d'énergie"
+     },
+     {
+      "family": "BaseLocalDefences",
+      "why": "Bouclier d'énergie fixe"
+     },
+     {
+      "family": "IncreaseSocketedGemLevel",
+      "why": "+1 à tous les sorts"
+     },
+     {
+      "family": "IncreasedCastSpeed",
+      "why": "vitesse d'incantation"
+     },
+     {
+      "family": "FireResistance",
+      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+     },
+     {
+      "family": "ChaosResistance",
+      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+     }
+    ]
+   },
+   {
+    "key": "helmet",
+    "label": "Casque",
+    "page": "Helmets_int",
+    "n": 3,
+    "bases": {
+     "file": "helmet.lua",
+     "tag": "int_armour"
+    },
+    "lines": [
+     {
+      "family": "LifeRegeneration",
+      "key": true,
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+     },
+     {
+      "family": "DefencesPercent",
+      "why": "Bouclier d'énergie"
+     },
+     {
+      "family": "BaseLocalDefencesAndLife",
+      "why": "Bouclier d'énergie + Vie sur un seul préfixe"
+     },
+     {
+      "family": "IncreasedLife",
+      "why": "Vie : plus de régénération en %"
+     },
+     {
+      "family": "FireResistance",
+      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+     },
+     {
+      "family": "ChaosResistance",
+      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+     }
+    ]
+   },
+   {
+    "key": "body",
+    "label": "Armure",
+    "page": "Body_Armours_int",
+    "n": 3,
+    "bases": {
+     "file": "body.lua",
+     "tag": "int_armour"
+    },
+    "note": "Pièce la plus importante : c'est la seule qui peut avoir la régénération « du Phénix » (33 à 36 PV/s) et de l'Esprit.",
+    "lines": [
+     {
+      "family": "LifeRegeneration",
+      "key": true,
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+     },
+     {
+      "family": "BaseSpirit",
+      "key": true,
+      "why": "Esprit pour Présence flétrissante + Vitalité II"
+     },
+     {
+      "family": "DefencesPercent",
+      "why": "Bouclier d'énergie"
+     },
+     {
+      "family": "BaseLocalDefences",
+      "why": "Bouclier d'énergie fixe"
+     },
+     {
+      "family": "IncreasedLife",
+      "why": "Vie"
+     },
+     {
+      "family": "FireResistance",
+      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+     },
+     {
+      "family": "ChaosResistance",
+      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+     }
+    ]
+   },
+   {
+    "key": "gloves",
+    "label": "Gants",
+    "page": "Gloves_int",
+    "n": 3,
+    "bases": {
+     "file": "gloves.lua",
+     "tag": "int_armour"
+    },
+    "note": "Pas de régénération de Vie possible sur les gants : mise sur Bouclier d'énergie, Vie et résistances.",
+    "lines": [
+     {
+      "family": "DefencesPercent",
+      "key": true,
+      "why": "Bouclier d'énergie"
+     },
+     {
+      "family": "BaseLocalDefencesAndLife",
+      "why": "Bouclier d'énergie + Vie"
+     },
+     {
+      "family": "IncreasedLife",
+      "why": "Vie"
+     },
+     {
+      "family": "FireResistance",
+      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+     },
+     {
+      "family": "ChaosResistance",
+      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+     },
+     {
+      "family": "Dexterity",
+      "why": "Toucher flétrissant demande de la Dextérité"
+     }
+    ]
+   },
+   {
+    "key": "boots",
+    "label": "Bottes",
+    "page": "Boots_int",
+    "n": 3,
+    "bases": {
+     "file": "boots.lua",
+     "tag": "int_armour"
+    },
+    "lines": [
+     {
+      "family": "MovementVelocity",
+      "key": true,
+      "why": "vitesse de déplacement : confort indispensable"
+     },
+     {
+      "family": "LifeRegeneration",
+      "key": true,
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+     },
+     {
+      "family": "DefencesPercent",
+      "why": "Bouclier d'énergie"
+     },
+     {
+      "family": "IncreasedLife",
+      "why": "Vie"
+     },
+     {
+      "family": "FireResistance",
+      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+     },
+     {
+      "family": "ChaosResistance",
+      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+     }
+    ]
+   },
+   {
+    "key": "belt",
+    "label": "Ceinture",
+    "page": "Belts",
+    "n": 3,
+    "bases": {
+     "file": "belt.lua",
+     "names": [
+      "Rawhide Belt",
+      "Linen Belt",
+      "Invoking Belt"
+     ],
+     "latest": true
+    },
+    "implicit_fr": {
+     "Linen Belt": "(30–40)% d'Augmentation de la Récupération de Mana des Flacons",
+     "Rawhide Belt": "(30–40)% d'Augmentation de la Récupération de Vie des Flacons",
+     "Invoking Belt": "(8–12)% d'Augmentation de la Vitesse d'incantation"
+    },
+    "lines": [
+     {
+      "family": "LifeRegeneration",
+      "key": true,
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+     },
+     {
+      "family": "IncreasedLife",
+      "why": "Vie"
+     },
+     {
+      "family": "IncreasedMana",
+      "why": "Mana pour Explosion calamiteuse"
+     },
+     {
+      "family": "FireResistance",
+      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+     },
+     {
+      "family": "ChaosResistance",
+      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+     },
+     {
+      "family": "BeltFlaskRecoveryRate",
+      "why": "flasques de Vie plus efficaces"
+     }
+    ]
+   },
+   {
+    "key": "amulet",
+    "label": "Amulette",
+    "page": "Amulets",
+    "n": 3,
+    "bases": {
+     "file": "amulet.lua",
+     "names": [
+      "Lapis Amulet",
+      "Lunar Amulet",
+      "Solar Amulet"
+     ],
+     "latest": true
+    },
+    "implicit_fr": {
+     "Lapis Amulet": "+(10–15) d'Intelligence",
+     "Lunar Amulet": "+(20–30) de Bouclier d'énergie maximal",
+     "Solar Amulet": "+(10–15) d'Esprit"
+    },
+    "lines": [
+     {
+      "family": "BaseSpirit",
+      "key": true,
+      "why": "Esprit pour l'aura et Vitalité"
+     },
+     {
+      "family": "LifeRegeneration",
+      "key": true,
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+     },
+     {
+      "family": "EnergyShieldPercent",
+      "why": "Bouclier d'énergie global en %"
+     },
+     {
+      "family": "IncreasedEnergyShield",
+      "why": "Bouclier d'énergie fixe"
+     },
+     {
+      "family": "SpellDamage",
+      "why": "dégâts des sorts"
+     },
+     {
+      "family": "IncreasedCastSpeed",
+      "why": "vitesse d'incantation"
+     },
+     {
+      "family": "AllResistances",
+      "why": "toutes les résistances élémentaires"
+     }
+    ]
+   },
+   {
+    "key": "rings",
+    "label": "Anneaux (×2)",
+    "page": "Rings",
+    "n": 3,
+    "bases": {
+     "file": "ring.lua",
+     "names": [
+      "Two-Stone Ring",
+      "Ruby Ring",
+      "Sapphire Ring",
+      "Amethyst Ring",
+      "Pearl Ring",
+      "Prismatic Ring"
+     ],
+     "latest": true
+    },
+    "implicit_fr": {
+     "Two-Stone Ring": "+(12–16)% à deux Résistances élémentaires",
+     "Ruby Ring": "+(20–30)% à la Résistance au feu",
+     "Sapphire Ring": "+(20–30)% à la Résistance au froid",
+     "Amethyst Ring": "+(7–13)% à la Résistance au chaos",
+     "Pearl Ring": "(7–10)% d'Augmentation de la Vitesse d'incantation",
+     "Prismatic Ring": "+(7–10)% à toutes les Résistances élémentaires"
+    },
+    "note": "Les anneaux bouchent les trous de résistances. La régénération y est limitée à 18 PV/s.",
+    "lines": [
+     {
+      "family": "LifeRegeneration",
+      "key": true,
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+     },
+     {
+      "family": "AllResistances",
+      "why": "toutes les résistances élémentaires"
+     },
+     {
+      "family": "FireResistance",
+      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+     },
+     {
+      "family": "ChaosResistance",
+      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+     },
+     {
+      "family": "IncreasedLife",
+      "why": "Vie"
+     },
+     {
+      "family": "IncreasedChaosDamage",
+      "why": "dégâts de chaos"
+     },
+     {
+      "family": "IncreasedCastSpeed",
+      "why": "vitesse d'incantation"
+     }
+    ]
+   }
+  ]
+ }
+}

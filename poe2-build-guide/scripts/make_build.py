@@ -1,0 +1,146 @@
+"""Génère les codes PoB d'un build par paliers à partir d'un fichier de config JSON.
+
+Usage : python -I make_build.py <config.json> <dossier_du_build>
+Écrit : build-complet.code (tous les paliers = sets d'arbre/compétences/config nommés),
+        paliers/palier-N.code (un set chacun), stages.json (nœuds par palier, pour l'arbre web),
+        build-complet.xml (pour relecture).
+Affiche pour chaque palier : points passifs, points d'ascendance, notables pris.
+
+Format de config : voir examples/demon-form-hexblast.json.
+Principe : les arbres sont des sous-ensembles emboîtés de l'arbre final (zéro respec).
+Pour chaque palier, on prend, dans l'ordre de "notablePriority", tous les notables
+dont le chemin tient dans le budget de points ("budget") du palier.
+"""
+import sys, os, json, re, zlib, base64
+from xml.sax.saxutils import quoteattr as qa, escape
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pob_data as P
+
+
+def load(cfg_path):
+    cfg = json.load(open(cfg_path, encoding='utf-8'))
+    v = cfg.get('treeVersion', '1_0')
+    N = P.tree(v)[0]
+    start = P.class_start(cfg['classStart'], v)
+    astart = P.asc_start(cfg['ascendClassName'], v)
+    pool = None
+    if cfg.get('endgameNodes'):
+        pool = {int(i) for i in cfg['endgameNodes'] if not N[int(i)]['a']} | {start}
+    prio = [P.node_id(x, None, v) for x in cfg['notablePriority']]
+    return cfg, v, N, start, astart, pool, prio
+
+
+def compute(cfg, v, N, start, astart, pool, prio):
+    out = []; taken = []; rest = list(prio); asc_ids = []
+    for st in cfg['stages']:
+        asc_ids += [P.node_id(x, cfg['ascendClassName'], v) for x in st.get('asc', [])]
+        progress = True
+        while progress:
+            progress = False
+            for cand in list(rest):
+                cur, _ = P.steiner(pool, [start], taken + [cand], v)
+                if len(cur) - 1 <= st['budget']:
+                    taken.append(cand); rest.remove(cand); progress = True; break
+        cur, _ = P.steiner(pool, [start], taken, v)
+        ac = set()
+        if asc_ids:
+            ac, _ = P.steiner({i for i, n in N.items() if n['a'] == cfg['ascendClassName']}, [astart], asc_ids, v)
+        out.append(dict(stage=st, nodes=sorted(cur | ac), points=len(cur) - 1, asc_points=max(len(ac) - 1, 0),
+                        notables=[N[i]['n'] for i in taken]))
+    if rest:
+        print('ATTENTION notables jamais pris (budget trop faible) :', [N[i]['n'] for i in rest])
+    return out
+
+
+def gem_xml(name, lvl):
+    G = P.gems()
+    if name not in G:
+        raise KeyError(f'gemme inconnue dans Gems.lua : {name!r}')
+    g = G[name]; sup = g['type'] == 'Support'
+    return (f'<Gem enabled="true" level="{1 if sup else lvl}" quality="0" count="1" nameSpec={qa(name)} '
+            f'gemId={qa(g["gameId"])} skillId={qa(g["skillId"])} variantId={qa(g["variantId"])} '
+            f'enableGlobal1="true" enableGlobal2="true"/>')
+
+
+def input_xml(k, val):
+    if isinstance(val, bool): return f'<Input name={qa(k)} boolean="{str(val).lower()}"/>'
+    if isinstance(val, (int, float)): return f'<Input name={qa(k)} number="{val}"/>'
+    return f'<Input name={qa(k)} string={qa(str(val))}/>'
+
+
+def build_xml(cfg, res, active, only=None):
+    """only=index (1-based) -> un seul set ; sinon tous."""
+    attr = P.attribute_nodes(cfg.get('treeVersion', '1_0'))
+    first_attr = [i for i in res[0]['nodes'] if i in attr] + [i for r in res for i in r['nodes'] if i in attr]
+    n_dex = cfg.get('attributes', {}).get('dex', 0); n_str = cfg.get('attributes', {}).get('str', 0)
+    seen = []
+    for i in first_attr:
+        if i not in seen: seen.append(i)
+    dex_nodes = set(seen[:n_dex]); str_nodes = set(seen[n_dex:n_dex + n_str])
+    default = cfg.get('attributes', {}).get('default', 'int')
+    specs = []; sets = []; cfgs = []
+    idx = [only] if only else range(1, len(res) + 1)
+    for k, i in enumerate(idx, 1):
+        r = res[i - 1]; st = r['stage']
+        a = [x for x in r['nodes'] if x in attr]
+        groups = {'str': [x for x in a if x in str_nodes], 'dex': [x for x in a if x in dex_nodes]}
+        groups[default] = groups.get(default, []) + [x for x in a if x not in str_nodes and x not in dex_nodes]
+        ov = ' '.join(f'{t}Nodes="{",".join(map(str, groups.get(t, [])))}"' for t in ('str', 'dex', 'int'))
+        specs.append(f'<Spec title={qa(st["title"])} treeVersion="{cfg.get("treeVersion", "1_0")}" classId="{cfg["classId"]}" '
+                     f'ascendClassId="{cfg["ascendClassId"]}" nodes="{",".join(map(str, r["nodes"]))}" masteryEffects="">'
+                     f'<Sockets/><Overrides><AttributeOverride {ov}/></Overrides></Spec>')
+        sk = ''.join(f'<Skill enabled="true" label={qa(s["label"])} mainActiveSkill="1" includeInFullDPS="nil">'
+                     + ''.join(gem_xml(g, st['gemLevel']) for g in s['gems']) + '</Skill>' for s in st['skills'])
+        sets.append(f'<SkillSet id="{k}" title={qa(st["title"])}>{sk}</SkillSet>')
+        inp = [f'<CustomModifierBlock title="Equipement cible" enabled="true">{escape(chr(10).join(st["gear"]))}</CustomModifierBlock>']
+        inp += [input_xml(kk, vv) for kk, vv in st.get('config', {}).items()]
+        cfgs.append(f'<ConfigSet id="{k}" title={qa(st["title"])}>{"".join(inp)}</ConfigSet>')
+    a_i = 1 if only else active
+    st = res[(only or active) - 1]['stage']
+    main_idx = [n for n, s in enumerate(st['skills'], 1) if s.get('main')][0]
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding2><Build level="{st["level"]}" targetVersion="0_1" '
+            f'className={qa(cfg["className"])} ascendClassName={qa(cfg["ascendClassName"])} mainSocketGroup="{main_idx}" '
+            f'characterLevelAutoMode="false" viewMode="TREE"/>\n'
+            f'<Tree activeSpec="{a_i}">{"".join(specs)}</Tree>\n'
+            f'<Skills activeSkillSet="{a_i}" defaultGemLevel="normalMaximum" defaultGemQuality="0" sortGemsByDPS="true" '
+            f'showSupportGemTypes="ALL">{"".join(sets)}</Skills>\n'
+            f'<Items activeItemSet="1"><ItemSet id="1" title="Default"/></Items>\n'
+            f'<Config activeConfigSet="{a_i}">{"".join(cfgs)}</Config>\n'
+            f'<Notes>{escape(cfg.get("notes", ""))}</Notes>\n</PathOfBuilding2>')
+
+
+def to_code(xml):
+    return base64.urlsafe_b64encode(zlib.compress(xml.encode('utf-8'))).decode()
+
+
+def from_code(code):
+    return zlib.decompress(base64.urlsafe_b64decode(code.strip() + '=' * (-len(code.strip()) % 4))).decode('utf-8')
+
+
+def main():
+    cfg_path, outdir = sys.argv[1], sys.argv[2]
+    args = load(cfg_path); cfg = args[0]
+    res = compute(*args)
+    for k, st in enumerate(cfg['stages'], 1):
+        lvl_max = P.max_gem_level(st['level'])
+        if st['gemLevel'] > lvl_max:
+            print(f'ATTENTION palier {k} : gemmes niv. {st["gemLevel"]} > max {lvl_max} au niv. {st["level"]}')
+        if not any(s.get('main') for s in st['skills']):
+            raise SystemExit(f'palier {k} : aucune compétence "main": true')
+    os.makedirs(os.path.join(outdir, 'paliers'), exist_ok=True)
+    full = build_xml(cfg, res, active=len(res))
+    open(os.path.join(outdir, 'build-complet.xml'), 'w', encoding='utf-8').write(full)
+    open(os.path.join(outdir, 'build-complet.code'), 'w').write(to_code(full))
+    for i in range(1, len(res) + 1):
+        open(os.path.join(outdir, 'paliers', f'palier-{i}.code'), 'w').write(to_code(build_xml(cfg, res, i, only=i)))
+    json.dump(dict(stages=[r['nodes'] for r in res], points=[r['points'] for r in res],
+                   asc_points=[r['asc_points'] for r in res], notables=[r['notables'] for r in res]),
+              open(os.path.join(outdir, 'stages.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    for k, r in enumerate(res, 1):
+        print(f'palier {k} | budget {r["stage"]["budget"]} | {r["points"]} pts arbre + {r["asc_points"]} asc | {r["notables"]}')
+    assert from_code(to_code(full)) == full
+    print('codes écrits dans', outdir)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,129 @@
+---
+name: poe2-build-guide
+description: Crée un guide de build Path of Exile 2 complet, de l'acte 1 à l'endgame, en français. Il comprend des paliers vérifiés dans PoB via le MCP pob (arbres emboîtés, sans respec), les codes PoB par palier et le code complet, un README, et une page web publiée en artifact avec icônes de gemmes, arbre de passifs interactif et équipement par palier (bases illustrées, lignes à privilégier). À utiliser quand l'utilisateur veut un nouveau build PoE2, une progression de leveling, ou un guide « comme celui du Demon Form ».
+---
+
+# Guide de build PoE2 (modèle : `builds/demon-form-hexblast/`)
+
+Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer, ouvre ces fichiers :
+- `assets/guide-reference.html` : la page de référence, avec ses marqueurs (si le projet contient `builds/demon-form-hexblast/`, lire aussi son README et son `guide.src.html`) ;
+- `examples/demon-form-hexblast.json` : la config qui pilote tous les scripts.
+
+
+## Ce que l'utilisateur veut (ses remarques, à respecter)
+
+1. **Le jeu est en français.** Partout, utiliser les noms officiels français : gemmes, passifs, ascendance, uniques, bases, affixes, zones, épreuves. Le nom anglais figure en petit, seulement pour chercher dans PoB, qui n'existe qu'en anglais. Source des noms : poe2db.tw/fr, jamais une traduction inventée. Le README contient un glossaire FR ↔ EN.
+2. **Une progression acte par acte**, stable et fiable, qui mène à l'objectif du build, puis une amélioration continue. Pour chaque palier, donner :
+   - les passifs dans l'ordre ;
+   - les gemmes et leurs liens ;
+   - l'ascendance ;
+   - les objets à chercher ;
+   - les décisions à prendre ;
+   - les chiffres PoB.
+3. **Les icônes des gemmes** sur la page : chaque groupe est une chaîne « gemme active + supports », chaque gemme avec son icône.
+4. **Un arbre de passifs interactif**, comme sur les sites de builds :
+   - les passifs pris au palier en surbrillance, les nouveaux d'une autre couleur ;
+   - zoom et déplacement ;
+   - infobulles en français ;
+   - l'ascendance à côté.
+5. **L'équipement à porter par palier**, pour chaque emplacement :
+   - plusieurs propositions de bases, **avec images** ;
+   - les **lignes à privilégier dans l'ordre**, avec leur valeur atteignable au niveau du palier, préfixe ou suffixe et nom français de l'affixe ;
+   - une phrase « à privilégier » par palier.
+6. **Un impact chiffré pour chaque proposition** (règle du CLAUDE.md) : DPS, PV et BE, résistances (cap 75 %), et ce qu'on perd.
+7. **Ne jamais sauvegarder** (`build_save`) sans son accord explicite. Faire `snapshot_create` avant toute modification.
+8. Pour les captures headless, utiliser **Zen**, jamais Brave (`scripts/screenshot.py`).
+
+## Déroulé
+
+0. **Cadrer** avec AskUserQuestion : variante du build, mode (trade ou SSF, softcore ou hardcore), format de sortie. Sur ce projet, la page web est attendue en plus du README.
+1. **État de PoB** : `pob_state`. PoB doit être lancé via le raccourci « Path of Building (PoE2) + Claude ». Voir aussi « Pièges rencontrés » plus bas.
+2. **Mécaniques 1.0 à vérifier dans les données de PoB**, pas dans les vieux guides : `%APPDATA%\Path of Building Community (PoE2)\Data` (Gems.lua, Skills/*.lua, ModItem.lua, TreeData/1_0/tree.lua). Noter ce que PoB ne modélise pas : par exemple le bonus de mi-durée d'Hexblast (DPS réel ≈ 3× l'affiché). Le dire dans le guide.
+3. **Arbre final** : le concevoir dans PoB (`tree_search`, `tree_path_to`, `tree_allocate`), puis lire la liste des nœuds (`tree_get`). Elle devient `endgameNodes` dans la config. Choisir les 4 notables d'ascendance (8 points).
+4. **Écrire la config** `builds/<nom>/config.json`, sur le modèle de `examples/demon-form-hexblast.json` :
+   - classe, ascendance, `classStart` (nom tree.lua en majuscules) ;
+   - `notablePriority` : ordre de leveling, noms du JEU 1.0 tels que dans tree.lua ;
+   - les paliers : `title`, `level`, `gemLevel`, `budget` de points, `asc`, `skills` avec un seul `"main": true`, `gear` en mods PoB anglais, `config` en Inputs PoB ;
+   - `extraGems` et `extraNodes` : les éléments cités dans le texte, pour leur nom français ;
+   - la section `gear` : emplacements, pages poe2db, bases, lignes ordonnées, `implicit_fr`, `focus` par palier.
+5. **Générer et vérifier les paliers.** Les scripts se lancent toujours avec `python -I`, et `PYTHONIOENCODING=utf-8` pour l'affichage.
+   - `scripts/make_build.py config.json builds/<nom>` produit les fichiers suivants :
+     - `build-complet.code` (un set nommé par palier pour l'arbre, les compétences et la config) ;
+     - `paliers/palier-N.code` ;
+     - `stages.json`.
+   - Importer chaque code (`build_import`) puis lire `build_summary`, `stats_get` et `build_issues` avec `act` : Vie, BE, DPS, résistances, régénération nette, Esprit, Mana. Corriger la config puis régénérer.
+   - Comparer les variantes avec `build_simulate`, et chiffrer ce qu'on gagne et ce qu'on perd.
+6. **Noms français et icônes des gemmes** : `scripts/fetch_fr.py config.json builds/<nom> <scratchpad>/dl_fr` produit `fr.json` et `icones/<gemme>.webp`. Chercher à la main les slugs introuvables.
+7. **Arbre interactif** : `scripts/tree_data.py config.json builds/<nom>` produit `arbre.json`. Traduire les lignes listées « À TRADUIRE » dans `assets/fr_stats.json`, avec les tournures du client français, puis relancer. Ce dictionnaire est partagé : il s'enrichit à chaque build.
+8. **Équipement** : `scripts/gear_data.py config.json builds/<nom> <scratchpad>/dl_gear` produit `gear.json` et `icones/objets/*.webp`. Relire la sortie : bases cohérentes avec le niveau, lignes pertinentes, aucun texte anglais resté (poe2db laisse parfois « more » ou « of Affliction »).
+9. **Page web** :
+   - copier `assets/guide-reference.html` vers `builds/<nom>/guide.src.html`, puis réécrire tout le contenu propre au build : hero, tableau `S` des paliers (avec les gemmes au format `"clé"` ou `"clé:II"`), `G` (clé d'icône → [FR, EN]), `P` (passif EN → FR), `END`, ascendance, mécaniques, rotation, objets, pièges, amélioration, sources ;
+   - garder les marqueurs `%%…%%` et l'appel `gearRender(i)` / `treeUpdate(i)` dans `show(i)` ;
+   - lancer `scripts/assemble_page.py builds/<nom>/guide.src.html builds/<nom>`, qui produit `guide.html`. Le code PoB est injecté depuis le fichier, jamais recopié à la main ;
+   - vérifier avec `scripts/screenshot.py guide.html shot.png palier-N y0 y1`, lire l'image, puis supprimer la capture ;
+   - suivre le guide `mcp__claude-artifacts__guide`, topics pages et design, avant la 1re publication de la session.
+10. **Publier** avec `publish_files` : `index.html` plus **toutes** les images en chemins relatifs (`icones/...`, `icones/objets/...`).
+    - La CSP de l'artifact bloque les images distantes : il faut publier les fichiers.
+    - Pour republier : `base_version` et `shared_live` doivent correspondre à la valeur actuelle. L'utilisateur a pu partager la page avec son organisation entre-temps : l'erreur 422 indique la bonne valeur.
+11. **Clôture** :
+    - mettre à jour le README du build : le guide, le glossaire, et la section **Historique** datée ;
+    - mettre à jour la mémoire du build ;
+    - proposer de sauvegarder dans PoB, sans le faire sans accord.
+
+## Pièges rencontrés (et parades)
+
+- **Outils d'objets du MCP cassés avec PoB 0.26** (`item_parse` et `item_add` plantent avec « Extra argument passed to new() »). L'équipement cible est modélisé par un `<CustomModifierBlock title="Equipement cible" enabled="true">` dans chaque ConfigSet. L'ancien `<Input name="customMods">` n'est pas appliqué à l'import.
+- **Aucun outil de set dans le MCP** : on génère un XML multi-sets et on l'importe par code (`build_import`). Format du code : base64url(zlib(xml)).
+- **`mainSocketGroup`** = index du groupe principal dans la liste des compétences. Marquer `"main": true`.
+- **Nœuds d'attribut** : par défaut, PoB les met en Force. `AttributeOverride` règle le reste en Intelligence, avec N nœuds en Dextérité si une gemme le demande (`attributes` dans la config).
+- **Noms de nœuds** : tree.lua donne les noms 1.0 (Raw Power), le MCP peut en afficher d'autres (« Raw Destruction », « Entropy »). Dans la config, utiliser les noms tree.lua ou les ids.
+- **Niveau de gemme** : il est plafonné par le niveau du perso (`pob_data.GEM_LEVEL_REQ`, par exemple gemme 11 au niveau 41, 12 au niveau 46). `make_build.py` avertit en cas de dépassement.
+- **Budget de points** : un palier peut rester sous son budget si le notable suivant est trop loin. L'algorithme glouton prend le premier notable abordable, dans l'ordre de priorité.
+- **Pénalités de résistances** : −50 % en fin d'acte 6, à vérifier avec `build_issues act=6`.
+- **Hook** : Read et Write sont limités aux dossiers du projet. Le scratchpad n'est accessible que par Bash : y garder les téléchargements, et copier dans le projet ce qu'il faut lire.
+- **Données téléchargées** : un dossier neuf pour chaque lot, et jamais d'exécution de code depuis ces dossiers.
+- **Bash** : ne jamais laisser un `cat > fichier` sans heredoc, il attend l'entrée et bloque la commande.
+- **Node absent** : la page se vérifie par capture Zen, pas avec `node -e`.
+- **Accents illisibles dans la console** : c'est un problème d'affichage seulement, les fichiers sont bien en UTF-8. Exporter `PYTHONIOENCODING=utf-8`.
+- **Brave** : ne plus l'utiliser. Zen en headless prend un profil jetable avec `-no-remote`, pour ne pas toucher à la session ouverte de l'utilisateur.
+- **poe2db** :
+  - nom FR = `og:title`, stats FR = `og:description` ;
+  - icône de gemme = 1er lien `.../skillicons/....webp` ;
+  - image de base = `og:image` ;
+  - affixes = JSON `{"Name","Level","ModGenerationTypeID"(1 préfixe, 2 suffixe),"ModFamilyList","str"}` dans les pages de catégorie (Helmets_int, Body_Armours_int, Gloves_int, Boots_int, Foci, Wands, Belts, Amulets, Rings…) ;
+  - certains noms n'existent pas (quête « Goddess of Justice ») : décrire la récompense plutôt qu'inventer un nom.
+- **Texte français des affixes** : le jeu écrit « X de Vie Régénérée par seconde », et pas « Régénération de Vie par seconde ». Toujours reprendre le texte de poe2db.
+
+## Ce que doit contenir la page (checklist)
+
+- **Hero** : titre, identité du build, tags, et un graphique de la métrique clé par palier (ici la régénération nette en forme).
+- **Navigation collante** : Progression, Équipement, Arbre, Ascendance, Mécaniques, Rotation et gemmes, Objets, Pièges, Améliorer, Code PoB.
+- **Frise de 7 paliers** en onglets (hash `#palier-N`). Pour chaque palier :
+  - KPIs PoB ;
+  - passifs FR + EN ;
+  - note de décision ;
+  - « À retenir » ;
+  - gemmes avec icônes ;
+  - puis **Équipement à porter** et **Arbre de passifs**, synchronisés avec le palier.
+- **Ascendance** : 4 cartes dans l'ordre, et l'alternative chiffrée.
+- **Mécaniques 1.0** : tableau mécanique / valeur PoB / conséquence.
+- **Rotation**, gemmes endgame, priorités d'objets, pièges, amélioration continue.
+- **Code PoB complet**, avec bouton Copier.
+- **Pied de page** : limites (ce que PoB ne modélise pas, ce qui est estimé) et sources (poe2db fr, PoB, guides 1.0).
+- **Style** : thème sombre « braise » (Cinzel + Alegreya Sans), thème clair via `prefers-color-scheme`, tableaux empilés sur mobile, cibles tactiles d'au moins 44 px.
+
+## Fichiers du skill
+
+- `scripts/pob_data.py` : bibliothèque qui lit Gems.lua et tree.lua (positions comme PassiveTree.lua) et calcule les chemins (Steiner glouton).
+- `scripts/make_build.py` : config → codes PoB par palier, code complet, `stages.json`.
+- `scripts/fetch_fr.py` : noms FR (gemmes, passifs) et icônes des gemmes.
+- `scripts/tree_data.py` : `arbre.json` pour la visionneuse.
+- `scripts/gear_data.py` : `gear.json` et images des bases.
+- `scripts/assemble_page.py` : source à marqueurs → `guide.html`.
+- `scripts/screenshot.py` : capture headless avec Zen.
+- `assets/guide-reference.html` : page de référence (le contenu Demon Form est à remplacer).
+- `assets/tree-viewer.*` et `assets/gear-viewer.*` : composants réutilisés tels quels.
+- `assets/fr_stats.json` : traductions FR partagées des petits nœuds.
+- `examples/demon-form-hexblast.json` : config complète d'exemple.
+
+Le pipeline a été validé : sur l'exemple, `make_build.py` redonne un XML identique au build publié, et `assemble_page.py` régénère la même page.

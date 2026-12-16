@@ -55,6 +55,15 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
    - Donner le DPS **sur 60 s, Mana compris** (réserve + fiole + régénération), pas seulement en pointe.
    - Proposer **trois budgets** (petit jusqu'aux cartes, moyen, haut) avec des affixes réels de `ModItem.lua`, et revérifier que l'arbre reste le meilleur avec chaque équipement.
    - Répondre à « est-ce viable contre les boss ? » : durée du combat, et réserve (BE + Vie libre) contre les plus gros coups mesurés. PV des boss : `scripts/boss_life.py` (niveau × multiplicateur × 29 pour un unique), jamais les chiffres ronds des guides. Les `BossSkills.lua` de PoB viennent de PoE 1 : ne pas s'en servir. Dire ce qui n'est pas confirmé pour la version actuelle.
+3 quater. **Contrôle d'exhaustivité, avant d'annoncer un résultat « au maximum ».** Lancer des sous-agents indépendants, un par domaine (objets et onctions ; gemmes, soutiens et Esprit ; arbre, joyaux, ascendance et sets d'arme ; survie, quêtes et boss), puis un relecteur hostile sur le résultat. Vérifier chaque trouvaille dans les données avant de la retenir. Oublis déjà commis, à contrôler à chaque build :
+   - récompenses de quête à choix (`Data/QuestRewards.lua`, « Nothing » par défaut dans PoB) ; Esprit libre ; onction ; 5e soutien ;
+   - types exigés par les soutiens (`make_build.py` les contrôle, PoB non) et attributs cumulés des soutiens (+5 chacun, PoB renvoie 0) ;
+   - bonus « d'un objet équipé » : PoB les additionne aux autres %, il ne les multiplie pas, et ils valent 0 avec un panier en lignes globales ;
+   - nœuds exclus d'office de la recherche d'arbre, et stats que les regex ne reconnaissent pas ;
+   - chaque ligne du panier existe-t-elle encore sur la pièce, et deux lignes de la même pièce ont-elles des familles différentes ? Lire la famille sur poe2db (`gear_data.poe2db_mods`), pas le `group` de PoB : « +sorts de chaos » et « +tous les sorts » sont exclusifs sur une baguette, PoB ne le dit pas ;
+   - nombre de préfixes et suffixes réellement disponibles, et nombre d'emplacements de joyau ;
+   - dégâts qui contournent le Bouclier d'énergie : ils fixent un plafond de coup encaissable ;
+   - recaler le modèle sur au moins deux builds mesurés dans PoB (écart visé : 5 %).
 4. **Écrire la config** `builds/<nom>/config.json`, sur le modèle de `${CLAUDE_SKILL_DIR}/examples/demon-form-hexblast.json` :
    - classe (`className`, qui fixe aussi la variante des nœuds propres à la classe), ascendance, `classStart` (nom tree.lua en majuscules) ;
    - `notablePriority` : ordre de leveling, nom du nœud pour la classe (ex. « Raw Destruction ») ou nom générique (« Raw Power ») ;

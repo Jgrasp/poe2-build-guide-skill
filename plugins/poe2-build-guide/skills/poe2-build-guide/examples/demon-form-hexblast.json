@@ -347,7 +347,7 @@
      "label": "Contagion",
      "gems": [
       "Contagion",
-      "Hex Bloom",
+      "Magnified Area I",
       "Acrimony"
      ]
     },
@@ -379,7 +379,8 @@
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
-    "multiplierCurseExpiredOnEnemy": 50
+    "multiplierCurseExpiredOnEnemy": 50,
+    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate"
    }
   },
   {
@@ -413,7 +414,7 @@
      "label": "Contagion",
      "gems": [
       "Contagion",
-      "Hex Bloom",
+      "Magnified Area II",
       "Acrimony"
      ]
     },
@@ -446,7 +447,10 @@
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
-    "multiplierCurseExpiredOnEnemy": 50
+    "multiplierCurseExpiredOnEnemy": 50,
+    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
+    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
+    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks"
    }
   },
   {
@@ -482,7 +486,7 @@
      "label": "Contagion",
      "gems": [
       "Contagion",
-      "Hex Bloom",
+      "Magnified Area II",
       "Acrimony"
      ]
     },
@@ -517,11 +521,14 @@
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
-    "multiplierCurseExpiredOnEnemy": 50
+    "multiplierCurseExpiredOnEnemy": 50,
+    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
+    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
+    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks"
    }
   },
   {
-   "title": "7 - Endgame (niv. 90) Low Life",
+   "title": "7 - Petit budget, arbre de leveling (niv. 90)",
    "level": 90,
    "gemLevel": 20,
    "budget": 110,
@@ -536,7 +543,7 @@
       "Controlled Destruction",
       "Considered Casting",
       "Concentrated Area",
-      "Chaos Mastery"
+      "Execute III"
      ],
      "main": true
     },
@@ -550,19 +557,20 @@
      ]
     },
     {
-     "label": "Contagion",
-     "gems": [
-      "Contagion",
-      "Hex Bloom",
-      "Acrimony"
-     ]
-    },
-    {
      "label": "Essence Drain",
      "gems": [
       "Essence Drain",
-      "Withering Touch",
-      "Swift Affliction II"
+      "Swift Affliction II",
+      "Acrimony",
+      "Deliberation",
+      "Chaos Mastery"
+     ]
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Magnified Area II"
      ]
     },
     {
@@ -571,29 +579,43 @@
       "Withering Presence",
       "Vitality II"
      ]
+    },
+    {
+     "label": "Convalescence",
+     "gems": [
+      "Convalescence",
+      "Clarity I"
+     ]
     }
    ],
    "gear": [
+    "34% more Spell Damage",
     "+3 to Level of all Chaos Spell Skills",
-    "90% increased Spell Damage",
+    "50% increased Spell Damage",
     "20% increased Cast Speed",
     "+1600 to maximum Energy Shield",
     "+350 to maximum Life",
     "140 Life Regeneration per second",
     "+150% to all Elemental Resistances",
     "+35% to Chaos Resistance",
-    "+40 to Spirit",
+    "+10 to Spirit",
     "+120 to Intelligence"
    ],
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
     "conditionLowLife": true,
-    "multiplierCurseExpiredOnEnemy": 50
+    "multiplierCurseExpiredOnEnemy": 50,
+    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
+    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
+    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks"
+   },
+   "attrNodes": {
+    "4059": "str"
    }
   },
   {
-   "title": "8 - Refonte, budget moyen (niv. 90)",
+   "title": "8 - Refonte, petit budget (niv. 90)",
    "level": 90,
    "gemLevel": 20,
    "budget": 110,
@@ -606,7 +628,7 @@
       "Controlled Destruction",
       "Considered Casting",
       "Concentrated Area",
-      "Chaos Mastery"
+      "Execute III"
      ],
      "main": true
     },
@@ -620,19 +642,20 @@
      ]
     },
     {
-     "label": "Contagion",
-     "gems": [
-      "Contagion",
-      "Hex Bloom",
-      "Acrimony"
-     ]
-    },
-    {
      "label": "Essence Drain",
      "gems": [
       "Essence Drain",
-      "Withering Touch",
-      "Swift Affliction II"
+      "Swift Affliction II",
+      "Acrimony",
+      "Deliberation",
+      "Chaos Mastery"
+     ]
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Magnified Area II"
      ]
     },
     {
@@ -641,41 +664,49 @@
       "Withering Presence",
       "Vitality II"
      ]
+    },
+    {
+     "label": "Convalescence",
+     "gems": [
+      "Convalescence",
+      "Clarity I"
+     ]
     }
    ],
    "gear": [
     "+3 to Level of all Chaos Spell Skills",
-    "+3 to Level of all Spell Skills",
-    "45% more Spell Damage",
-    "16% more Spell Damage",
-    "25% increased Spell Damage",
-    "50% increased Chaos Damage",
-    "45% increased Cast Speed",
-    "+2000 to maximum Energy Shield",
-    "30% increased maximum Energy Shield",
+    "34% more Spell Damage",
+    "50% increased Spell Damage",
+    "20% increased Cast Speed",
+    "+1600 to maximum Energy Shield",
+    "+120 to Intelligence",
     "+350 to maximum Life",
-    "+150 to maximum Mana",
-    "120% increased Mana Regeneration Rate",
     "140 Life Regeneration per second",
     "+150% to all Elemental Resistances",
     "+35% to Chaos Resistance",
-    "+40 to Spirit",
-    "+120 to Intelligence"
+    "+10 to Spirit",
+    "20% increased Chaos Damage",
+    "20% increased Spell Damage",
+    "20% increased Mana Regeneration Rate",
+    "50% increased Damage with Hits against Rare and Unique Enemies"
    ],
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
     "conditionLowLife": true,
-    "multiplierCurseExpiredOnEnemy": 50
+    "multiplierCurseExpiredOnEnemy": 50,
+    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
+    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
+    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks",
+    "multiplierWitheredStackCount": 4
    },
    "gemQuality": 20,
    "nodes": [
+    116,
     517,
     858,
     1433,
     1755,
-    1823,
-    2071,
     2138,
     2254,
     2732,
@@ -689,8 +720,8 @@
     4739,
     4828,
     4925,
-    4970,
     5186,
+    6715,
     6800,
     7424,
     8483,
@@ -698,6 +729,7 @@
     9642,
     10131,
     10382,
+    11572,
     11672,
     11679,
     11788,
@@ -707,7 +739,7 @@
     14355,
     14446,
     14666,
-    15782,
+    15408,
     15885,
     16790,
     17107,
@@ -721,43 +753,43 @@
     19779,
     21208,
     21748,
-    23195,
+    23825,
     24165,
     25557,
     27491,
+    28544,
     29240,
     29432,
     30979,
+    31238,
     31977,
     32438,
+    32923,
     33254,
+    34006,
     34058,
     35896,
     36358,
     36994,
-    37543,
-    37876,
     37991,
-    38420,
     38732,
-    38856,
     39037,
     40345,
     41029,
+    41372,
     41965,
     42290,
     42999,
-    44690,
     44733,
-    44872,
     46034,
     46358,
     46554,
     46604,
-    46628,
+    47055,
     47177,
+    48030,
+    48552,
     48736,
-    50423,
     50755,
     51184,
     52254,
@@ -771,10 +803,10 @@
     56935,
     57710,
     58022,
+    58215,
     58387,
     59376,
     59636,
-    61027,
     61403,
     62230,
     63074,
@@ -782,11 +814,13 @@
     65393
    ],
    "attrNodes": {
-    "3251": "str"
+    "3251": "str",
+    "4059": "str",
+    "10131": "dex"
    }
   },
   {
-   "title": "9 - Refonte, haut budget (niv. 90)",
+   "title": "9 - Refonte, budget moyen (niv. 90)",
    "level": 90,
    "gemLevel": 20,
    "budget": 110,
@@ -799,7 +833,7 @@
       "Controlled Destruction",
       "Considered Casting",
       "Concentrated Area",
-      "Chaos Mastery"
+      "Execute III"
      ],
      "main": true
     },
@@ -813,19 +847,20 @@
      ]
     },
     {
-     "label": "Contagion",
-     "gems": [
-      "Contagion",
-      "Hex Bloom",
-      "Acrimony"
-     ]
-    },
-    {
      "label": "Essence Drain",
      "gems": [
       "Essence Drain",
-      "Withering Touch",
-      "Swift Affliction II"
+      "Swift Affliction II",
+      "Acrimony",
+      "Deliberation",
+      "Chaos Mastery"
+     ]
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Magnified Area II"
      ]
     },
     {
@@ -833,35 +868,257 @@
      "gems": [
       "Withering Presence",
       "Vitality II"
+     ]
+    },
+    {
+     "label": "Convalescence",
+     "gems": [
+      "Convalescence",
+      "Clarity I"
+     ]
+    }
+   ],
+   "gear": [
+    "+3 to Level of all Chaos Spell Skills",
+    "+2 to Level of all Spell Skills",
+    "65% more Spell Damage",
+    "16% more Spell Damage",
+    "25% increased Spell Damage",
+    "50% increased Chaos Damage",
+    "35% increased Cast Speed",
+    "+2000 to maximum Energy Shield",
+    "30% increased maximum Energy Shield",
+    "+180 to maximum Mana",
+    "90% increased Mana Regeneration Rate",
+    "+120 to Intelligence",
+    "+350 to maximum Life",
+    "140 Life Regeneration per second",
+    "+150% to all Elemental Resistances",
+    "+35% to Chaos Resistance",
+    "+10 to Spirit",
+    "24% increased Chaos Damage",
+    "24% increased Spell Damage",
+    "24% increased Mana Regeneration Rate",
+    "6% increased Cast Speed",
+    "50% increased Damage with Hits against Rare and Unique Enemies"
+   ],
+   "config": {
+    "demonFormStacks": 10,
+    "enemyIsBoss": "Boss",
+    "conditionLowLife": true,
+    "multiplierCurseExpiredOnEnemy": 50,
+    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
+    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
+    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks",
+    "multiplierWitheredStackCount": 4
+   },
+   "gemQuality": 20,
+   "nodes": [
+    116,
+    517,
+    858,
+    1433,
+    1755,
+    2138,
+    2254,
+    2732,
+    3041,
+    3242,
+    3251,
+    3492,
+    4059,
+    4061,
+    4328,
+    4739,
+    4828,
+    4925,
+    5186,
+    6715,
+    6800,
+    7424,
+    8483,
+    8569,
+    9642,
+    10131,
+    10382,
+    11572,
+    11672,
+    11679,
+    11788,
+    12367,
+    13769,
+    14127,
+    14355,
+    14446,
+    14666,
+    15408,
+    15885,
+    16790,
+    17107,
+    17672,
+    18845,
+    19044,
+    19112,
+    19125,
+    19240,
+    19355,
+    19779,
+    21208,
+    21748,
+    23825,
+    24165,
+    25557,
+    27491,
+    28544,
+    29240,
+    29432,
+    30979,
+    31238,
+    31977,
+    32438,
+    32923,
+    33254,
+    34006,
+    34058,
+    35896,
+    36358,
+    36994,
+    37991,
+    38732,
+    39037,
+    40345,
+    41029,
+    41372,
+    41965,
+    42290,
+    42999,
+    44733,
+    46034,
+    46358,
+    46554,
+    46604,
+    47055,
+    47177,
+    48030,
+    48552,
+    48736,
+    50755,
+    51184,
+    52254,
+    52454,
+    53975,
+    54725,
+    55104,
+    55149,
+    55668,
+    56336,
+    56935,
+    57710,
+    58022,
+    58215,
+    58387,
+    59376,
+    59636,
+    61403,
+    62230,
+    63074,
+    63891,
+    65393
+   ],
+   "attrNodes": {
+    "3251": "str",
+    "4059": "str",
+    "10131": "dex"
+   }
+  },
+  {
+   "title": "10 - Refonte, haut budget (niv. 90)",
+   "level": 90,
+   "gemLevel": 20,
+   "budget": 110,
+   "asc": [],
+   "skills": [
+    {
+     "label": "Hexblast",
+     "gems": [
+      "Hexblast",
+      "Controlled Destruction",
+      "Considered Casting",
+      "Concentrated Area",
+      "Execute III",
+      "Deliberation"
+     ],
+     "main": true
+    },
+    {
+     "label": "Despair",
+     "gems": [
+      "Despair",
+      "Imminent Doom",
+      "Focused Curse",
+      "Compressed Duration II",
+      "Hex Bloom"
+     ]
+    },
+    {
+     "label": "Contagion",
+     "gems": [
+      "Contagion",
+      "Magnified Area II"
+     ]
+    },
+    {
+     "label": "Aura",
+     "gems": [
+      "Withering Presence",
+      "Vitality II"
+     ]
+    },
+    {
+     "label": "Convalescence",
+     "gems": [
+      "Convalescence",
+      "Clarity I"
      ]
     }
    ],
    "gear": [
     "+4 to Level of all Chaos Spell Skills",
     "+5 to Level of all Spell Skills",
-    "77% more Spell Damage",
+    "+2 to Level of all Hexblast Skills",
+    "78% more Spell Damage",
     "20% more Spell Damage",
     "42% increased Spell Damage",
     "74% increased Chaos Damage",
-    "72% increased Cast Speed",
+    "57% increased Cast Speed",
     "Gain 13% of Damage as Extra Chaos Damage",
     "Enemies you Curse take 6% increased Damage",
-    "+2600 to maximum Energy Shield",
+    "+2250 to maximum Energy Shield",
     "45% increased maximum Energy Shield",
+    "+410 to maximum Mana",
+    "180% increased Mana Regeneration Rate",
+    "+150 to Intelligence",
     "+350 to maximum Life",
-    "+370 to maximum Mana",
-    "240% increased Mana Regeneration Rate",
-    "160 Life Regeneration per second",
+    "140 Life Regeneration per second",
     "+150% to all Elemental Resistances",
     "+35% to Chaos Resistance",
-    "+40 to Spirit",
-    "+150 to Intelligence"
+    "+10 to Spirit",
+    "12% increased Chaos Damage",
+    "12% increased Spell Damage",
+    "12% increased Mana Regeneration Rate",
+    "3% increased Cast Speed",
+    "20% increased Mana Regeneration Rate",
+    "15% increased Mana Cost Efficiency"
    ],
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
     "conditionLowLife": true,
-    "multiplierCurseExpiredOnEnemy": 50
+    "multiplierCurseExpiredOnEnemy": 50,
+    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
+    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
+    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks",
+    "multiplierWitheredStackCount": 10
    },
    "gemQuality": 20,
    "nodes": [
@@ -869,13 +1126,10 @@
     858,
     1433,
     1755,
-    1823,
-    2071,
     2138,
     2254,
     2732,
     3041,
-    3242,
     3251,
     3492,
     4059,
@@ -884,7 +1138,6 @@
     4739,
     4828,
     4925,
-    4970,
     5186,
     6800,
     7424,
@@ -893,16 +1146,16 @@
     9642,
     10131,
     10382,
+    11572,
     11672,
     11679,
     11788,
     12367,
-    13769,
     14127,
     14355,
     14446,
     14666,
-    15782,
+    15408,
     15885,
     16790,
     17107,
@@ -916,26 +1169,27 @@
     19779,
     21208,
     21748,
-    23195,
+    23825,
     24165,
     25557,
     27491,
+    28544,
     29240,
     29432,
+    29502,
     30979,
+    31238,
     31977,
     32438,
+    32923,
     33254,
     34058,
     35896,
+    36302,
     36358,
     36994,
-    37543,
-    37876,
     37991,
-    38420,
     38732,
-    38856,
     39037,
     40345,
     41029,
@@ -944,15 +1198,16 @@
     42999,
     44690,
     44733,
-    44872,
     46034,
     46358,
     46554,
     46604,
-    46628,
+    47055,
     47177,
+    47307,
+    48030,
+    48552,
     48736,
-    50423,
     50755,
     51184,
     52254,
@@ -961,14 +1216,16 @@
     54725,
     55104,
     55149,
+    55568,
     55668,
     56336,
     56935,
     57710,
     58022,
+    58215,
     58387,
     59376,
-    59636,
+    59451,
     61027,
     61403,
     62230,
@@ -977,7 +1234,9 @@
     65393
    ],
    "attrNodes": {
-    "3251": "str"
+    "3251": "str",
+    "4059": "str",
+    "10131": "dex"
    }
   }
  ],
@@ -988,7 +1247,9 @@
  "extraNodes": [
   "Event Horizon",
   "Chaos Inoculation",
-  "Mastered Darkness"
+  "Mastered Darkness",
+  "Honed Blade",
+  "Mind Eraser"
  ],
  "gear": {
   "focus": [
@@ -998,9 +1259,10 @@
    "Régénération fixe + Bouclier d'énergie en % sur les armures. Régénération de Mana pour Explosion calamiteuse. Baguette +2 chaos.",
    "Résistances à 75 % avant la fin de l'acte 6 (pénalité de −50 % ensuite). Esprit sur l'armure ou l'amulette pour Vitalité II.",
    "Bouclier d'énergie en %, régénération haute (« de la Résurgence »), chaos à 20 % ou plus, Esprit.",
-   "Optimisation : Bouclier d'énergie maximal, régénération maximale (« de l'Immortalité », « du Phénix »), chaos à 35 % ou plus.",
-   "Les dégâts viennent des niveaux : baguette +3 sorts de chaos avec 45 % de dégâts des sorts en plus, amulette +2 et focus +1 à tous les sorts. Ensuite 8 000 de Bouclier d'énergie ou plus et 120 % de régénération de Mana.",
-   "Baguette +4 avec deux préfixes de dégâts en plus, amulette +3 à tous les sorts, deux anneaux à 35-40 % de dégâts de chaos, 240 % de régénération de Mana. Garde le Bouclier d'énergie au-dessus de 10 500."
+   "Baguette : +3 sorts de chaos et ≈34 % de Dégâts des Sorts en plus (more), la meilleure ligne pour ton argent. Garde 140 PV/s de régénération.",
+   "Même équipement que le palier 7, plus deux Saphirs rares (dégâts de chaos, dégâts des sorts, régénération de Mana).",
+   "Baguette : +3 sorts de chaos et deux lignes de Dégâts des Sorts en plus (45 % et 20 %). Amulette : +2 à tous les sorts. 10 500 de Bouclier d'énergie.",
+   "Baguette : +4 sorts de chaos et deux lignes de Dégâts des Sorts en plus (52 % et 26 %), sur une base qui donne Trait de chaos. Amulette +3, Focus +1 et rune +1 à tous les sorts. Joyaux : Prisme de la Croyance et un Saphir rare."
   ],
   "slots": [
    {
@@ -1030,11 +1292,15 @@
       "family": "IncreaseSocketedGemLevel",
       "match": "[Cc]haos",
       "key": true,
-      "why": "plus gros gain de DPS : monte Explosion calamiteuse, Désespoir et Drain d'essence"
+      "why": "plus gros gain de DPS : monte Explosion calamiteuse, Désespoir et Drain d'essence. Exclut « +X à toutes les Aptitudes de Sort » : même famille"
      },
      {
       "family": "WeaponCasterDamagePrefix",
       "why": "multiplicateur de dégâts des sorts"
+     },
+     {
+      "family": "SpellDamageAndMana",
+      "why": "deuxième ligne de dégâts en plus, avec du Mana"
      },
      {
       "family": "IncreasedCastSpeed",
@@ -1047,6 +1313,14 @@
      {
       "family": "ManaRegeneration",
       "why": "Explosion calamiteuse coûte cher en Mana"
+     },
+     {
+      "family": "WitheredEffect",
+      "why": "utile avec Désintégration flétrissante",
+      "stages": [
+       10,
+       10
+      ]
      }
     ]
    },
@@ -1064,6 +1338,10 @@
       "family": "DefencesPercent",
       "key": true,
       "why": "gros bloc de Bouclier d'énergie"
+     },
+     {
+      "family": "WeaponCasterDamagePrefix",
+      "why": "dégâts des sorts en plus, à prendre dès le budget moyen"
      },
      {
       "family": "BaseLocalDefences",
@@ -1133,7 +1411,7 @@
      "file": "body.lua",
      "tag": "int_armour"
     },
-    "note": "Pièce la plus importante : c'est la seule qui peut avoir la régénération « du Phénix » (33 à 36 PV/s) et de l'Esprit.",
+    "note": "Pièce la plus importante : c'est la seule qui peut avoir la régénération « du Phénix » (33 à 36 PV/s).",
     "lines": [
      {
       "family": "LifeRegeneration",
@@ -1143,7 +1421,11 @@
      {
       "family": "BaseSpirit",
       "key": true,
-      "why": "Esprit pour Présence flétrissante + Vitalité II"
+      "why": "Esprit pour Présence flétrissante + Vitalité II (inutile ensuite : 10 suffisent)",
+      "stages": [
+       1,
+       6
+      ]
      },
      {
       "family": "DefencesPercent",
@@ -1313,12 +1595,22 @@
      {
       "family": "BaseSpirit",
       "key": true,
-      "why": "Esprit pour l'aura et Vitalité"
+      "why": "Esprit pour l'aura et Vitalité (inutile ensuite : 10 suffisent)",
+      "stages": [
+       1,
+       6
+      ]
      },
      {
       "family": "LifeRegeneration",
       "key": true,
       "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+     },
+     {
+      "family": "IncreaseSocketedGemLevel",
+      "match": "Aptitudes de Sort$",
+      "key": true,
+      "why": "monte tous tes sorts ; prioritaire en budget moyen et haut"
      },
      {
       "family": "EnergyShieldPercent",
@@ -1340,7 +1632,8 @@
       "family": "AllResistances",
       "why": "toutes les résistances élémentaires"
      }
-    ]
+    ],
+    "note": "À partir du palier 7, l'Amulette solaire fournit à elle seule l'Esprit nécessaire."
    },
    {
     "key": "rings",

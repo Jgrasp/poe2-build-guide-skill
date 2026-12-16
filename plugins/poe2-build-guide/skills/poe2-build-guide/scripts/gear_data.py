@@ -12,7 +12,7 @@ Sources :
 Config (cfg["gear"]) : voir examples/demon-form-hexblast.json
   slots[] : key, label, page (poe2db), bases = {"file": "helmet.lua", "tag": "int_armour"} (auto : meilleur
             BE au niveau) ou {"names": [...]} (liste fixe, filtrée par niveau), n (nb de propositions),
-            lines[] = {"family": famille poe2db, "match": regex optionnelle sur le texte FR, "why": raison},
+            lines[] = {"family": famille poe2db, "match": regex optionnelle sur le texte FR, "why": raison, "stages": [premier, dernier] palier optionnel},
             note (texte libre), implicit_fr {nom anglais: texte FR} pour les bijoux/ceintures.
   focus[] : une phrase par palier, « lignes à privilégier » générales.
 Pour chaque palier, la valeur affichée est le meilleur palier d'affixe disponible au niveau du palier
@@ -102,6 +102,7 @@ def main():
                                   implicit=sl.get('implicit_fr', {}).get(b['en'], '')))
             lines = []
             for ln in sl['lines']:
+                if not ln.get('stages', [1, 99])[0] <= si + 1 <= ln.get('stages', [1, 99])[1]: continue
                 cands = [m for m in M if ln['family'] in m['fam'] and m['lvl'] <= L
                          and (not ln.get('match') or re.search(ln['match'], m['txt']))]
                 if not cands: continue

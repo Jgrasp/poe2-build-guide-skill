@@ -138,11 +138,36 @@ def from_code(code):
     return zlib.decompress(base64.urlsafe_b64decode(code.strip() + '=' * (-len(code.strip()) % 4))).decode('utf-8')
 
 
+def skill_types():
+    """skillId -> (types de la compétence, types exigés par le soutien). Exigence lue seulement si elle n'a pas d'opérateur AND / NOT / OR."""
+    import glob, re
+    out = {}
+    for f in glob.glob(os.path.join(P.POB_DIR, 'Data', 'Skills', '*.lua')):
+        for b in re.split(r'\nskills\["', open(f, encoding='utf-8').read())[1:]:
+            t = re.search(r'\n\tskillTypes = \{(.*?)\}', b); r = re.search(r'\n\trequireSkillTypes = \{(.*?)\}', b)
+            req = re.findall(r'SkillType\.(\w+)', r.group(1)) if r else []
+            out[b.split('"')[0]] = (set(re.findall(r'\[SkillType\.(\w+)\]', t.group(1))) if t else set(), [] if {'AND', 'OR', 'NOT'} & set(req) else req)
+    return out
+
+
+def type_errors(st, G):
+    """Un soutien sans aucun des types exigés ne fait rien : PoB l'accepte sans prévenir (ex. Hex Bloom sur Contagion)."""
+    T = skill_types(); errs = []
+    for s in st['skills']:
+        act = T.get(G.get(s['gems'][0], {}).get('skillId'), (set(), []))[0]
+        for g in s['gems'][1:]:
+            req = T.get(G.get(g, {}).get('skillId'), (set(), []))[1]
+            if act and req and not act & set(req):
+                errs.append(f'« {g} » ne soutient pas « {s["gems"][0]} » (exige {" ou ".join(req)})')
+    return errs
+
+
 def check_supports(st):
     """Règles du jeu que PoB NE vérifie PAS :
     - chaque gemme de soutien ne peut être utilisée qu'une fois sur tout le personnage ;
     - un soutien de rang N n'est disponible qu'à partir d'un certain niveau (P.SUPPORT_TIER_LEVEL)."""
     G = P.gems(); errs = []; seen = {}
+    errs += type_errors(st, G)
     for s in st['skills']:
         for g in s['gems'][1:]:
             if g in seen:

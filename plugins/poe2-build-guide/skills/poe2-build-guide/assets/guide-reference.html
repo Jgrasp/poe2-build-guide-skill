@@ -193,13 +193,13 @@ footer{color:var(--mute);font-size:15px}
   <h2>Trois budgets, et ce qu'ils permettent contre les boss</h2>
   <p>Le petit budget sert à monter et à faire les premières cartes. Pour les boss finaux, vise le budget moyen. Le haut budget est un plafond : presque toutes les lignes y sont proches de leur maximum.</p>
   <div class="scroll"><table class="stack">
-   <thead><tr><th>Budget</th><th>DPS moyen sur 60 s</th><th>Bouclier d'énergie + Vie libre</th><th>Boss à 5 M de PV</th><th>Boss à 22 M de PV (Uber)</th></tr></thead>
+   <thead><tr><th>Budget</th><th>Bouclier d'énergie + Vie libre</th><th>Boss de carte niv. 79<br>1,8 M de PV</th><th>Arbitre de cendres<br>4,3 M de PV</th><th>Arbiter of Divinity<br>7,1 M de PV</th><th>Xesht et The Bodach<br>10,4 et 13,1 M de PV</th></tr></thead>
    <tbody>
-    <tr><td><b>Entrée en cartes</b> (palier 6)</td><td>≈22 700 en pointe</td><td>pas encore en Vie basse</td><td>à éviter</td><td>non</td></tr>
-    <tr><td><b>Petit, arbre de leveling</b> (palier 7)</td><td>≈32 500</td><td>7 610</td><td>≈2 min 35</td><td>non</td></tr>
-    <tr><td><b>Petit, arbre refondu</b></td><td>≈52 000 à 60 000</td><td>6 792 dans PoB, ≈7 600 avec Couronne illuminée</td><td>≈1 min 25 à 1 min 35</td><td>non</td></tr>
-    <tr><td><b>Moyen</b> (palier 8)</td><td>≈145 000 à 170 000</td><td>8 828</td><td>≈30 à 35 s</td><td>≈2 min 10 à 2 min 30</td></tr>
-    <tr><td><b>Haut</b> (palier 9)</td><td>≈375 000 à 435 000</td><td>11 488</td><td>≈12 s</td><td>≈50 s à 1 min</td></tr>
+    <tr><td><b>Entrée en cartes</b> (palier 6)</td><td>pas encore en Vie basse</td><td>≈20 s (cartes niv. 65)</td><td>à éviter</td><td>non</td><td>non</td></tr>
+    <tr><td><b>Petit, arbre de leveling</b> (palier 7)</td><td>7 610</td><td>≈55 s</td><td>≈2 min 10</td><td>≈3 min 40</td><td>non</td></tr>
+    <tr><td><b>Petit, arbre refondu</b></td><td>6 792 dans PoB, ≈7 600 avec Couronne illuminée</td><td>≈30 à 35 s</td><td>≈1 min 10 à 1 min 20</td><td>≈2 min à 2 min 15</td><td>≈3 min à 4 min 10</td></tr>
+    <tr><td><b>Moyen</b> (palier 8)</td><td>8 828</td><td>≈12 s</td><td>≈25 à 30 s</td><td>≈42 à 49 s</td><td>≈1 min à 1 min 30</td></tr>
+    <tr><td><b>Haut</b> (palier 9)</td><td>11 488</td><td>≈5 s</td><td>≈10 à 11 s</td><td>≈16 à 19 s</td><td>≈24 à 35 s</td></tr>
    </tbody>
   </table></div>
   <p style="margin-top:10px">Ces durées supposent que tu frappes sans arrêt. En combat réel, avec les esquives et les phases, compte au moins le double.</p>
@@ -210,7 +210,7 @@ footer{color:var(--mute);font-size:15px}
    <li><b>Budget moyen</b> : tu survis à l'orbe normal, avec ≈500 de marge. L'orbe Uber te tue.</li>
    <li><b>Haut budget</b> : tu survis aux deux orbes. L'attaque de zone Uber reste mortelle dans le pire cas.</li>
   </ul>
-  <div class="note"><b>Ce qui n'est pas sûr.</b> Je n'ai trouvé aucune mesure fiable des PV des boss en 1.0. Les 5 et 22 millions viennent d'un guide 0.5.2 qui les donne comme une estimation. D'autres guides 0.5 conseillent 600 000 à 1 million de DPS pour l'Arbitre, sans dire comment ils arrivent à ce chiffre : même le haut budget est en dessous. Avant d'investir dans les cartes, fais un essai sur un boss de carte et chronomètre-le.</div>
+  <div class="note"><b>D'où viennent les PV.</b> Des données du jeu publiées par poe2db, metabot et PoB : Vie de base du niveau × multiplicateur du boss × 29 (bonus des boss « uniques »), en solo. <b>Ce qui n'est pas sûr :</b> les versions Uber, dont je n'ai trouvé ni le niveau ni les PV. Un guide 0.5.2 parle de plus de 22 M pour l'Arbitre : il faudrait alors ≈2 min 10 à 2 min 30 en budget moyen, ≈50 s à 1 min en haut budget. Les coups de l'Arbitre datent de la 0.3.1. Enfin, d'autres guides 0.5 conseillent 600 000 à 1 million de DPS pour l'Arbitre : c'est plus confortable, mais les PV ne l'imposent pas.</div>
  </div>
 </section>
 
@@ -276,7 +276,7 @@ footer{color:var(--mute);font-size:15px}
 <footer class="band alt">
  <div class="wrap">
   <p><b>Limites.</b> PoB ne modélise ni le bonus de mi-durée d'Explosion calamiteuse, ni la réduction de durée de Fatalité inexorable : les « DPS réels » du guide viennent d'un calcul du cycle complet sur un boss, à partir des valeurs de PoB (dégâts par coup, vitesses, délai et durée de la malédiction, Souffle funeste, Drain d'essence et Contagion). La qualité d'Explosion calamiteuse est comptée à 0 % jusqu'au palier 5, 10 % au palier 6, 20 % à partir du palier 7. Les points de quête par acte sont estimés. L'équipement est modélisé en mods personnalisés, parce que les outils d'objets du MCP plantent avec PoB 0.26. Les épreuves d'ascension sont placées d'après les guides, pas d'après un test en jeu.</p>
-  <p>Noms français et icônes : <a href="https://poe2db.tw/fr/">poe2db.tw (fr)</a>. Données de jeu : PoB PoE2 0.26.0. Guides : <a href="https://conquestcapped.com/guides/path-of-exile-2/demon-form-infernalist-build/">Conquest Capped (1.0)</a> · <a href="https://poeatlasplanner.com/poe2/builds/demon-form-infernalist">PoE Atlas Planner (1.0)</a> · <a href="https://luxthos.com/guides/path-of-exile-2/builds/infernalist-leveling-guide">Luxthos (1.0)</a>. Boss : <a href="https://note.com/koni_pu3/n/ne72e4baab036?hl=en">coups de l'Arbitre mesurés (0.3.1)</a> · <a href="https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/">PV estimés (0.5.2)</a> · <a href="https://poe2.stratlore.com/en/bosses/arbiter-of-ash/">DPS conseillé (0.5.4)</a>. Guide mis à jour le 16/12/2026.</p>
+  <p>Noms français et icônes : <a href="https://poe2db.tw/fr/">poe2db.tw (fr)</a>. Données de jeu : PoB PoE2 0.26.0. Guides : <a href="https://conquestcapped.com/guides/path-of-exile-2/demon-form-infernalist-build/">Conquest Capped (1.0)</a> · <a href="https://poeatlasplanner.com/poe2/builds/demon-form-infernalist">PoE Atlas Planner (1.0)</a> · <a href="https://luxthos.com/guides/path-of-exile-2/builds/infernalist-leveling-guide">Luxthos (1.0)</a>. Boss : <a href="https://note.com/koni_pu3/n/ne72e4baab036?hl=en">coups de l'Arbitre mesurés (0.3.1)</a> · <a href="https://poe2db.tw/us/Monster">bonus de Vie des boss</a> · <a href="https://metabot.gg/en/path-of-exile-2/bosses">multiplicateurs par boss (1.0.0b)</a> · <a href="https://www.switchbladegaming.com/path-of-exile-2/endgame-boss-guide/">PV Uber estimés (0.5.2)</a> · <a href="https://poe2.stratlore.com/en/bosses/arbiter-of-ash/">DPS conseillé (0.5.4)</a>. Guide mis à jour le 16/12/2026.</p>
  </div>
 </footer>
 

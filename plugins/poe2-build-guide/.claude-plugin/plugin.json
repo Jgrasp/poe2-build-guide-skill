@@ -1,6 +1,6 @@
 {
   "name": "poe2-build-guide",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Crée un guide de build Path of Exile 2 complet en français : paliers vérifiés dans Path of Building, codes PoB, arbre de passifs interactif, équipement par acte, page web.",
   "author": { "name": "Jgrasp" },
   "homepage": "https://github.com/Jgrasp/poe2-build-guide-skill",

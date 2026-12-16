@@ -105,9 +105,9 @@ footer{color:var(--mute);font-size:15px}
   <div>
    <div class="sigil"><img src="icones/demon_form.webp" alt="Icône de Forme démoniaque"><span>Sorcière · Infernaliste<br>Forme démoniaque + Explosion calamiteuse</span></div>
    <h1>Demon Form Hexblast, de l'acte 1 à la Vie basse</h1>
-   <p class="lede">Explosion calamiteuse fait exploser tes malédictions. La Forme démoniaque reste active en permanence grâce à la régénération de Vie fixe. Main de Beidat et Regard de Beidat te mettent en Vie basse permanente, avec plus de 8 000 de Bouclier d'énergie au niveau 90. Aucun point à rembourser jusqu'au palier 7, puis une seule refonte de l'arbre (34 points) au niveau 90.</p>
+   <p class="lede">Explosion calamiteuse fait exploser tes malédictions. À partir de l'acte 4, la Forme démoniaque reste active en permanence grâce à la régénération de Vie fixe. Main de Beidat et Regard de Beidat te mettent en Vie basse permanente, avec plus de 8 000 de Bouclier d'énergie au niveau 90. Aucun point à rembourser jusqu'au palier 7, puis une seule refonte de l'arbre (34 points) au niveau 90.</p>
    <div class="tags"><span class="tag">PoE2 1.0, noms du jeu en français</span><span class="tag">Vérifié dans PoB 0.26</span><span class="tag">Échange · softcore</span><span class="tag">Aucun unique requis</span></div>
-   <div class="note">La Forme démoniaque devient permanente au <b>palier 3</b> (acte 3) : à partir de là, la régénération dépasse la perte de Vie à 10 charges de Flamme démoniaque.</div>
+   <div class="note">La Forme démoniaque devient permanente à la <b>fin de l'acte 3</b> avec un bon équipement, sinon à l'<b>acte 4</b>. Avant, c'est un bonus temporaire : <a href="#forme">quand en sortir, et le seuil à atteindre</a>.</div>
   </div>
   <div class="chart">
    <h3>Régénération nette en Forme démoniaque (10 Flammes)</h3>
@@ -179,8 +179,18 @@ footer{color:var(--mute);font-size:15px}
     <li><div><b>Convalescence</b> dès que ton Bouclier d'énergie descend sous la moitié. C'est un sort, donc la forme reste active.</div></li>
     <li><div><b>Palier 10</b> : remplace Drain d'essence par <b>Trait de chaos</b>, le sort gratuit de la baguette. Il pose 3 Flétrissements par coup. Compte 1 ou 2 cycles pour arriver aux 10 cumuls.</div></li>
     <li><div><b>Jamais d'attaque</b> ni de compétence qui n'est pas un sort : ça annule la forme.</div></li>
-    <li><div>À 1 PV, la forme s'arrête : recule pendant que le Bouclier d'énergie encaisse, puis relance-la.</div></li>
+    <li><div><b>Si elle n'est pas encore permanente</b>, réactive-la pour en sortir <b>vers 50 % de Vie</b>. Elle s'arrête seule à 1 PV, et le coup suivant peut te tuer. Elle revient 15 s après.</div></li>
    </ol>
+   <h3 id="forme" style="margin-top:26px">Forme démoniaque : permanente ou pas ?</h3>
+   <p>Elle tient sans limite quand ta régénération de Vie <b>en forme humaine</b> atteint ce seuil (perte à 10 Flammes) :</p>
+   <div class="scroll"><table><thead><tr><th>Niveau</th><th>Régénération nécessaire</th></tr></thead><tbody><tr><td>22</td><td>27 PV/s</td></tr><tr><td>26</td><td>30 PV/s</td></tr><tr><td>31</td><td>35 PV/s</td></tr><tr><td>36</td><td>41 PV/s</td></tr><tr><td>41</td><td>51 PV/s</td></tr><tr><td>46</td><td>58 PV/s</td></tr><tr><td>52</td><td>66 PV/s</td></tr><tr><td>58</td><td>76 PV/s</td></tr><tr><td>64</td><td>86 PV/s</td></tr><tr><td>72</td><td>130 PV/s</td></tr><tr><td>78</td><td>141 PV/s</td></tr><tr><td>84</td><td>163 PV/s</td></tr><tr><td>90</td><td>185 PV/s</td></tr></tbody></table></div>
+   <p style="margin-top:12px">En dessous, voici combien de temps elle tient, calculé sans prendre de coups :</p>
+   <div class="scroll"><table><thead><tr><th>Équipement</th><th>Jusqu'à 50 % de Vie</th><th>Jusqu'à 1 PV</th></tr></thead><tbody>
+    <tr><td>Acte 2, peu de régénération</td><td>18 s</td><td>30 s</td></tr>
+    <tr><td>Acte 2, équipement du guide</td><td>52 s</td><td>94 s</td></tr>
+    <tr><td>Début de l'acte 3 (niv. 26)</td><td>46 s</td><td>84 s</td></tr>
+   </tbody></table></div>
+   <p style="margin-top:12px">Elle vaut le coup dès l'acte 2 : les coups de Drain d'essence passent de 191 à 297 DPS dans PoB (+55 %). Sans elle, Drain d'essence et Contagion suffisent pour avancer.</p>
   </div>
   <div>
    <h2>Gemmes endgame</h2>
@@ -327,14 +337,14 @@ const S=[
   items:["Résistance à la foudre pour l'acte 2","Régénération de Vie fixe sur 2 à 3 pièces (« de l'Hydre » dès le niveau 26)"],
   gear:"+1 sorts de chaos · 40 % dégâts des sorts · +100 Bouclier d'énergie · +150 Vie · 15 PV/s · +30 % résistances",
   k:[["536","Vie"],["174","Bouclier d'énergie"],["297","DPS"],["−6,3","PV/s en forme"]],
-  dec:"Forme démoniaque en burst seulement (packs denses, boss). S'il manque de l'Esprit, retire Vitalité I en premier."},
+  dec:"Forme démoniaque temporaire : active-la sur les gros groupes et les boss, sors vers 50 % de Vie en la réactivant, attends 15 s. Elle tient 52 s jusqu'à ce seuil avec cet équipement, 18 s avec peu de régénération. Sans elle, tu joues normalement. S'il manque de l'Esprit, retire Vitalité I en premier."},
  {n:"Palier 3",lv:"Acte 3 · niv. 25-35",pts:39,asc:"+ Chair altérée",regen:2.9,
   tree:["Spiral into Insanity","Insightfulness"],
   gems:[["Boss",["essence_drain","withering_touch","swift_affliction:I","rapid_casting"]],["Packs",["contagion","magnified_area","acrimony"]],["Malédiction (niv. 31, remplace Affaiblissement)",["despair","focused_curse"]],["Boss (niv. 31) — Destruction maîtrisée passe ici",["dark_effigy","controlled_destruction"]],["Aura",["withering_presence","vitality:I"]]],
   items:["Baguette +2 sorts de chaos, Focus avec Bouclier d'énergie","Armures à base de Bouclier d'énergie (Intelligence)","Suffixe « du Troll » (niveau 35, 9 à 13 PV/s)"],
   gear:"+2 sorts de chaos · 60 % dégâts des sorts · 10 % vitesse d'incantation · +300 Bouclier d'énergie · +250 Vie · 30 PV/s · +45 % résistances",
   k:[["788","Vie"],["716","Bouclier d'énergie"],["762 + 865","DPS (coups + DoT)"],["+2,9","PV/s en forme"]],
-  dec:"La Forme démoniaque devient permanente à partir d'ici. Maîtrise du chaos (rang 5) n'est pas encore disponible : elle arrive vers le niveau 55."},
+  dec:"La Forme démoniaque devient permanente en fin de palier, quand tu as 35 à 41 PV/s en forme humaine. Avant, sors vers 50 % de Vie. Si la régénération manque, elle le sera à l'acte 4. Maîtrise du chaos (rang 5) n'est pas encore disponible : elle arrive vers le niveau 55."},
  {n:"Palier 4",lv:"Acte 4 · niv. 35-45",pts:52,asc:"—",regen:25.8,
   tree:["Sanguimantic Rituals","Melding"],
   gems:[["Principal (niv. 41)",["hexblast","controlled_destruction","considered_casting","concentrated_area"]],["Malédiction",["despair","imminent_doom","compressed_duration:II"]],["Nettoyage",["contagion","magnified_area","acrimony"]],["DoT boss",["essence_drain","withering_touch","swift_affliction:II"]],["Aura",["withering_presence","vitality:I"]]],
@@ -409,8 +419,8 @@ function show(i){
 }
 track.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)show([...track.children].indexOf(b))});
 track.addEventListener('keydown',e=>{const c=[...track.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'&&c<S.length-1){show(c+1);track.children[c+1].focus()}if(e.key==='ArrowLeft'&&c>0){show(c-1);track.children[c-1].focus()}});
-function fromHash(){const m=/^#palier-(\d+)$/.exec(location.hash);show(m&&S[+m[1]-1]?+m[1]-1:0)}
-window.addEventListener('hashchange',fromHash);fromHash();
+function fromHash(){const m=/^#palier-(\d+)$/.exec(location.hash);if(m&&S[+m[1]-1])show(+m[1]-1)}
+window.addEventListener('hashchange',fromHash);show(0);fromHash();
 document.getElementById('endGems').innerHTML=END.map(g=>grp(g[0],g[1])).join('');
 const min=-15,max=80,pos=v=>(v-min)/(max-min)*100;
 document.getElementById('regenBars').innerHTML=S.map(s=>{

@@ -61,6 +61,7 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
    - bonus « d'un objet équipé » : PoB les additionne aux autres %, il ne les multiplie pas, et ils valent 0 avec un panier en lignes globales ;
    - nœuds exclus d'office de la recherche d'arbre, et stats que les regex ne reconnaissent pas ;
    - chaque ligne du panier existe-t-elle encore sur la pièce, et deux lignes de la même pièce ont-elles des familles différentes ? Lire la famille sur poe2db (`gear_data.poe2db_mods`), pas le `group` de PoB : « +sorts de chaos » et « +tous les sorts » sont exclusifs sur une baguette, PoB ne le dit pas ;
+   - un état annoncé « permanent » (forme, aura, régénération) l'est-il dès le début du palier, avec un équipement moyen ? Donner le seuil par niveau, la durée en dessous, et le jeu de repli ;
    - nombre de préfixes et suffixes réellement disponibles, et nombre d'emplacements de joyau ;
    - dégâts qui contournent le Bouclier d'énergie : ils fixent un plafond de coup encaissable ;
    - recaler le modèle sur au moins deux builds mesurés dans PoB (écart visé : 5 %).

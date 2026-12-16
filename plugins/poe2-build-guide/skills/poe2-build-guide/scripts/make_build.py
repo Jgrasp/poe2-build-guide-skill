@@ -34,6 +34,22 @@ def load(cfg_path):
 def compute(cfg, v, N, start, astart, pool, prio):
     out = []; taken = []; rest = list(prio); asc_ids = []
     for st in cfg['stages']:
+        if st.get('nodes'):  # étape « refonte » : arbre imposé (remboursement assumé), l'ascendance reste celle d'avant
+            asc_ids += [P.node_id(x, cfg['ascendClassName'], v) for x in st.get('asc', [])]
+            cur = {int(i) for i in st['nodes']} | {start}
+            adj = P.adjacency(v); seen = {start}; q = [start]
+            while q:
+                for y in adj[q.pop()]:
+                    if y in cur and y not in seen: seen.add(y); q.append(y)
+            bad = [i for i in cur if i != start and not N[i]['s'] and N[i]['t'] != 'j']
+            if seen != cur or bad:
+                raise SystemExit(f'{st["title"]} : nœuds non reliés {sorted(cur - seen)} ou non allouables {bad}')
+            if len(cur) - 1 > st['budget']:
+                raise SystemExit(f'{st["title"]} : {len(cur) - 1} points > budget {st["budget"]}')
+            ac, _ = P.steiner({i for i, n in N.items() if n['a'] == cfg['ascendClassName']}, [astart], asc_ids, v)
+            out.append(dict(stage=st, nodes=sorted(cur | ac), points=len(cur) - 1, asc_points=max(len(ac) - 1, 0),
+                            notables=[N[i]['n'] for i in sorted(cur) if N[i]['t'] in 'nk']))
+            continue
         asc_ids += [P.node_id(x, cfg['ascendClassName'], v) for x in st.get('asc', [])]
         progress = True
         while progress:
@@ -53,12 +69,12 @@ def compute(cfg, v, N, start, astart, pool, prio):
     return out
 
 
-def gem_xml(name, lvl):
+def gem_xml(name, lvl, quality=0):
     G = P.gems()
     if name not in G:
         raise KeyError(f'gemme inconnue dans Gems.lua : {name!r}')
     g = G[name]; sup = g['type'] == 'Support'
-    return (f'<Gem enabled="true" level="{1 if sup else lvl}" quality="0" count="1" nameSpec={qa(name)} '
+    return (f'<Gem enabled="true" level="{1 if sup else lvl}" quality="{0 if sup else quality}" count="1" nameSpec={qa(name)} '
             f'gemId={qa(g["gameId"])} skillId={qa(g["skillId"])} variantId={qa(g["variantId"])} '
             f'enableGlobal1="true" enableGlobal2="true"/>')
 
@@ -73,12 +89,13 @@ def attribute_choice(cfg, res):
     """Nœud d'attribut -> 'str' / 'dex' / 'int', dans l'ordre où les nœuds sont pris (les premiers vont en
     Dextérité puis en Force selon cfg['attributes'], les autres dans l'attribut par défaut)."""
     attr = P.attribute_nodes(cfg.get('treeVersion', '1_0'))
+    forced = {int(i): a for r in res for i, a in r['stage'].get('attrNodes', {}).items()}  # imposés par une étape « nodes »
     seen = []
     for r in res:
         for i in r['nodes']:
             if i in attr and i not in seen: seen.append(i)
     a = cfg.get('attributes', {}); n_dex = a.get('dex', 0); n_str = a.get('str', 0)
-    return {i: ('dex' if k < n_dex else 'str' if k < n_dex + n_str else a.get('default', 'int')) for k, i in enumerate(seen)}
+    return {i: ('dex' if k < n_dex else 'str' if k < n_dex + n_str else a.get('default', 'int')) for k, i in enumerate(seen)} | forced
 
 
 def build_xml(cfg, res, active, only=None):
@@ -94,7 +111,7 @@ def build_xml(cfg, res, active, only=None):
                      f'ascendClassId="{cfg["ascendClassId"]}" nodes="{",".join(map(str, r["nodes"]))}" masteryEffects="">'
                      f'<Sockets/><Overrides><AttributeOverride {ov}/></Overrides></Spec>')
         sk = ''.join(f'<Skill enabled="true" label={qa(s["label"])} mainActiveSkill="1" includeInFullDPS="nil">'
-                     + ''.join(gem_xml(g, st['gemLevel']) for g in s['gems']) + '</Skill>' for s in st['skills'])
+                     + ''.join(gem_xml(g, st['gemLevel'], st.get('gemQuality', 0)) for g in s['gems']) + '</Skill>' for s in st['skills'])
         sets.append(f'<SkillSet id="{k}" title={qa(st["title"])}>{sk}</SkillSet>')
         inp = [f'<CustomModifierBlock title="Equipement cible" enabled="true">{escape(chr(10).join(st["gear"]))}</CustomModifierBlock>']
         inp += [input_xml(kk, vv) for kk, vv in st.get('config', {}).items()]

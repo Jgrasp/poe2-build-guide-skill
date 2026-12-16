@@ -2,7 +2,8 @@
 
 Skill pour [Claude Code](https://claude.com/claude-code). Il produit un guide de build PoE2 complet, en français, de l'acte 1 à l'endgame :
 
-- **7 paliers vérifiés dans Path of Building.** Les arbres s'emboîtent d'un palier à l'autre, donc aucune respec n'est nécessaire.
+- **Des paliers vérifiés dans Path of Building.** Les arbres s'emboîtent pendant la progression. À haut niveau, une refonte peut être proposée si elle est nettement meilleure : la page montre alors les nœuds à rendre et à prendre.
+- **Trois budgets** (petit, moyen, haut) et une comparaison avec les PV et les coups des boss.
 - **Les codes PoB**, un par palier, plus un code complet qui contient tous les paliers sous forme de sets nommés.
 - **Un README** avec un glossaire français ↔ anglais (PoB n'existe qu'en anglais).
 - **Une page web** :

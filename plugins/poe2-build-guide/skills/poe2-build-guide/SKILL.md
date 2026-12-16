@@ -50,6 +50,11 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
    - Passer en revue **toutes** les gemmes de soutien compatibles (`requireSkillTypes` dans `sup_*.lua`). Chercher en particulier celles qui changent le rythme (durée, délai, déclenchement), pas seulement les « more damage ».
    - Mesurer chaque branche de l'arbre : retirer le notable (`build_simulate removeNodes`) et passer le résultat dans la métrique réelle. Ajouter les **emplacements de joyau** proches (coût en points, puis gain avec des joyaux rares plausibles, mesuré dans une variante importée).
    - Présenter les options avec ce qu'on gagne et ce qu'on perd, et dire ce qui reste estimé.
+3 ter. **Refonte, Mana, budgets et boss.**
+   - L'arbre de leveling emboîté n'est pas forcément le meilleur à haut niveau. Chercher aussi un arbre **à partir de zéro** au niveau final, puis le comparer. S'il gagne nettement, l'ajouter comme étape de refonte : `nodes` (liste complète des nœuds hors ascendance) et `attrNodes` (`{"id": "str"}`) dans le palier. `make_build.py` vérifie qu'il est relié et dans le budget, et la page montre les nœuds à rendre. Exclure les nœuds `unlockConstraint` (réservés à une autre ascendance) et « Mastery ».
+   - Donner le DPS **sur 60 s, Mana compris** (réserve + fiole + régénération), pas seulement en pointe.
+   - Proposer **trois budgets** (petit jusqu'aux cartes, moyen, haut) avec des affixes réels de `ModItem.lua`, et revérifier que l'arbre reste le meilleur avec chaque équipement.
+   - Répondre à « est-ce viable contre les boss ? » : durée du combat, et réserve (BE + Vie libre) contre les plus gros coups mesurés. Les `BossSkills.lua` de PoB viennent de PoE 1 : ne pas s'en servir. Dire ce qui n'est pas confirmé pour la version actuelle.
 4. **Écrire la config** `builds/<nom>/config.json`, sur le modèle de `${CLAUDE_SKILL_DIR}/examples/demon-form-hexblast.json` :
    - classe (`className`, qui fixe aussi la variante des nœuds propres à la classe), ascendance, `classStart` (nom tree.lua en majuscules) ;
    - `notablePriority` : ordre de leveling, nom du nœud pour la classe (ex. « Raw Destruction ») ou nom générique (« Raw Power ») ;
@@ -113,8 +118,8 @@ Le résultat attendu ressemble au guide Demon Form Hexblast. Avant de commencer,
 ## Ce que doit contenir la page (checklist)
 
 - **Hero** : titre, identité du build, tags, et un graphique de la métrique clé par palier (ici la régénération nette en forme).
-- **Navigation collante** : Progression, Équipement, Arbre, Ascendance, Mécaniques, Rotation et gemmes, Objets, Pièges, Améliorer, Code PoB.
-- **Frise de 7 paliers** en onglets (hash `#palier-N`). Pour chaque palier :
+- **Navigation collante** : Progression, Équipement, Arbre, Ascendance, Mécaniques, Rotation et gemmes, Budgets et boss, Objets, Pièges, Améliorer, Code PoB.
+- **Frise des paliers** en onglets (hash `#palier-N`). Pour chaque palier :
   - KPIs PoB ;
   - passifs FR + EN ;
   - note de décision ;

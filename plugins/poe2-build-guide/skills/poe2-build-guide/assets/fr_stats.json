@@ -19,7 +19,13 @@
   "Life Regeneration Rate": "Taux de régénération de Vie",
   "Life": "Vie",
   "Infernalist": "Infernaliste (départ)",
-  "Spell and Minion Damage": "Dégâts des sorts et des créatures"
+  "Spell and Minion Damage": "Dégâts des sorts et des créatures",
+  "Intelligence": "Intelligence",
+  "Life and Mana Regeneration Rate": "Régénération de Vie et de Mana",
+  "Mana Cost Efficiency": "Efficacité des coûts en Mana",
+  "Mana Regeneration": "Régénération de Mana",
+  "Reduced Duration": "Durée réduite",
+  "Spell Area Damage": "Dégâts de zone des sorts"
  },
  "stats": {
   "+5 to any Attribute": "+5 à n'importe quel Attribut",
@@ -47,6 +53,12 @@
   "3% increased maximum Life": "3% d'Augmentation de la Vie maximale",
   "10% increased Chaos Damage": "10% d'Augmentation des Dégâts de Chaos",
   "8% increased Spell Damage": "8% d'Augmentation des Dégâts des Sorts",
-  "Minions deal 8% increased Damage": "Les Créatures ont 8% d'Augmentation de Dégâts"
+  "Minions deal 8% increased Damage": "Les Créatures ont 8% d'Augmentation de Dégâts",
+  "+8 to Intelligence": "+8 d'Intelligence",
+  "10% increased Mana Regeneration Rate": "10% d'Augmentation du Taux de Régénération de Mana",
+  "10% increased Spell Area Damage": "10% d'Augmentation des Dégâts de zone des Sorts",
+  "8% increased Mana Cost Efficiency": "8% d'Augmentation de l'Efficacité des Coûts en Mana",
+  "8% reduced Skill Effect Duration": "8% de Réduction de la Durée des Effets des Aptitudes",
+  "Minions deal 10% increased Damage": "Les Créatures ont 10% d'Augmentation de Dégâts"
  }
 }

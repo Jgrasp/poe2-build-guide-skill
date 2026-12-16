@@ -42,3 +42,7 @@
 .tTip .atc{margin-top:6px}
 b.at-int,.tTip .atc.at-int b{color:#7fb2f5}b.at-str,.tTip .atc.at-str b{color:#f07b66}b.at-dex,.tTip .atc.at-dex b{color:#7ed58a}
 .tL text.atn.at-str{fill:#f07b66}.tL text.atn.at-dex{fill:#7ed58a}
+/* refonte : nœuds rendus à ce palier */
+.tN circle.out{fill:none;stroke:var(--blood);stroke-width:18;stroke-dasharray:34 18;stroke-opacity:1}
+.tL text.out{display:block;fill:var(--blood)}.tL text.atl.out{display:none}
+.tSum b.tOut{color:var(--blood)}

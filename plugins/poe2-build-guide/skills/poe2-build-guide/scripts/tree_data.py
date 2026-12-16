@@ -24,7 +24,7 @@ def main():
     frp = os.path.join(bdir, 'fr.json')
     fr = json.load(open(frp, encoding='utf-8'))['nodes'] if os.path.exists(frp) else {}
     shared = json.load(open(os.path.join(HERE, '..', 'assets', 'fr_stats.json'), encoding='utf-8'))
-    final = set(st['stages'][-1])
+    final = set().union(*st['stages'])  # tous les paliers : une refonte peut rendre des nœuds
     main_ids = [i for i in final if not N[i]['a']]
     xs = [N[i]['x'] for i in main_ids]; ys = [N[i]['y'] for i in main_ids]
     M = cfg.get('treeMargin', 1400)

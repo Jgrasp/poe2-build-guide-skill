@@ -73,7 +73,7 @@ def main():
     for n in nodes:
         p = page(n, dl)
         if not p: miss.append(n); continue
-        out['nodes'][n] = dict(fr=p['fr'], stats=p['stats'])
+        out['nodes'][n] = dict(fr=p['fr'], stats=cfg.get('frOverrides', {}).get(n, p['stats']))  # page homonyme : corriger à la main
     json.dump(out, open(os.path.join(bdir, 'fr.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for k, v in {**out['gems'], **out['nodes']}.items():
         print(f'{k} -> {v["fr"]}')

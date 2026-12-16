@@ -419,14 +419,14 @@ function show(i){
 }
 track.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)show([...track.children].indexOf(b))});
 track.addEventListener('keydown',e=>{const c=[...track.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'&&c<S.length-1){show(c+1);track.children[c+1].focus()}if(e.key==='ArrowLeft'&&c>0){show(c-1);track.children[c-1].focus()}});
-function fromHash(){const m=/^#palier-(\d+)$/.exec(location.hash);if(m&&S[+m[1]-1])show(+m[1]-1)}
-window.addEventListener('hashchange',fromHash);show(0);fromHash();
+function fromHash(first){const m=/^#palier-(\d+)$/.exec(location.hash);if(m&&S[+m[1]-1])show(+m[1]-1);else if(first===true)show(0)}
+window.addEventListener('hashchange',fromHash);fromHash(true);
 document.getElementById('endGems').innerHTML=END.map(g=>grp(g[0],g[1])).join('');
 const min=-15,max=80,pos=v=>(v-min)/(max-min)*100;
 document.getElementById('regenBars').innerHTML=S.map(s=>{
- if(s.regen===null)return `<div class="bar"><span>${s.n}</span><div class="t"><div class="zero"></div></div><span class="v" style="color:var(--mute)">—</span></div>`;
+ if(s.regen===null)return `<div class="bar"><span>${s.n}</span><div class="t"><div class="zero" style="left:calc(${pos(0)}% - 1px)"></div></div><span class="v" style="color:var(--mute)">—</span></div>`;
  const a=pos(Math.min(0,s.regen)),b=pos(Math.max(0,s.regen)),neg=s.regen<0;
- return `<div class="bar"><span>${s.n}</span><div class="t"><div class="f" style="left:${a}%;width:${b-a}%;background:${neg?'var(--blood)':'var(--ember)'}"></div><div class="zero"></div></div><span class="v" style="color:${neg?'var(--blood)':'var(--ink)'}">${s.regen>0?'+':''}${String(s.regen).replace('.',',')}</span></div>`}).join('');
+ return `<div class="bar"><span>${s.n}</span><div class="t"><div class="f" style="left:${a}%;width:${b-a}%;background:${neg?'var(--blood)':'var(--ember)'}"></div><div class="zero" style="left:calc(${pos(0)}% - 1px)"></div></div><span class="v" style="color:${neg?'var(--blood)':'var(--ink)'}">${s.regen>0?'+':''}${String(s.regen).replace('.',',')}</span></div>`}).join('');
 const SUF=[["de la Convalescence · 47",18,"aussi sur les anneaux"],["de la Récupération · 58",23,"+ casque, bottes"],["de la Résurgence · 68",29,"armure, ceinture, amulette"],["de l'Immortalité · 75",33,"armure, amulette"],["du Phénix · 81",36,"armure seulement"]];
 document.getElementById('sufBars').innerHTML=SUF.map(s=>`<div class="bar"><span>${s[0]}</span><div class="t"><div class="f" style="left:0;width:${s[1]/36*100}%;background:var(--ember)"></div></div><span class="v">${s[1]} PV/s</span></div><div style="font-size:13px;color:var(--mute);margin:-4px 0 4px 11.2em">${s[2]}</div>`).join('');
 document.getElementById('copyBtn').addEventListener('click',async()=>{const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(document.getElementById('code').textContent.trim());m.textContent='Copié.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);m.textContent='Sélectionné : Ctrl+C pour copier.'}});

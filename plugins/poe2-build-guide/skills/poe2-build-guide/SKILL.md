@@ -44,9 +44,9 @@ Exemple complet, pour le niveau de détail attendu (ce n'est pas un modèle de b
    - l'ascendance à côté ;
    - pour une refonte, les nœuds à rendre.
 6. **L'équipement à porter par palier**, pour chaque emplacement :
-   - plusieurs propositions de bases, **avec images** ;
+   - plusieurs propositions de bases, **avec images**, et laquelle prendre (`pick` dans la config : la 1re prioritaire, au choix, ou à porter ensemble ; à égalité de Bouclier d'énergie, « équivalente ») ;
    - les **lignes à privilégier dans l'ordre**, avec leur valeur atteignable au niveau du palier, préfixe ou suffixe et nom français de l'affixe ;
-   - une phrase « à privilégier » par palier ;
+   - une phrase « budget serré » par palier, et pour chaque pièce un bloc **Minimum** (1 à 3 lignes, `min` dans la config, valeur d'objet ordinaire) puis **Si tu as les moyens**, replié : l'utilisateur trouvait les prérequis des actes 3-4 « méga chers » quand toutes les lignes étaient affichées à leur valeur max ;
    - les uniques abordables qui changent vraiment le leveling.
 7. **Les trois budgets** (petit, moyen, haut) et le verdict contre les boss finaux, repris du calcul avec leurs chiffres, sans les embellir.
 8. **Un impact chiffré pour chaque proposition** (règle du CLAUDE.md) : DPS, PV et BE, résistances (cap 75 %), et ce qu'on perd.
@@ -84,7 +84,8 @@ Exemple complet, pour le niveau de détail attendu (ce n'est pas un modèle de b
   - note de décision ;
   - « À retenir » ;
   - gemmes avec icônes ;
-  - puis, synchronisés avec le palier : **Gemmes : ce qui change** (ajouts, retraits, déplacements, rangs, niveau, châsses et orbes, groupes avec leurs châsses pleines, à ouvrir, libres ou verrouillées), **Équipement à porter** et **Arbre de passifs**.
+  - puis, synchronisés avec le palier, dans cet ordre : **Arbre de passifs** ; **Gemmes : ce qui change** (une liste d'actions numérotée pour ce qui ne se voit pas dans les groupes : retraits, orbes, niveau ; puis les groupes qui changent, avec une étiquette nouveau / vient de X / remplace X sur chaque gemme et leurs châsses ; les groupes inchangés sur une ligne) ; **Équipement à porter**.
+  - Les choix de quête dans « À retenir » : juste quoi prendre (« Servi : Breuvage du Voile »). Le détail chiffré va dans le README, pas sur la page.
 - **Ascendance** : 4 cartes dans l'ordre, et l'alternative chiffrée.
 - **Mécaniques 1.0** : tableau mécanique / valeur PoB / conséquence.
 - **Rotation**, gemmes endgame, priorités d'objets, pièges, amélioration continue.

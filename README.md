@@ -11,13 +11,13 @@ Ensemble, ils livrent :
 
 - **Une progression rapide et sûre**, en paliers vérifiés dans Path of Building. Les arbres s'emboîtent pendant le leveling, et les paliers suivent le niveau, pas l'acte. Si la mécanique visée n'est pas encore tenable au début, une compétence de transition est proposée, avec le seuil où basculer.
 - **Une refonte possible à haut niveau**, si un arbre repensé à partir de zéro est nettement meilleur : la page montre les nœuds à rendre et à prendre.
-- **L'équipement à chercher à chaque palier** : bases illustrées, lignes d'affixes à privilégier avec leurs valeurs, uniques utiles.
+- **L'équipement à chercher à chaque palier** : bases illustrées (la prioritaire, les équivalentes), un **minimum** de 1 à 3 lignes avec la valeur d'un objet ordinaire, puis les lignes « si tu as les moyens », uniques utiles.
 - **Trois budgets** (petit, moyen, haut), avec DPS tenu sur 60 s, survie, PV des boss calculés depuis les données du jeu, et comparaison avec d'autres builds 1.0 importés dans PoB.
 - **Les codes PoB**, un par palier, plus un code complet qui contient tous les paliers sous forme de sets nommés.
 - **Un README** avec un glossaire français ↔ anglais (PoB n'existe qu'en anglais).
 - **Une page web** :
   - icônes des gemmes ;
-  - à chaque palier, **ce qui change dans les gemmes** : gemmes actives et soutiens à ajouter, retirer, déplacer ou passer au rang supérieur, niveau à atteindre, et **Châsses de Gemme de soutien à débloquer** avec l'Orbe de joaillier qu'il faut (mineur, majeur, parfait) ;
+  - à chaque palier, **ce qui change dans les gemmes** : une liste d'actions (retraits, Orbe de joaillier à utiliser pour débloquer une Châsse de Gemme de soutien, niveau à atteindre), puis les seuls groupes qui changent, chaque gemme étiquetée (nouvelle, vient de…, remplace…) ;
   - arbre de passifs interactif (zoom, passifs pris et nouveaux en surbrillance, attribut à choisir sur chaque nœud « +5 », infobulles en français, ascendance) ;
   - équipement à porter à chaque palier ;
   - code PoB à copier.

@@ -1,6 +1,6 @@
 {
   "name": "poe2-build-guide",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "Deux skills pour Path of Exile 2 en français, pour n'importe quel build : calcul (paliers vérifiés dans Path of Building, gemmes, objets, refonte, trois budgets jugés contre les boss) et rendu (tutoriel et page web : changements de gemmes et châsses de soutien par palier, arbre interactif, équipement illustré).",
   "author": {
     "name": "Jgrasp"

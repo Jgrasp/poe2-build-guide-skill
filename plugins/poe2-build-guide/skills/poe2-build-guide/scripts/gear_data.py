@@ -15,7 +15,12 @@ Config (cfg["gear"]) : voir poe2-build-calc/examples/demon-form-hexblast.json
             lines[] = {"family": famille poe2db, "match": regex optionnelle sur le texte FR, "why": raison, "stages": [premier, dernier] palier optionnel},
             note (texte libre), implicit_fr {nom anglais: texte FR} pour les bijoux/ceintures.
   focus[] : une phrase par palier, « lignes à privilégier » générales.
-Pour chaque palier, la valeur affichée est le meilleur palier d'affixe disponible au niveau du palier
+  lines[].min = [premier, dernier] palier où la ligne fait partie du « Minimum » (les autres vont dans « Si tu as les moyens »)
+  cheapUntil : jusqu'à ce palier, une ligne minimum affiche le palier d'affixe juste en dessous du meilleur (objet ordinaire)
+  minNote {slot: texte} : phrase affichée quand un emplacement n'a aucune ligne minimum.
+  slots[].pick = [[mode, premier, dernier], …] : "first" (défaut, la 1re base proposée est prioritaire),
+            "any" (au choix), "all" (à porter ensemble, ex. charmes) ; pickText {mode: raison affichée}.
+Sinon, la valeur affichée est le meilleur palier d'affixe disponible au niveau du palier
 (niveau d'objet ≈ niveau de zone). Une ligne pas encore disponible n'est pas affichée.
 """
 import sys, os, re, json, html, time, urllib.request
@@ -107,16 +112,27 @@ def main():
                 cands = [m for m in M if ln['family'] in m['fam'] and m['lvl'] <= L
                          and (not ln.get('match') or re.search(ln['match'], m['txt']))]
                 if not cands: continue
-                best = max(cands, key=lambda m: m['lvl'])
-                lines.append(dict(txt=best['txt'], affix=best['name'], ps=best['ps'], lvl=best['lvl'], why=ln.get('why', ''),
-                                  key=bool(ln.get('key'))))
-            slots.append(dict(key=sl['key'], label=sl['label'], bases=bases, lines=lines, note=sl.get('note', '')))
+                cands.sort(key=lambda m: -m['lvl'])
+                mn = ln.get('min', [0, 0])
+                is_min = mn[0] <= si + 1 <= mn[1]
+                pick = cands[0]
+                # minimum : palier d'affixe juste en dessous du meilleur (objet ordinaire), jusqu'au palier cheapUntil
+                if is_min and si + 1 <= G.get('cheapUntil', 0):
+                    pick = next((m for m in cands if m['lvl'] < cands[0]['lvl']), cands[0])
+                lines.append(dict(txt=pick['txt'], ps=pick['ps'], lvl=pick['lvl'], why=ln.get('why', ''), min=is_min))
+            # choix de la base : "first" (la 1re est prioritaire), "any" (au choix), "all" (à porter ensemble)
+            mode = 'first'
+            for m, a, z in sl.get('pick', []):
+                if a <= si + 1 <= z: mode = m
+            slots.append(dict(key=sl['key'], label=sl['label'], bases=bases, lines=lines, note=sl.get('note', ''),
+                              minNote=G.get('minNote', {}).get(sl['key'], ''), pick=mode,
+                              pickText=sl.get('pickText', {}).get(mode, '')))
         out.append(dict(focus=G.get('focus', [''] * len(cfg['stages']))[si], slots=slots))
     json.dump(dict(stages=out), open(os.path.join(bdir, 'gear.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for si, s in enumerate(out, 1):
         print(f'— palier {si}')
         for sl in s['slots']:
-            print(f'  {sl["label"]}: {", ".join(b["fr"] for b in sl["bases"])} | ' + ' ; '.join(l['txt'] for l in sl['lines'][:3]))
+            print(f'  {sl["label"]}: {", ".join(b["fr"] for b in sl["bases"])} | ' + ' ; '.join(l['txt'] for l in sl['lines'] if l['min']))
     print('images :', len(os.listdir(os.path.join(bdir, 'icones', 'objets'))))
 
 

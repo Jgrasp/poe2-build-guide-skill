@@ -511,8 +511,8 @@
     "+1200 to maximum Energy Shield",
     "+350 to maximum Life",
     "110 Life Regeneration per second",
-    "+130% to all Elemental Resistances",
-    "+20% to Chaos Resistance",
+    "+115% to all Elemental Resistances",
+    "+35% to Chaos Resistance",
     "+30 to Spirit",
     "+100 to Intelligence"
    ],
@@ -591,8 +591,8 @@
     "+1600 to maximum Energy Shield",
     "+350 to maximum Life",
     "140 Life Regeneration per second",
-    "+150% to all Elemental Resistances",
-    "+35% to Chaos Resistance",
+    "+115% to all Elemental Resistances",
+    "+75% to Chaos Resistance",
     "+10 to Spirit",
     "+120 to Intelligence"
    ],
@@ -674,8 +674,8 @@
     "+120 to Intelligence",
     "+350 to maximum Life",
     "140 Life Regeneration per second",
-    "+150% to all Elemental Resistances",
-    "+35% to Chaos Resistance",
+    "+115% to all Elemental Resistances",
+    "+75% to Chaos Resistance",
     "+10 to Spirit",
     "20% increased Chaos Damage",
     "20% increased Spell Damage",
@@ -882,8 +882,8 @@
     "+120 to Intelligence",
     "+350 to maximum Life",
     "140 Life Regeneration per second",
-    "+150% to all Elemental Resistances",
-    "+35% to Chaos Resistance",
+    "+115% to all Elemental Resistances",
+    "+75% to Chaos Resistance",
     "+10 to Spirit",
     "24% increased Chaos Damage",
     "24% increased Spell Damage",
@@ -1086,8 +1086,8 @@
     "+150 to Intelligence",
     "+350 to maximum Life",
     "140 Life Regeneration per second",
-    "+150% to all Elemental Resistances",
-    "+35% to Chaos Resistance",
+    "+115% to all Elemental Resistances",
+    "+75% to Chaos Resistance",
     "+10 to Spirit",
     "12% increased Chaos Damage",
     "12% increased Spell Damage",
@@ -1218,8 +1218,7 @@
    ],
    "attrNodes": {
     "3251": "str",
-    "4059": "str",
-    "10131": "dex"
+    "4059": "str"
    }
   }
  ],
@@ -1236,16 +1235,16 @@
  ],
  "gear": {
   "focus": [
-   "Vie et résistances avant tout. Une baguette « +1 au niveau des sorts de chaos » vaut plus que tout le reste.",
-   "Régénération de Vie fixe sur 2 à 3 pièces pour préparer la Forme démoniaque, Vie, résistance à la foudre (acte 2).",
-   "Passe sur les bases Bouclier d'énergie (Intelligence). Régénération fixe partout où elle existe : casque, armure, bottes, ceinture, amulette, anneaux.",
-   "Régénération fixe + Bouclier d'énergie en % sur les armures. Régénération de Mana pour Explosion calamiteuse. Baguette +2 chaos.",
-   "Résistances à 75 % avant la fin de l'acte 6 (pénalité de −50 % ensuite). Esprit sur l'armure ou l'amulette pour Vitalité II.",
-   "Bouclier d'énergie en %, régénération haute (« de la Résurgence »), chaos à 20 % ou plus, Esprit.",
-   "Baguette : +3 sorts de chaos et ≈34 % de Dégâts des Sorts en plus (more), la meilleure ligne pour ton argent. Garde 140 PV/s de régénération.",
-   "Même équipement que le palier 7, plus deux Saphirs rares (dégâts de chaos, dégâts des sorts, régénération de Mana).",
-   "Baguette : +3 sorts de chaos et deux lignes de Dégâts des Sorts en plus (45 % et 20 %). Amulette : +2 à tous les sorts. 10 500 de Bouclier d'énergie.",
-   "Baguette : +4 sorts de chaos et deux lignes de Dégâts des Sorts en plus (52 % et 26 %), sur une base qui donne Trait de chaos. Amulette +3, Focus +1 et rune +1 à tous les sorts. Joyaux : Prisme de la Croyance et un Saphir rare."
+   "Budget serré : de la Vie et les résistances qui te manquent. Une baguette « +1 aux sorts de chaos » vaut plus que tout le reste.",
+   "Budget serré : de la régénération de Vie fixe sur 2 ou 3 pièces et la résistance à la foudre. Le reste attendra.",
+   "Budget serré : régénération de Vie fixe partout où elle existe et résistances à jour. Bases à Bouclier d'énergie quand tu les trouves.",
+   "Budget serré : régénération de Vie fixe, résistances, baguette +1 puis +2 aux sorts de chaos. Le reste, seulement s'il est déjà sur l'objet.",
+   "Budget serré : régénération de Vie fixe, résistances à 75 % avant la fin de l'acte 6, Esprit sur l'armure ou l'amulette pour Vitalité II.",
+   "Budget serré : régénération fixe, résistances au cap, chaos vers 35 %, Esprit. Le Bouclier d'énergie en % devient utile.",
+   "Petit budget : baguette +3 sorts de chaos et ≈34 % de Dégâts des Sorts en plus, Bouclier d'énergie en %, chaos à 75 %, 140 PV/s de régénération.",
+   "Même équipement que le palier 7. Si tu as les moyens : deux Saphirs rares (dégâts de chaos, dégâts des sorts, régénération de Mana).",
+   "Budget moyen : baguette +3 sorts de chaos et deux lignes de Dégâts des Sorts en plus (45 % et 20 %), amulette +2 à tous les sorts, 10 500 de Bouclier d'énergie.",
+   "Haut budget : baguette +4 sorts de chaos, Dégâts des Sorts en plus 52 % et 26 %, base qui donne Trait de chaos. Amulette +3, Focus +1 et rune +1 à tous les sorts."
   ],
   "slots": [
    {
@@ -1274,12 +1273,19 @@
      {
       "family": "IncreaseSocketedGemLevel",
       "match": "[Cc]haos",
-      "key": true,
-      "why": "plus gros gain de DPS : monte Explosion calamiteuse, Désespoir et Drain d'essence. Exclut « +X à toutes les Aptitudes de Sort » : même famille"
+      "why": "plus gros gain de DPS : monte Explosion calamiteuse, Désespoir et Drain d'essence. Exclut « +X à toutes les Aptitudes de Sort » : même famille",
+      "min": [
+       1,
+       10
+      ]
      },
      {
       "family": "WeaponCasterDamagePrefix",
-      "why": "multiplicateur de dégâts des sorts"
+      "why": "multiplicateur de dégâts des sorts",
+      "min": [
+       7,
+       10
+      ]
      },
      {
       "family": "SpellDamageAndMana",
@@ -1305,7 +1311,23 @@
        10
       ]
      }
-    ]
+    ],
+    "pick": [
+     [
+      "any",
+      1,
+      9
+     ],
+     [
+      "first",
+      10,
+      10
+     ]
+    ],
+    "pickText": {
+     "any": "au choix : la base compte peu",
+     "first": "la Baguette critique donne Trait de chaos"
+    }
    },
    {
     "key": "focus",
@@ -1319,8 +1341,11 @@
     "lines": [
      {
       "family": "DefencesPercent",
-      "key": true,
-      "why": "gros bloc de Bouclier d'énergie"
+      "why": "gros bloc de Bouclier d'énergie",
+      "min": [
+       6,
+       10
+      ]
      },
      {
       "family": "WeaponCasterDamagePrefix",
@@ -1340,13 +1365,20 @@
      },
      {
       "family": "FireResistance",
-      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+      "why": "ou froid / foudre : celle qui te manque pour 75 %",
+      "min": [
+       1,
+       10
+      ]
      },
      {
       "family": "ChaosResistance",
-      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+      "why": "chaos : 35 % au palier 6, 75 % dès le palier 7"
      }
-    ]
+    ],
+    "pickText": {
+     "first": "la 1re a le plus de Bouclier d'énergie"
+    }
    },
    {
     "key": "helmet",
@@ -1360,12 +1392,19 @@
     "lines": [
      {
       "family": "LifeRegeneration",
-      "key": true,
-      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque",
+      "min": [
+       2,
+       10
+      ]
      },
      {
       "family": "DefencesPercent",
-      "why": "Bouclier d'énergie"
+      "why": "Bouclier d'énergie",
+      "min": [
+       7,
+       10
+      ]
      },
      {
       "family": "BaseLocalDefencesAndLife",
@@ -1377,13 +1416,24 @@
      },
      {
       "family": "FireResistance",
-      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+      "why": "ou froid / foudre : celle qui te manque pour 75 %",
+      "min": [
+       1,
+       10
+      ]
      },
      {
       "family": "ChaosResistance",
-      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+      "why": "chaos : 35 % au palier 6, 75 % dès le palier 7",
+      "min": [
+       7,
+       10
+      ]
      }
-    ]
+    ],
+    "pickText": {
+     "first": "la 1re a le plus de Bouclier d'énergie"
+    }
    },
    {
     "key": "body",
@@ -1398,21 +1448,31 @@
     "lines": [
      {
       "family": "LifeRegeneration",
-      "key": true,
-      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque",
+      "min": [
+       2,
+       10
+      ]
      },
      {
       "family": "BaseSpirit",
-      "key": true,
       "why": "Esprit pour Présence flétrissante + Vitalité II (inutile ensuite : 10 suffisent)",
       "stages": [
+       1,
+       6
+      ],
+      "min": [
        1,
        6
       ]
      },
      {
       "family": "DefencesPercent",
-      "why": "Bouclier d'énergie"
+      "why": "Bouclier d'énergie",
+      "min": [
+       7,
+       10
+      ]
      },
      {
       "family": "BaseLocalDefences",
@@ -1428,9 +1488,12 @@
      },
      {
       "family": "ChaosResistance",
-      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+      "why": "chaos : 35 % au palier 6, 75 % dès le palier 7"
      }
-    ]
+    ],
+    "pickText": {
+     "first": "la 1re a le plus de Bouclier d'énergie"
+    }
    },
    {
     "key": "gloves",
@@ -1445,8 +1508,11 @@
     "lines": [
      {
       "family": "DefencesPercent",
-      "key": true,
-      "why": "Bouclier d'énergie"
+      "why": "Bouclier d'énergie",
+      "min": [
+       7,
+       10
+      ]
      },
      {
       "family": "BaseLocalDefencesAndLife",
@@ -1458,17 +1524,24 @@
      },
      {
       "family": "FireResistance",
-      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+      "why": "ou froid / foudre : celle qui te manque pour 75 %",
+      "min": [
+       1,
+       10
+      ]
      },
      {
       "family": "ChaosResistance",
-      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+      "why": "chaos : 35 % au palier 6, 75 % dès le palier 7"
      },
      {
       "family": "Dexterity",
       "why": "Toucher flétrissant demande de la Dextérité"
      }
-    ]
+    ],
+    "pickText": {
+     "first": "la 1re a le plus de Bouclier d'énergie"
+    }
    },
    {
     "key": "boots",
@@ -1482,13 +1555,19 @@
     "lines": [
      {
       "family": "MovementVelocity",
-      "key": true,
-      "why": "vitesse de déplacement : confort indispensable"
+      "why": "vitesse de déplacement : confort indispensable",
+      "min": [
+       1,
+       10
+      ]
      },
      {
       "family": "LifeRegeneration",
-      "key": true,
-      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque",
+      "min": [
+       2,
+       10
+      ]
      },
      {
       "family": "DefencesPercent",
@@ -1500,13 +1579,24 @@
      },
      {
       "family": "FireResistance",
-      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+      "why": "ou froid / foudre : celle qui te manque pour 75 %",
+      "min": [
+       1,
+       10
+      ]
      },
      {
       "family": "ChaosResistance",
-      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+      "why": "chaos : 35 % au palier 6, 75 % dès le palier 7",
+      "min": [
+       7,
+       10
+      ]
      }
-    ]
+    ],
+    "pickText": {
+     "first": "la 1re a le plus de Bouclier d'énergie"
+    }
    },
    {
     "key": "belt",
@@ -1530,8 +1620,11 @@
     "lines": [
      {
       "family": "LifeRegeneration",
-      "key": true,
-      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque",
+      "min": [
+       2,
+       10
+      ]
      },
      {
       "family": "IncreasedLife",
@@ -1543,17 +1636,81 @@
      },
      {
       "family": "FireResistance",
-      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+      "why": "ou froid / foudre : celle qui te manque pour 75 %",
+      "min": [
+       1,
+       10
+      ]
      },
      {
       "family": "ChaosResistance",
-      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+      "why": "chaos : 35 % au palier 6, 75 % dès le palier 7",
+      "min": [
+       6,
+       10
+      ]
      },
      {
       "family": "BeltFlaskRecoveryRate",
       "why": "flasques de Vie plus efficaces"
      }
-    ]
+    ],
+    "pickText": {
+     "first": "la 1re a le meilleur implicite pour toi"
+    }
+   },
+   {
+    "key": "charms",
+    "label": "Charmes",
+    "page": "Charms",
+    "n": 3,
+    "bases": {
+     "file": "flask.lua",
+     "names": [
+      "Thawing Charm",
+      "Stone Charm",
+      "Grounding Charm"
+     ]
+    },
+    "implicit_fr": {
+     "Thawing Charm": "Est utilisé lorsque vous êtes Gelé · Octroie l'Immunité au Gel pendant 3 s · consomme 40 charges sur 40",
+     "Stone Charm": "S'active lorsque vous êtes Étourdi · Vous ne pouvez pas être Étourdi pendant 3 s · consomme 20 charges sur 40",
+     "Grounding Charm": "Est utilisé lorsque vous êtes Électrocuté · Octroie l'Immunité à l'Électrocution pendant 3 s · consomme 30 charges sur 40"
+    },
+    "note": "Ils se déclenchent seuls. Emplacements : ceux de la ceinture (1 à 3) plus celui de la relique Kabala (acte 2). Ordre : dégel (le gel est l'altération la plus dangereuse en Vie basse), pierre, puis paratonnerre. Tant que la résistance au chaos est basse (paliers 4 et 5), un Charme en améthyste (+18 % de résistance au chaos pendant 4 s) peut remplacer le paratonnerre.",
+    "lines": [
+     {
+      "family": "FlaskGainCharge",
+      "why": "des charges sans tuer : c'est ce qui recharge les charmes contre un boss"
+     },
+     {
+      "family": "FlaskNumCharges",
+      "why": "le Charme de dégel consomme toutes ses charges : avec plus de charges, il sert deux fois"
+     },
+     {
+      "family": "FlaskChargesUsed",
+      "why": "même effet : plus d'utilisations par recharge"
+     },
+     {
+      "family": "FlaskRecoveryAmount",
+      "match": "Vie",
+      "why": "remplit d'un coup la petite réserve de Vie libre en Vie basse"
+     },
+     {
+      "family": "FlaskRecoverySpeed",
+      "why": "l'immunité dure plus longtemps"
+     }
+    ],
+    "pick": [
+     [
+      "all",
+      1,
+      10
+     ]
+    ],
+    "pickText": {
+     "all": "les trois ensemble, dans cet ordre de priorité"
+    }
    },
    {
     "key": "amulet",
@@ -1577,23 +1734,32 @@
     "lines": [
      {
       "family": "BaseSpirit",
-      "key": true,
       "why": "Esprit pour l'aura et Vitalité (inutile ensuite : 10 suffisent)",
       "stages": [
+       1,
+       6
+      ],
+      "min": [
        1,
        6
       ]
      },
      {
       "family": "LifeRegeneration",
-      "key": true,
-      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque",
+      "min": [
+       2,
+       10
+      ]
      },
      {
       "family": "IncreaseSocketedGemLevel",
       "match": "Aptitudes de Sort$",
-      "key": true,
-      "why": "monte tous tes sorts ; prioritaire en budget moyen et haut"
+      "why": "monte tous tes sorts ; prioritaire en budget moyen et haut",
+      "min": [
+       9,
+       10
+      ]
      },
      {
       "family": "EnergyShieldPercent",
@@ -1616,7 +1782,10 @@
       "why": "toutes les résistances élémentaires"
      }
     ],
-    "note": "À partir du palier 7, l'Amulette solaire fournit à elle seule l'Esprit nécessaire."
+    "note": "À partir du palier 7, l'Amulette solaire fournit à elle seule l'Esprit nécessaire.",
+    "pickText": {
+     "first": "la 1re a le meilleur implicite pour toi"
+    }
    },
    {
     "key": "rings",
@@ -1647,8 +1816,11 @@
     "lines": [
      {
       "family": "LifeRegeneration",
-      "key": true,
-      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque"
+      "why": "LA stat du build : compense la perte de Vie de la Forme démoniaque",
+      "min": [
+       2,
+       10
+      ]
      },
      {
       "family": "AllResistances",
@@ -1656,11 +1828,19 @@
      },
      {
       "family": "FireResistance",
-      "why": "ou froid / foudre : celle qui te manque pour 75 %"
+      "why": "ou froid / foudre : celle qui te manque pour 75 %",
+      "min": [
+       1,
+       10
+      ]
      },
      {
       "family": "ChaosResistance",
-      "why": "chaos : au-dessus de 0, puis 35 % en endgame"
+      "why": "chaos : 35 % au palier 6, 75 % dès le palier 7",
+      "min": [
+       6,
+       10
+      ]
      },
      {
       "family": "IncreasedLife",
@@ -1674,9 +1854,23 @@
       "family": "IncreasedCastSpeed",
       "why": "vitesse d'incantation"
      }
-    ]
+    ],
+    "pick": [
+     [
+      "any",
+      1,
+      10
+     ]
+    ],
+    "pickText": {
+     "any": "au choix : celle qui donne la résistance qui te manque"
+    }
    }
-  ]
+  ],
+  "cheapUntil": 7,
+  "minNote": {
+   "charms": "La base suffit : n'importe quel Charme de dégel ou de pierre fait le travail."
+  }
  },
  "frOverrides": {
   "Ruin": [

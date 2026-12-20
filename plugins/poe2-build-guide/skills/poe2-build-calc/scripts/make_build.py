@@ -137,7 +137,11 @@ def build_xml(cfg, res, active, only=None):
     idx = [only] if only else range(1, len(res) + 1)
     for k, i in enumerate(idx, 1):
         r = res[i - 1]; st = r['stage']
-        groups = {t: [x for x in r['nodes'] if choice.get(x) == t] for t in ('str', 'dex', 'int')}
+        ch = choice
+        if 'nodes' in st:  # étape de refonte : ses attrNodes font foi, les autres nœuds d'attribut vont dans l'attribut par défaut
+            dft = cfg.get('attributes', {}).get('default', 'int')
+            ch = {x: (st.get('attrNodes', {}).get(str(x), dft) if choice.get(x) else None) for x in r['nodes']}
+        groups = {t: [x for x in r['nodes'] if ch.get(x) == t] for t in ('str', 'dex', 'int')}
         ov = ' '.join(f'{t}Nodes="{",".join(map(str, groups.get(t, [])))}"' for t in ('str', 'dex', 'int'))
         qn = [q for q, (frm, _) in sorted(QN.items()) if frm <= i]
         vo = ''.join(f'<VariantOverride nodeId="{q}" effectId="{QN[q][1]}"/>' for q in qn if QN[q][1] is not None)

@@ -9,7 +9,8 @@ Affiche les lignes de stats des nœuds PRIS encore sans traduction : les ajouter
 assets/fr_stats.json (tournures du client FR) puis relancer.
 """
 import sys, os, json
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# pob_data.py appartient au skill de calcul (poe2-build-calc), installé à côté de celui-ci
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'poe2-build-calc', 'scripts'))
 import pob_data as P
 
 HERE = os.path.dirname(os.path.abspath(__file__))

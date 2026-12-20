@@ -9,7 +9,7 @@ Sources :
   - nom FR + image d'une base : page poe2db.tw/fr/<Nom_De_Base> (og:title, og:image)
 Écrit <build>/gear.json et <build>/icones/objets/<slug>.webp.
 
-Config (cfg["gear"]) : voir examples/demon-form-hexblast.json
+Config (cfg["gear"]) : voir poe2-build-calc/examples/demon-form-hexblast.json
   slots[] : key, label, page (poe2db), bases = {"file": "helmet.lua", "tag": "int_armour"} (auto : meilleur
             BE au niveau) ou {"names": [...]} (liste fixe, filtrée par niveau), n (nb de propositions),
             lines[] = {"family": famille poe2db, "match": regex optionnelle sur le texte FR, "why": raison, "stages": [premier, dernier] palier optionnel},
@@ -19,7 +19,8 @@ Pour chaque palier, la valeur affichée est le meilleur palier d'affixe disponib
 (niveau d'objet ≈ niveau de zone). Une ligne pas encore disponible n'est pas affichée.
 """
 import sys, os, re, json, html, time, urllib.request
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# pob_data.py appartient au skill de calcul (poe2-build-calc), installé à côté de celui-ci
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'poe2-build-calc', 'scripts'))
 import pob_data as P
 
 

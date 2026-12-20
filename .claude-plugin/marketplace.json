@@ -8,7 +8,7 @@
     {
       "name": "poe2-build-guide",
       "source": "./plugins/poe2-build-guide",
-      "description": "Guide de build PoE2 complet en français, pour n'importe quel build : progression rapide vérifiée dans PoB, objets par palier, trois budgets, arbre interactif, page web."
+      "description": "Builds PoE2 en français pour n'importe quelle classe : calcul dans PoB (paliers, gemmes, objets, trois budgets) et guide web (changements de gemmes, châsses de soutien, arbre interactif)."
     }
   ]
 }

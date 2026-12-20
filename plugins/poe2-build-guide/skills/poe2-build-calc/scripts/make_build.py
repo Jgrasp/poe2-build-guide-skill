@@ -6,7 +6,7 @@ Usage : python -I make_build.py <config.json> <dossier_du_build>
         build-complet.xml (pour relecture).
 Affiche pour chaque palier : points passifs, points d'ascendance, notables pris.
 
-Format de config : voir examples/demon-form-hexblast.json.
+Format de config : voir ../examples/demon-form-hexblast.json.
 Principe : les arbres sont des sous-ensembles emboîtés de l'arbre final (zéro respec).
 Pour chaque palier, on prend, dans l'ordre de "notablePriority", tous les notables
 dont le chemin tient dans le budget de points ("budget") du palier.
@@ -165,10 +165,14 @@ def type_errors(st, G):
 def check_supports(st):
     """Règles du jeu que PoB NE vérifie PAS :
     - chaque gemme de soutien ne peut être utilisée qu'une fois sur tout le personnage ;
-    - un soutien de rang N n'est disponible qu'à partir d'un certain niveau (P.SUPPORT_TIER_LEVEL)."""
+    - un soutien de rang N n'est disponible qu'à partir d'un certain niveau (P.SUPPORT_TIER_LEVEL) ;
+    - une Gemme d'aptitude a 5 Châsses de Gemme de soutien au maximum (2 au départ, puis Orbes de joaillier
+      mineur, majeur et parfait : le guide doit dire quand les trouver)."""
     G = P.gems(); errs = []; seen = {}
     errs += type_errors(st, G)
     for s in st['skills']:
+        if len(s['gems']) - 1 > 5:
+            errs.append(f'{s["label"]} : {len(s["gems"]) - 1} soutiens, 5 Châsses de Gemme de soutien au maximum')
         for g in s['gems'][1:]:
             if g in seen:
                 errs.append(f'soutien « {g} » utilisé deux fois ({seen[g]} et {s["label"]})')

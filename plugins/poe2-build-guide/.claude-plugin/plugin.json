@@ -1,7 +1,7 @@
 {
   "name": "poe2-build-guide",
-  "version": "1.4.0",
-  "description": "Conçoit un guide de build Path of Exile 2 complet en français, pour n'importe quelle classe ou compétence : progression rapide par paliers vérifiés dans Path of Building, compétence de transition, refonte à haut niveau, équipement par palier, trois budgets jugés contre les boss, arbre interactif, page web.",
+  "version": "1.5.0",
+  "description": "Deux skills pour Path of Exile 2 en français, pour n'importe quel build : calcul (paliers vérifiés dans Path of Building, gemmes, objets, refonte, trois budgets jugés contre les boss) et rendu (tutoriel et page web : changements de gemmes et châsses de soutien par palier, arbre interactif, équipement illustré).",
   "author": {
     "name": "Jgrasp"
   },

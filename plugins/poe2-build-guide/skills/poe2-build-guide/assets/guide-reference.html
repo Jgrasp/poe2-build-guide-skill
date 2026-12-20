@@ -93,6 +93,7 @@ pre{background:var(--bg2);border:1px solid var(--line);border-radius:10px;paddin
 footer{color:var(--mute);font-size:15px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.bar .f{transition:width .4s}}
+%%GEMCHG_CSS%%
 %%GEAR_CSS%%
 %%TREE_CSS%%
 </style>
@@ -119,7 +120,7 @@ footer{color:var(--mute);font-size:15px}
 </header>
 
 <nav class="nav" aria-label="Sections">
- <a href="#progression">Progression</a><a href="#equipement">Équipement</a><a href="#arbre">Arbre</a><a href="#ascendance">Ascendance</a><a href="#mecaniques">Mécaniques 1.0</a><a href="#rotation">Rotation et gemmes</a><a href="#boss">Budgets et boss</a><a href="#objets">Objets</a><a href="#pieges">Pièges</a><a href="#ameliorer">Améliorer</a><a href="#pob">Code PoB</a>
+ <a href="#progression">Progression</a><a href="#gemmes">Gemmes</a><a href="#equipement">Équipement</a><a href="#arbre">Arbre</a><a href="#ascendance">Ascendance</a><a href="#mecaniques">Mécaniques 1.0</a><a href="#rotation">Rotation et gemmes</a><a href="#boss">Budgets et boss</a><a href="#objets">Objets</a><a href="#pieges">Pièges</a><a href="#ameliorer">Améliorer</a><a href="#pob">Code PoB</a>
 </nav>
 
 <section class="band" id="progression">
@@ -128,6 +129,7 @@ footer{color:var(--mute);font-size:15px}
   <p>Les noms sont ceux du jeu en français. Le nom anglais en petit sert pour chercher dans PoB, qui n'existe qu'en anglais. Dans PoB, prends le set du même nom dans les menus arbre, compétences et configuration. Sous chaque étape : l'équipement à porter (bases et lignes à privilégier), puis l'arbre qui montre les passifs déjà pris et ceux à ajouter. Les points passifs sont estimés : si tu en as moins, suis l'ordre et termine le palier un peu plus tard.</p>
   <div class="track" role="tablist" id="track"></div>
   <div id="stage"></div>
+%%GEMCHG_HTML%%
 %%GEAR_HTML%%
 %%TREE_HTML%%
  </div>
@@ -302,7 +304,7 @@ footer{color:var(--mute);font-size:15px}
 </footer>
 
 
-%%GEAR_SCRIPT%%%%TREE_SCRIPT%%
+%%GEMCHG_SCRIPT%%%%GEAR_SCRIPT%%%%TREE_SCRIPT%%
 <script>
 {
 const G={
@@ -413,6 +415,7 @@ function show(i){
    <p style="margin-top:12px;color:var(--mute);font-size:15px"><b>Équipement cible (modélisé dans PoB)</b> : ${s.gear}</p></div>
   <div class="box"><h3>Gemmes</h3>${gems.map(g=>grp(g[0],g[1])).join('')}</div>
  </div>`;
+ if(window.gemChangesRender)gemChangesRender(i);
  if(window.gearRender)gearRender(i);
  if(window.treeUpdate)treeUpdate(i);
  try{history.replaceState(null,'','#palier-'+(i+1))}catch(e){}

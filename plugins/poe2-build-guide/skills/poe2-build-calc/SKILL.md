@@ -60,7 +60,7 @@ Un exemple complet est fourni, une Infernaliste en Forme démoniaque avec Explos
    - **Comparer à d'autres builds 1.0 réels** pour situer le résultat. Importer des codes récents (`build_import` avec un lien pobb.in, poe.ninja ou Maxroll, sources listées sur poebuilds.cc), vérifier `treeVersion="1_0"`, écarter les builds aux objets « legacy », les passer au même boss et lire DPS, Vie, BE et coups max. Préciser que leur équipement est réel et que le FullDPS de PoB additionne plusieurs compétences.
    - Si le build ne tient pas en fin de jeu même en budget haut, le dire franchement et proposer la variante ou l'ascendance qui le sauve.
 8. **Contrôle d'exhaustivité, avant d'annoncer un résultat « au maximum ».** Lancer des sous-agents indépendants, un par domaine (objets et onctions ; gemmes, soutiens et Esprit ; arbre, joyaux, ascendance et sets d'arme ; survie, quêtes et boss), puis un relecteur hostile sur le résultat. Vérifier chaque trouvaille dans les données avant de la retenir. Oublis déjà commis, à contrôler à chaque build :
-   - récompenses de quête à choix (`Data/QuestRewards.lua`, « Nothing » par défaut dans PoB) ; Esprit libre ; onction ; 5e soutien ;
+   - **récompenses de quête** : depuis PoB 0.27, ce sont des nœuds gratuits de l'arbre (`isQuestReward` dans tree.lua), plus l'onglet Config. Les déclarer **toutes** dans `cfg["quests"]` avec le palier où elles sont acquises et l'option retenue pour celles à choix ; `make_build.py` refuse une config qui en oublie une. Chaque choix est chiffré dans PoB et dit dans le guide au palier où le joueur le rencontre (l'utilisateur a buté sur le choix de Servi, absent du guide). Esprit libre ; onction ; 5e soutien ;
    - types exigés par les soutiens (`make_build.py` les contrôle, PoB non) et attributs cumulés des soutiens (+5 chacun, PoB renvoie 0) ;
    - bonus « d'un objet équipé » : PoB les additionne aux autres %, il ne les multiplie pas, et ils valent 0 avec un panier en lignes globales ;
    - nœuds exclus d'office de la recherche d'arbre, et stats que les regex ne reconnaissent pas ;
@@ -74,6 +74,7 @@ Un exemple complet est fourni, une Infernaliste en Forme démoniaque avec Explos
    - `notablePriority` : ordre de leveling, nom du nœud pour la classe ou nom générique ;
    - `attributes` : attribut par défaut des nœuds « +5 », et nombre de nœuds dans les autres attributs si une gemme le demande ;
    - les paliers : `title`, `level`, `gemLevel`, `budget` de points, `asc`, `skills` (groupes « gemme active + soutiens », un seul `"main": true`, au plus 5 soutiens), `gear` en mods PoB anglais, `config` en Inputs PoB ;
+   - `quests` : `{"<nom EN du nœud de quête>": {"from": <palier>, "choice": "<option EN ou une de ses lignes>", "act": "<où, en français>"}}`, toutes les récompenses de l'arbre (`from: null` pour en ignorer une, avec la raison) ;
    - `extraGems` et `extraNodes` : les éléments cités dans le texte, pour leur nom français ;
    - la section `gear` : emplacements, pages poe2db, bases, lignes ordonnées, `implicit_fr`, `focus` par palier.
 10. **Générer et vérifier les paliers.**
@@ -97,7 +98,8 @@ Un exemple complet est fourni, une Infernaliste en Forme démoniaque avec Explos
 - **Import de personnage** : les quêtes ne sont pas cochées, l'Esprit peut donc paraître négatif. Passer `act` à `build_issues` pour appliquer pénalités et récompenses.
 - **Niveau de gemme** : il est plafonné par le niveau du perso (`pob_data.GEM_LEVEL_REQ`, par exemple gemme 11 au niveau 41, 12 au niveau 46). `make_build.py` avertit en cas de dépassement.
 - **Budget de points** : un palier peut rester sous son budget si le notable suivant est trop loin. L'algorithme glouton prend le premier notable abordable, dans l'ordre de priorité.
-- **Pénalités de résistances** : −50 % en fin d'acte 6, à vérifier avec `build_issues act=6`.
+- **Pénalités de résistances (1.0)** : −10 % par acte à partir de l'acte 2, −50 % à l'acte 6, **−60 % en endgame** (défaut de PoB 0.27). Vérifier avec `build_issues act=N`.
+- **Mise à jour de PoB** : relire le changelog (`changelog.txt`), réimporter les paliers et comparer aux chiffres du guide. PoB 0.27 a déplacé les quêtes dans l'arbre et modélise Imminent Doom (ne plus appliquer son −60 % de durée à la main). Le pont MCP se coupe pendant la mise à jour : relancer PoB par le raccourci « + Claude ».
 - **Sites refusés** : PoB Archives, Mobalytics, poe.ninja (listes), Reddit et le forum officiel renvoient 403 aux lectures automatiques. Ne pas contourner, passer par poebuilds.cc et les liens pobb.in / poe.ninja / Maxroll. Les codes PoB de Maxroll sont souvent périmés (arbre 0_x).
 - **Hook** : Read et Write peuvent être limités aux dossiers du projet. Le scratchpad n'est alors accessible que par Bash : y garder les téléchargements, et copier dans le projet ce qu'il faut lire.
 - **Données téléchargées** : un dossier neuf pour chaque lot, et jamais d'exécution de code depuis ces dossiers.
@@ -109,4 +111,4 @@ Un exemple complet est fourni, une Infernaliste en Forme démoniaque avec Explos
 - `scripts/make_build.py` : config → codes PoB par palier, code complet, `stages.json`, avec les contrôles des règles du jeu.
 - `scripts/boss_life.py` : PV des boss depuis les données du jeu.
 - `scripts/cycle_dps.py` : exemple de DPS réel d'une rotation malédiction → détonation, à adapter à la mécanique du build.
-- `examples/demon-form-hexblast.json` : config complète d'exemple.
+- `examples/demon-form-hexblast.json` : config complète d'exemple (avec la section `quests`).

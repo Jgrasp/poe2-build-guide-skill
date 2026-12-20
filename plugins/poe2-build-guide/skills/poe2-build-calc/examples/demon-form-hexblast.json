@@ -381,8 +381,7 @@
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
-    "multiplierCurseExpiredOnEnemy": 50,
-    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate"
+    "multiplierCurseExpiredOnEnemy": 50
    }
   },
   {
@@ -449,10 +448,7 @@
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
-    "multiplierCurseExpiredOnEnemy": 50,
-    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
-    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
-    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks"
+    "multiplierCurseExpiredOnEnemy": 50
    }
   },
   {
@@ -523,10 +519,7 @@
    "config": {
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
-    "multiplierCurseExpiredOnEnemy": 50,
-    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
-    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
-    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks"
+    "multiplierCurseExpiredOnEnemy": 50
    }
   },
   {
@@ -607,10 +600,7 @@
     "demonFormStacks": 10,
     "enemyIsBoss": "Boss",
     "conditionLowLife": true,
-    "multiplierCurseExpiredOnEnemy": 50,
-    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
-    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
-    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks"
+    "multiplierCurseExpiredOnEnemy": 50
    },
    "attrNodes": {
     "4059": "str"
@@ -697,9 +687,6 @@
     "enemyIsBoss": "Boss",
     "conditionLowLife": true,
     "multiplierCurseExpiredOnEnemy": 50,
-    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
-    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
-    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks",
     "multiplierWitheredStackCount": 4
    },
    "gemQuality": 20,
@@ -909,9 +896,6 @@
     "enemyIsBoss": "Boss",
     "conditionLowLife": true,
     "multiplierCurseExpiredOnEnemy": 50,
-    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
-    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
-    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks",
     "multiplierWitheredStackCount": 4
    },
    "gemQuality": 20,
@@ -1117,9 +1101,6 @@
     "enemyIsBoss": "Boss",
     "conditionLowLife": true,
     "multiplierCurseExpiredOnEnemy": 50,
-    "questAct 3Venom CryptsVenom Draught": "25% increased Mana Regeneration Rate",
-    "questAct 4Eye of HinekoraTribal Medicine": "30% increased Global Armour, Evasion and Energy Shield",
-    "questAct 4Abandoned PrisonGoddess of Justice": "30% increased Mana Recovery from Flasks",
     "multiplierWitheredStackCount": 10
    },
    "gemQuality": 20,
@@ -1702,5 +1683,90 @@
    "35% d'Augmentation des Dégâts de zone des Sorts",
    "Les Aptitudes de Sort ont 10% de Réduction de Zone d'effet"
   ]
+ },
+ "quests": {
+  "Head of the Winter Wolf": {
+   "from": 1,
+   "act": "Acte 1, Clairbois : Beira, la Mégère"
+  },
+  "Gembloom Skull": {
+   "from": 1,
+   "act": "Acte 1, Freyépine : le Roi des brumes"
+  },
+  "Candlemass' Essence": {
+   "from": 1,
+   "act": "Acte 1, Manoir d'Ogham : Moultecierge (optionnel)"
+  },
+  "Clan Relics": {
+   "from": 2,
+   "choice": "Kabala Clan Relic",
+   "act": "Acte 2, Vallée des Titans : médaillon"
+  },
+  "Sisters of Garukhan": {
+   "from": 2,
+   "act": "Acte 2, Flèches de Deshar : sanctuaire"
+  },
+  "Gemrot Skull": {
+   "from": 3,
+   "act": "Acte 3, Tourbière d'Azak : Ignagduk, la Sorcière de la Tourbière"
+  },
+  "Venom Draught": {
+   "from": 3,
+   "choice": "Venom Draught of Clarity",
+   "act": "Acte 3, Cryptes du Venin : breuvage de Servi"
+  },
+  "The Flame Core": {
+   "from": 3,
+   "act": "Acte 3, Machinarium de Jiquani : Mâchenoire"
+  },
+  "Eye of Hinekora": {
+   "from": 4,
+   "act": "Acte 4, Œil d'Hinekora"
+  },
+  "Karui Lesson": {
+   "from": 4,
+   "choice": "Kaom's Lesson",
+   "act": "Acte 4, Œil d'Hinekora : Médecine tribale"
+  },
+  "Tattoo of Tawhoa": {
+   "from": 4,
+   "choice": "Lightning Tattoo of Tawhoa",
+   "act": "Acte 4, Couloirs des morts : épreuve de Tawhoa"
+  },
+  "Tattoo of Tasalio": {
+   "from": 4,
+   "choice": "Cold Tattoo of Tasalio",
+   "act": "Acte 4, Couloirs des morts : épreuve de Tasalio"
+  },
+  "Tattoo of Ngamahu": {
+   "from": 4,
+   "choice": "Fire Tattoo of Ngamahu",
+   "act": "Acte 4, Couloirs des morts : épreuve de Ngamahu"
+  },
+  "Goddess of Justice": {
+   "from": 4,
+   "choice": "30% increased Mana Recovery from Flasks",
+   "act": "Acte 4, Prison abandonnée"
+  },
+  "Mysterious Vial": {
+   "from": 5,
+   "act": "Acte 5, Citernes : roue à eau, puis Elwynian"
+  },
+  "Gemcrust Skull": {
+   "from": 5,
+   "act": "Acte 5, Crypte infestée"
+  },
+  "Vorana's Boon": {
+   "from": 6,
+   "act": "Atlas : vestiges d'Expédition"
+  },
+  "Uhtred's Boon": {
+   "from": 6,
+   "act": "Atlas : vestiges d'Expédition"
+  },
+  "Medved's Boon": {
+   "from": 6,
+   "act": "Atlas : vestiges d'Expédition"
+  }
  }
 }

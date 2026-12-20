@@ -98,18 +98,52 @@ def attribute_choice(cfg, res):
     return {i: ('dex' if k < n_dex else 'str' if k < n_dex + n_str else a.get('default', 'int')) for k, i in enumerate(seen)} | forced
 
 
+def quest_nodes(cfg, N):
+    """Récompenses de quête (PoB 0.27+ : nœuds gratuits de l'arbre, plus l'onglet Config).
+    cfg['quests'] = {"<nom EN du nœud>": {"from": <1er palier où elle est acquise>, "choice": "<nom EN de l'option>"}}.
+    Toutes les récompenses de l'arbre doivent figurer dans la config (from: null pour en ignorer une, avec la raison) :
+    une récompense oubliée fausse les chiffres et manque au guide."""
+    Q = {n['n']: (i, n) for i, n in N.items() if n.get('q')}
+    conf = cfg.get('quests', {})
+    errs = [f'récompense de quête absente de cfg["quests"] : « {name} »' + (f' (options : {", ".join(o["n"] for o in n["opts"])})' if n['opts'] else '')
+            for name, (i, n) in sorted(Q.items()) if name not in conf]
+    out = {}
+    for name, q in conf.items():
+        if name not in Q:
+            errs.append(f'cfg["quests"] : « {name} » n\'est pas une récompense de quête de cet arbre'); continue
+        i, n = Q[name]
+        if q.get('from') is None: continue
+        eff = None
+        if n['opts']:
+            m = [o for o in n['opts'] if q.get('choice') in (o['n'], *o['s'])]  # nom de l'option ou une de ses lignes
+            if len(m) != 1:
+                errs.append(f'« {name} » : choice doit désigner une seule option, par son nom ou une ligne : {[(o["n"], o["s"]) for o in n["opts"]]}'); continue
+            eff = m[0]['effectId']
+        out[i] = (int(q['from']), eff)
+    for k, st in enumerate(cfg['stages'], 1):
+        old = [kk for kk in st.get('config', {}) if kk.startswith('quest')]
+        if old:
+            errs.append(f'palier {k} : {old} : réglage de quête de l\'onglet Config, ignoré depuis PoB 0.27 (utiliser cfg["quests"])')
+    if errs:
+        raise SystemExit('\n'.join(errs))
+    return out
+
+
 def build_xml(cfg, res, active, only=None):
     """only=index (1-based) -> un seul set ; sinon tous."""
     choice = attribute_choice(cfg, res)
+    QN = quest_nodes(cfg, P.tree(cfg.get('treeVersion', '1_0'))[0])
     specs = []; sets = []; cfgs = []
     idx = [only] if only else range(1, len(res) + 1)
     for k, i in enumerate(idx, 1):
         r = res[i - 1]; st = r['stage']
         groups = {t: [x for x in r['nodes'] if choice.get(x) == t] for t in ('str', 'dex', 'int')}
         ov = ' '.join(f'{t}Nodes="{",".join(map(str, groups.get(t, [])))}"' for t in ('str', 'dex', 'int'))
+        qn = [q for q, (frm, _) in sorted(QN.items()) if frm <= i]
+        vo = ''.join(f'<VariantOverride nodeId="{q}" effectId="{QN[q][1]}"/>' for q in qn if QN[q][1] is not None)
         specs.append(f'<Spec title={qa(st["title"])} treeVersion="{cfg.get("treeVersion", "1_0")}" classId="{cfg["classId"]}" '
-                     f'ascendClassId="{cfg["ascendClassId"]}" nodes="{",".join(map(str, r["nodes"]))}" masteryEffects="">'
-                     f'<Sockets/><Overrides><AttributeOverride {ov}/></Overrides></Spec>')
+                     f'ascendClassId="{cfg["ascendClassId"]}" nodes="{",".join(map(str, r["nodes"] + qn))}" masteryEffects="">'
+                     f'<Sockets/><Overrides>{vo}<AttributeOverride {ov}/></Overrides></Spec>')
         sk = ''.join(f'<Skill enabled="true" label={qa(s["label"])} mainActiveSkill="1" includeInFullDPS="nil">'
                      + ''.join(gem_xml(g, st['gemLevel'], st.get('gemQuality', 0)) for g in s['gems']) + '</Skill>' for s in st['skills'])
         sets.append(f'<SkillSet id="{k}" title={qa(st["title"])}>{sk}</SkillSet>')

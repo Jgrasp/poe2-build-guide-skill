@@ -26,6 +26,7 @@ Exemple complet, pour le niveau de détail attendu (ce n'est pas un modèle de b
    - l'ascendance ;
    - les objets à chercher ;
    - les décisions à prendre (dont la compétence de transition et le seuil de bascule) ;
+   - **les choix de quête du palier** (PNJ, zone, option retenue et chiffre qui la justifie, ce que valent les autres), et les récompenses optionnelles à ne pas rater ;
    - les chiffres PoB.
    Dire que les paliers suivent le **niveau**, pas l'acte : « passe au palier suivant dès que tu as les points ».
 3. **Les changements de gemmes en avant**, pour savoir d'un coup d'œil ce qu'il faut mettre à jour en arrivant à un palier :
@@ -61,7 +62,7 @@ Exemple complet, pour le niveau de détail attendu (ce n'est pas un modèle de b
    - un palier qui demande plusieurs orbes d'un coup, ou un Orbe de joaillier parfait tôt, doit avoir un plan B dans le texte.
 4. **Arbre interactif** : `${CLAUDE_SKILL_DIR}/scripts/tree_data.py config.json builds/<nom>` produit `arbre.json`. Traduire les lignes listées « À TRADUIRE » dans `${CLAUDE_SKILL_DIR}/assets/fr_stats.json`, avec les tournures du client français, puis relancer. Ce dictionnaire est partagé : il s'enrichit à chaque build.
 5. **Équipement** : `${CLAUDE_SKILL_DIR}/scripts/gear_data.py config.json builds/<nom> <scratchpad>/dl_gear` produit `gear.json` et `icones/objets/*.webp`. Relire la sortie : bases cohérentes avec le niveau et l'attribut de la classe, lignes pertinentes, aucun texte anglais resté (poe2db laisse parfois « more » ou « of Affliction »).
-6. **README du build** : le guide écrit, palier par palier, avec pour chacun une rubrique « Gemmes : ce qui change » (même contenu que la page) ; le glossaire FR ↔ EN, et la section **Historique** datée.
+6. **README du build** : le guide écrit, palier par palier, avec pour chacun une rubrique « Gemmes : ce qui change » (même contenu que la page) ; un tableau de **toutes les récompenses de quête** (acte, zone et PNJ, récompense, choix retenu), repris de `cfg["quests"]` ; le glossaire FR ↔ EN, et la section **Historique** datée.
 7. **Page web** :
    - copier `${CLAUDE_SKILL_DIR}/assets/guide-reference.html` vers `builds/<nom>/guide.src.html`, puis réécrire **tout** le contenu propre au build : hero, graphique de la métrique clé, tableau `S` des paliers (avec les gemmes au format `"clé"` ou `"clé:II"`), `G` (clé d'icône → [FR, EN]), `P` (passif EN → FR), `END`, ascendance, mécaniques, rotation, objets, budgets et boss, pièges, amélioration, sources. Il ne doit rester aucune mention de l'exemple ;
    - garder les marqueurs `%%…%%` et les appels `gemChangesRender(i)`, `gearRender(i)` et `treeUpdate(i)` dans `show(i)` ;

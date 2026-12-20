@@ -65,7 +65,8 @@ def tree(version='1_0', cls=None):
 
 @functools.lru_cache(None)
 def _tree(version, cls):
-    """id -> dict(x, y, c=[(id, orbit)], n=nom, t=type, a=ascendance, s=[stats], start=bool).
+    """id -> dict(x, y, c=[(id, orbit)], n=nom, t=type, a=ascendance, s=[stats], start=bool,
+    q=récompense de quête (nœud gratuit, PoB 0.27+), opts=[{effectId, n, s}] si la récompense est à choix).
     Types : k keystone, n notable, j joyau, s départ de classe, m petit nœud.
     Positions calculées comme PassiveTree.lua:ProcessNode."""
     t = _read(rf'TreeData\{version}\tree.lua')
@@ -93,7 +94,12 @@ def _tree(version, cls):
         name = (re.search(r'\n\t\t\tname="([^"]*)"', b) or [0, ''])[1]
         stats = re.findall(r'\[\d+\]="([^"]*)"', b.split('\n\t\t\tstats=')[1]) if '\n\t\t\tstats=' in b else []
         sw = None
-        if cls and '\n\t\t\toptions={' in b:
+        quest = 'isQuestReward=true' in b
+        opts = []
+        if quest and 'isMultipleChoiceVariant=true' in b:  # récompense de quête à choix (PoB 0.27+)
+            opts = [dict(effectId=int(e), n=nm, s=re.findall(r'"([^"]*)"', ss))
+                    for e, nm, ss in re.findall(r'effectId=(\d+),.*?name="([^"]*)",\s*stats=\{(.*?)\}', b, re.S)]
+        if cls and not quest and '\n\t\t\toptions={' in b:
             ob = re.search(r'\n\t\t\t\t' + re.escape(cls) + r'=\{(.*?)\n\t\t\t\t\}', b, re.S)
             if ob:  # nœud qui change selon la classe (ex. Principal Infusion -> Entropy pour la Sorcière)
                 sw = name
@@ -104,7 +110,7 @@ def _tree(version, cls):
             c=[(int(i), int(ob)) for i, ob in re.findall(r'id=(\d+),\s*orbit=(-?\d+)', cb)],
             n=name, t=typ, sw=sw,
             a=(re.search(r'ascendancyName="([^"]*)"', b) or [0, None])[1],
-            s=stats,
+            s=stats, q=quest, opts=opts,
             ascstart='isAscendancyStart=true' in b)
     return N, radii
 

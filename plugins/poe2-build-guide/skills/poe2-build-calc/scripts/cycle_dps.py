@@ -15,6 +15,7 @@ Paramètres (lire chacun dans PoB avec main_skill_set + stats_get) :
   F      DPS des coups du sort de remplissage (ex. Essence Drain, stat set Projectile)
   dotED, dotC  DoT entretenus en permanence (ex. Essence Drain DoT, Contagion)
   q      qualité de la détonation (Hexblast : +2,5 % du bonus par point) ; imminent : appliquer −60 % de durée
+         (PoB 0.26 ne le modélisait pas ; PoB 0.27 modélise Imminent Doom : vérifier Duration avant de l'appliquer, sinon il compte deux fois)
 Sortie : imm (détonation dès l'activation), wait (attente de la mi-durée), edonly (remplissage seul).
 Adapter les formules à la mécanique du build : c'est un modèle, à expliquer dans le guide.
 """

@@ -30,7 +30,7 @@ def main():
     xs = [N[i]['x'] for i in main_ids]; ys = [N[i]['y'] for i in main_ids]
     M = cfg.get('treeMargin', 1400)
     box = (min(xs) - M, min(ys) - M, max(xs) + M, max(ys) + M)
-    keep = {i for i, n in N.items() if not n['a'] and n['n'] and box[0] <= n['x'] <= box[2] and box[1] <= n['y'] <= box[3]}
+    keep = {i for i, n in N.items() if not n['a'] and not n.get('q') and n['n'] and box[0] <= n['x'] <= box[2] and box[1] <= n['y'] <= box[3]}
     ascn = {i for i, n in N.items() if n['a'] == cfg['ascendClassName']}
     missing = set()
 

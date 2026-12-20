@@ -1,9 +1,11 @@
 {
  "name": "Demon Form Hexblast",
  "className": "Witch",
+ "classFr": "Sorcière",
  "classStart": "WITCH",
  "classId": 1,
  "ascendClassName": "Infernalist",
+ "ascendFr": "Infernaliste",
  "ascendClassId": 1,
  "treeVersion": "1_0",
  "attributes": {

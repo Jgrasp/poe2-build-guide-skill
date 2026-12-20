@@ -1,18 +1,20 @@
 # Skill Claude Code : guide de build Path of Exile 2
 
-Skill pour [Claude Code](https://claude.com/claude-code). Il produit un guide de build PoE2 complet, en français, de l'acte 1 à l'endgame :
+Skill pour [Claude Code](https://claude.com/claude-code). Il conçoit et rédige un guide de build PoE2 complet, en français, de l'acte 1 à l'endgame, **pour n'importe quelle classe, ascendance ou compétence** :
 
-- **Des paliers vérifiés dans Path of Building.** Les arbres s'emboîtent pendant la progression. À haut niveau, une refonte peut être proposée si elle est nettement meilleure : la page montre alors les nœuds à rendre et à prendre.
-- **Trois budgets** (petit, moyen, haut) et une comparaison avec les PV et les coups des boss.
+- **Une progression rapide et sûre**, en paliers vérifiés dans Path of Building. Les arbres s'emboîtent pendant le leveling, et les paliers suivent le niveau, pas l'acte. Si la mécanique visée n'est pas encore tenable au début, une compétence de transition est proposée, avec le seuil où basculer.
+- **Une refonte possible à haut niveau**, si un arbre repensé à partir de zéro est nettement meilleur : la page montre les nœuds à rendre et à prendre.
+- **L'équipement à chercher à chaque palier** : bases illustrées, lignes d'affixes à privilégier avec leurs valeurs, uniques utiles.
+- **Trois budgets** (petit, moyen, haut), avec DPS tenu sur 60 s, survie, PV des boss calculés depuis les données du jeu, et comparaison avec d'autres builds 1.0 importés dans PoB.
 - **Les codes PoB**, un par palier, plus un code complet qui contient tous les paliers sous forme de sets nommés.
 - **Un README** avec un glossaire français ↔ anglais (PoB n'existe qu'en anglais).
 - **Une page web** :
   - icônes des gemmes ;
-  - arbre de passifs interactif (zoom, passifs pris et nouveaux en surbrillance, infobulles en français, ascendance) ;
-  - équipement à porter à chaque palier : bases illustrées et lignes d'affixes à privilégier, avec leurs valeurs ;
+  - arbre de passifs interactif (zoom, passifs pris et nouveaux en surbrillance, attribut à choisir sur chaque nœud « +5 », infobulles en français, ascendance) ;
+  - équipement à porter à chaque palier ;
   - code PoB à copier.
 
-L'exemple fourni est une Infernaliste en Forme démoniaque avec Explosion calamiteuse (Hexblast), en Vie basse.
+Un exemple complet est fourni, pour montrer le niveau de détail attendu : une Infernaliste en Forme démoniaque avec Explosion calamiteuse (Hexblast). Le skill ne s'en sert pas comme modèle de build.
 
 ## Installation
 
@@ -56,6 +58,8 @@ Les chemins `scripts/`, `assets/` et `examples/` se trouvent dans `plugins/poe2-
 | `scripts/gear_data.py` | Équipement par palier (bases PoB + affixes FR de poe2db) |
 | `scripts/assemble_page.py` | Assemblage de la page finale |
 | `scripts/screenshot.py` | Capture headless avec Zen |
+| `scripts/boss_life.py` | PV des boss depuis les données du jeu |
+| `scripts/cycle_dps.py` | Exemple de DPS réel d'une rotation, à adapter au build |
 | `assets/` | Page de référence, visionneuses de l'arbre et de l'équipement, traductions des petits nœuds |
 | `examples/demon-form-hexblast.json` | Config complète d'exemple |
 

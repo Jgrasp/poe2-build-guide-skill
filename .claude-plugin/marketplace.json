@@ -1,12 +1,14 @@
 {
   "name": "jgrasp-poe2",
   "description": "Outils Claude Code pour Path of Exile 2 (guides de build en français)",
-  "owner": { "name": "Jgrasp" },
+  "owner": {
+    "name": "Jgrasp"
+  },
   "plugins": [
     {
       "name": "poe2-build-guide",
       "source": "./plugins/poe2-build-guide",
-      "description": "Guide de build PoE2 complet en français : paliers vérifiés dans PoB, arbre de passifs interactif, équipement par acte, page web."
+      "description": "Guide de build PoE2 complet en français, pour n'importe quel build : progression rapide vérifiée dans PoB, objets par palier, trois budgets, arbre interactif, page web."
     }
   ]
 }

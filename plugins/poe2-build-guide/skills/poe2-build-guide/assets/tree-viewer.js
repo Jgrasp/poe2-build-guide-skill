@@ -1,5 +1,7 @@
 window.treeUpdate=(()=>{
  const TD=JSON.parse(document.getElementById('treeData').textContent),R=TD.radii;
+ if(TD.ascFr){document.getElementById('tAscTitle').textContent='Ascendance '+TD.ascFr;document.getElementById('tAscSvg').setAttribute('aria-label',"Arbre d'ascendance "+TD.ascFr)}
+ if(TD.classFr)document.getElementById('tSvg').setAttribute('aria-label','Arbre de passifs ('+TD.classFr+'), passifs pris en surbrillance');
  const stageOf={};TD.stages.forEach((s,i)=>s.forEach(id=>{if(!(id in stageOf))stageOf[id]=i}));
  const finalSet=new Set(TD.stages.flat().map(String));
  const RAD={s:110,k:100,n:74,j:62,m:42},ARAD={s:34,k:40,n:40,j:26,m:22};

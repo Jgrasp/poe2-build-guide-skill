@@ -1,9 +1,19 @@
 {
   "name": "poe2-build-guide",
-  "version": "1.3.2",
-  "description": "Crée un guide de build Path of Exile 2 complet en français : paliers vérifiés dans Path of Building, codes PoB, arbre de passifs interactif, équipement par acte, page web.",
-  "author": { "name": "Jgrasp" },
+  "version": "1.4.0",
+  "description": "Conçoit un guide de build Path of Exile 2 complet en français, pour n'importe quelle classe ou compétence : progression rapide par paliers vérifiés dans Path of Building, compétence de transition, refonte à haut niveau, équipement par palier, trois budgets jugés contre les boss, arbre interactif, page web.",
+  "author": {
+    "name": "Jgrasp"
+  },
   "homepage": "https://github.com/Jgrasp/poe2-build-guide-skill",
   "repository": "https://github.com/Jgrasp/poe2-build-guide-skill",
-  "keywords": ["path-of-exile-2", "poe2", "path-of-building", "build", "francais"]
+  "keywords": [
+    "budget",
+    "build",
+    "francais",
+    "leveling",
+    "path-of-building",
+    "path-of-exile-2",
+    "poe2"
+  ]
 }

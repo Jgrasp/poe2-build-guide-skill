@@ -68,7 +68,8 @@ def tree(version='1_0', cls=None):
 def _tree(version, cls):
     """id -> dict(x, y, c=[(id, orbit)], n=nom, t=type, a=ascendance, s=[stats], start=bool,
     q=récompense de quête (nœud gratuit, PoB 0.27+), opts=[{effectId, n, s}] si la récompense est à choix).
-    Types : k keystone, n notable, j joyau, s départ de classe, m petit nœud.
+    Types : k keystone, n notable, j joyau, s départ de classe, m petit nœud,
+    o image seule (« Mastery » décorative : PoB ignore ses liens, PassiveTree.lua, on l'exclut des chemins).
     Positions calculées comme PassiveTree.lua:ProcessNode."""
     t = _read(rf'TreeData\{version}\tree.lua')
     angles = [[float(x) for x in re.findall(r'\]=([-\d.e]+)', sub)]
@@ -90,7 +91,7 @@ def _tree(version, cls):
         gx, gy = groups[int(g.group(1))]
         a = angles[o][oi]; r = radii[o]
         cb = b.split('\n\t\t\tconnections=')[1].split('\n\t\t\t}')[0] if '\n\t\t\tconnections=' in b else ''
-        typ = ('k' if 'isKeystone=true' in b else 'n' if 'isNotable=true' in b else
+        typ = ('o' if 'isOnlyImage=true' in b else 'k' if 'isKeystone=true' in b else 'n' if 'isNotable=true' in b else
                'j' if 'isJewelSocket=true' in b else 's' if 'classesStart' in b else 'm')
         name = (re.search(r'\n\t\t\tname="([^"]*)"', b) or [0, ''])[1]
         stats = re.findall(r'\[\d+\]="([^"]*)"', b.split('\n\t\t\tstats=')[1]) if '\n\t\t\tstats=' in b else []
@@ -125,8 +126,10 @@ def adjacency(version='1_0'):
     N = tree(version)[0]
     adj = collections.defaultdict(set)
     for i, n in N.items():
+        if n['t'] == 'o':
+            continue
         for c, _ in n['c']:
-            if c in N: adj[i].add(c); adj[c].add(i)
+            if c in N and N[c]['t'] != 'o': adj[i].add(c); adj[c].add(i)
     return adj
 
 

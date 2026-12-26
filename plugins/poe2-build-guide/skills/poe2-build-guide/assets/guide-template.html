@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- GABARIT NEUTRE du skill poe2-build-guide.
+  Copier vers builds/<nom>/guide.src.html puis remplacer TOUT ce qui est entre ⟨ ⟩ et chaque bloc « À REMPLIR ».
+  Garder les marqueurs %%…%% et les appels gemChangesRender(i), gearRender(i), treeUpdate(i) dans show(i).
+  Exemple complet du niveau de détail attendu : examples/guide-demon-form-hexblast.html.
+  Contrôle avant publication : aucun « ⟨ » ni « À REMPLIR » ne doit rester (grep). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>⟨Nom du build⟩</title>
+<meta name="claude:search" content="⟨Une à trois phrases : guide de progression Path of Exile 2 en français pour ⟨classe, ascendance, compétence⟩ ; ce qu'on y trouve (paliers, arbre interactif, gemmes, équipement, chiffres Path of Building) ; l'allure de la page.⟩">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a08;--bg2:#1d110d;--card:#26160f;--ink:#f1e6d8;--mute:#bfa894;--ember:#ff5a1f;--blood:#c2342b;--bone:#e9d9bf;--ok:#f2b84b;--line:#4a2a1d;--glow:#5a1a0a}
+:root[data-theme=light]{color-scheme:light;--bg:#f6ece0;--bg2:#efe0cf;--card:#fff8ef;--ink:#21120c;--mute:#6b4f3d;--ember:#c43d0c;--blood:#9a1f17;--bone:#5a3b26;--ok:#9a6a00;--line:#dcc3aa;--glow:#f7c9a6}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f6ece0;--bg2:#efe0cf;--card:#fff8ef;--ink:#21120c;--mute:#6b4f3d;--ember:#c43d0c;--blood:#9a1f17;--bone:#5a3b26;--ok:#9a6a00;--line:#dcc3aa;--glow:#f7c9a6}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(34px,5.4vw,54px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--ember)}
+.en{color:var(--mute);font-size:14px;font-style:normal}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--glow) 0%,var(--bg) 60%);border-bottom:1px solid var(--line)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+.sigil{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sigil img{width:72px;height:72px;border-radius:12px;border:2px solid var(--ember);box-shadow:0 0 24px rgba(255,90,31,.45)}
+.sigil span{font-family:Cinzel,serif;color:var(--bone);font-size:17px;line-height:1.3}
+.lede{font-size:19px;color:var(--bone);max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.chart h3{font-size:18px;margin-bottom:4px}
+.chart small{color:var(--mute);display:block;margin-bottom:12px;font-size:14px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.6em;align-items:center;gap:8px;font-size:14px}
+.bar .t{height:22px;position:relative;background:var(--bg2);border-radius:4px}
+.bar .zero{position:absolute;left:20%;top:-3px;bottom:-3px;width:2px;background:var(--mute);opacity:.6}
+.bar .f{position:absolute;top:0;bottom:0;border-radius:3px}
+.bar .v{text-align:right;font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
+.track{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-top:6px}
+.step{flex:1 0 108px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.step b{display:block;font-family:Cinzel,serif;font-size:15px}
+.step span{font-size:13px;color:var(--mute)}
+.step[aria-selected=true]{border-color:var(--ember);background:linear-gradient(180deg,rgba(255,90,31,.18),var(--card))}
+.step:focus-visible,button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-top:18px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h3{color:var(--ember)}
+.box ul,.box ol{margin:0;padding-left:1.2em}
+.box li{margin:.3em 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:4px}
+.kpi{background:var(--bg2);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;font-family:Cinzel,serif}
+.kpi span{font-size:13px;color:var(--mute)}
+.note{border-left:3px solid var(--ember);padding:8px 12px;background:var(--bg2);border-radius:0 8px 8px 0;margin:10px 0;font-size:16px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);font-size:15px}
+.nav a{flex:none;text-decoration:none;color:var(--bone)}
+.nav a:hover{color:var(--ember)}
+@media(max-width:900px){.nav{position:static}}
+.alt{background:var(--bg2)}
+.grp{background:var(--bg2);border-radius:10px;padding:10px 12px;margin:8px 0}
+.grp .role{font-size:13px;color:var(--mute);margin-bottom:6px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gem{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;line-height:1.15}
+.gem img{width:34px;height:34px;border-radius:50%;flex:none}
+.gem b{font-weight:700;font-size:15px;display:block}
+.gem i{font-style:normal;font-size:12px;color:var(--mute);display:block}
+.gem.act{border-color:var(--ember)}
+.gem.act img{width:42px;height:42px}
+.gem.sm img{width:28px;height:28px}
+.plus{color:var(--mute);font-weight:700}
+.asc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.asc .box b{font-family:Cinzel,serif;font-size:18px;display:block;margin:2px 0 0}
+.asc .n{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rot{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rot li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.rot li::before{content:counter(r);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ember);color:#fff;font-family:Cinzel,serif;font-weight:700}
+.regen .bar{grid-template-columns:10.5em minmax(0,1fr) 5.5em}
+button.copy{background:var(--ember);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:700 16px "Alegreya Sans",sans-serif;cursor:pointer;min-height:44px}
+pre{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:130px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-all}
+footer{color:var(--mute);font-size:15px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar .f{transition:width .4s}}
+/* aides génériques : barres doubles (comparaison), légende, sous-valeur */
+.wide .bar{grid-template-columns:5.6em minmax(0,1fr) 7.6em}
+.bar .v small{display:block;font-weight:400;color:var(--mute);font-size:12px;white-space:nowrap}
+.t2{display:grid;gap:3px}.t2 div{height:9px;border-radius:3px}.t2 .a{background:var(--mute);opacity:.5}.t2 .b{background:var(--ember)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.sw.b{background:var(--ember)}.sw.a{background:var(--mute);opacity:.5}
+.todo{outline:1px dashed var(--ok);outline-offset:2px}
+%%GEMCHG_CSS%%
+%%GEAR_CSS%%
+%%TREE_CSS%%
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- À REMPLIR : hero. Icône de la compétence ou de l'objet qui définit le build (icones/<clé>.webp produite par
+     fetch_fr.py, ou icones/objets/<slug>.webp par gear_data.py), identité, titre, promesse en 3-4 phrases chiffrées,
+     tags (version du jeu, version de PoB, échange ou SSF, softcore ou hardcore, uniques requis), puis le graphique de la
+     métrique qui décide si le build tient (régénération nette, Mana par seconde, DPS contre les PV des boss, EHP…). -->
+<header class="band hero">
+ <div class="wrap heroGrid">
+  <div>
+   <div class="sigil"><img src="icones/⟨clé⟩.webp" alt="⟨Icône de …⟩"><span>⟨Classe⟩ · ⟨Ascendance⟩<br>⟨Compétence principale + mécanique⟩</span></div>
+   <h1>⟨Nom du build, et jusqu'où il mène⟩</h1>
+   <p class="lede">⟨Ce que fait le build, en jeu, en trois ou quatre phrases. Les chiffres clés de fin de jeu (DPS sur 60 s, PV, Bouclier d'énergie, EHP). Ce qu'il demande (refonte, uniques, budget).⟩</p>
+   <div class="tags"><span class="tag">PoE2 ⟨version⟩, noms du jeu en français</span><span class="tag">Vérifié dans PoB ⟨version⟩</span><span class="tag">⟨Échange ou SSF⟩ · ⟨softcore ou hardcore⟩</span><span class="tag">⟨Uniques requis ou « aucun »⟩</span></div>
+   <div class="note">⟨La chose à savoir avant de commencer : seuil, condition, moment où la mécanique devient jouable.⟩</div>
+  </div>
+  <div class="chart">
+   <h3 id="mTitle"></h3>
+   <small id="mSub"></small>
+   <div class="bars" id="metricBars"></div>
+   <div class="legend" id="mLegend"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#progression">Progression</a><a href="#arbre">Arbre</a><a href="#gemmes">Gemmes</a><a href="#equipement">Équipement</a><a href="#ascendance">Ascendance</a><a href="#mecaniques">Mécaniques</a><a href="#rotation">Rotation et gemmes</a><a href="#boss">Budgets et boss</a><a href="#objets">Objets</a><a href="#pieges">Pièges</a><a href="#ameliorer">Améliorer</a><a href="#pob">Code PoB</a>
+</nav>
+
+<section class="band" id="progression">
+ <div class="wrap">
+  <h2>Choisis ton étape</h2>
+  <p>Les noms sont ceux du jeu en français. Le nom anglais en petit sert pour chercher dans PoB, qui n'existe qu'en anglais. Dans PoB, prends le set du même nom dans les menus arbre, compétences et configuration. Sous chaque étape : l'arbre qui montre les passifs déjà pris et ceux à ajouter, les gemmes qui changent, puis l'équipement à porter. Les paliers suivent ton niveau, pas l'acte : passe au palier suivant dès que tu as les points. Si tu en as moins, suis l'ordre et termine le palier un peu plus tard.</p>
+  <div class="track" role="tablist" id="track"></div>
+  <div id="stage"></div>
+%%TREE_HTML%%
+%%GEMCHG_HTML%%
+%%GEAR_HTML%%
+ </div>
+</section>
+
+<!-- À REMPLIR : les 4 notables d'ascendance dans l'ordre, où on les obtient, ce qu'ils font, puis l'alternative chiffrée. -->
+<section class="band alt" id="ascendance">
+ <div class="wrap">
+  <h2>Ascendance : quatre choix, dans cet ordre</h2>
+  <div class="asc">
+   <div class="box"><span class="n">1re ascension · ⟨acte, épreuve⟩</span><b>⟨Notable FR⟩</b><span class="en">⟨Notable EN⟩</span><p style="margin-top:6px">⟨Effet, et pourquoi il vient en premier.⟩</p></div>
+   <div class="box"><span class="n">2e ascension · ⟨acte, épreuve⟩</span><b>⟨Notable FR⟩</b><span class="en">⟨Notable EN⟩</span><p style="margin-top:6px">⟨Effet.⟩</p></div>
+   <div class="box"><span class="n">3e ascension · endgame</span><b>⟨Notable FR⟩</b><span class="en">⟨Notable EN⟩</span><p style="margin-top:6px">⟨Effet.⟩</p></div>
+   <div class="box"><span class="n">4e ascension · endgame</span><b>⟨Notable FR⟩</b><span class="en">⟨Notable EN⟩</span><p style="margin-top:6px">⟨Effet.⟩</p></div>
+  </div>
+  <div class="note">Alternative : <b>⟨Notable FR⟩</b> <span class="en">(⟨Notable EN⟩)</span>. ⟨Ce qu'elle rapporte et ce qu'elle coûte, chiffré dans PoB.⟩</div>
+ </div>
+</section>
+
+<!-- À REMPLIR : une ligne par mécanique vérifiée dans les données de PoB (Data/Skills, Gems.lua, tree.lua),
+     avec ce que PoB ne modélise pas. -->
+<section class="band" id="mecaniques">
+ <div class="wrap">
+  <h2>Ce que les données du jeu changent</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Mécanique</th><th>Valeur dans PoB ⟨version⟩</th><th>Conséquence</th></tr></thead>
+   <tbody>
+    <tr><td>⟨Mécanique⟩ <span class="en">⟨nom EN⟩</span></td><td>⟨Valeur lue dans les données⟩</td><td>⟨Ce que ça change en jeu, et si PoB le compte⟩</td></tr>
+    <tr><td>Gemmes de soutien</td><td>Une même gemme de soutien peut servir dans plusieurs groupes. Deux soutiens de la même famille sur une compétence restent interdits. Les rangs 2 à 5 n'apparaissent que vers les niveaux 16, 33, 45 et 55</td><td>PoB ne vérifie rien de tout ça : les configurations du guide en tiennent compte</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band alt" id="rotation">
+ <div class="wrap grid2">
+  <div>
+   <h2>Rotation</h2>
+   <!-- À REMPLIR : packs, boss, gestion des ressources, ce qu'il ne faut jamais faire. -->
+   <ol class="rot">
+    <li><div><b>⟨Avant le combat⟩</b> : ⟨préparation (auras, charges, état à activer)⟩.</div></li>
+    <li><div><b>Packs</b> : ⟨enchaînement⟩.</div></li>
+    <li><div><b>Boss</b> : ⟨enchaînement, temps d'attente, remplissage⟩.</div></li>
+   </ol>
+  </div>
+  <div>
+   <h2>Gemmes de fin de jeu</h2>
+   <div id="endGems"></div>
+  </div>
+ </div>
+</section>
+
+<!-- À REMPLIR : les trois budgets du calcul, sans les embellir : DPS sur 60 s ressources comprises, réserve contre les
+     plus gros coups, durée contre les boss finaux (PV de boss_life.py), et la comparaison avec d'autres builds 1.0. -->
+<section class="band" id="boss">
+ <div class="wrap">
+  <h2>Trois budgets, et ce qu'ils permettent contre les boss</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Budget</th><th>DPS sur 60 s</th><th>Réserve (Vie + Bouclier d'énergie libres)</th><th>⟨Boss 1, PV⟩</th><th>⟨Boss 2, PV⟩</th></tr></thead>
+   <tbody>
+    <tr><td><b>Petit</b> (⟨palier⟩)</td><td>⟨…⟩</td><td>⟨…⟩</td><td>⟨durée⟩</td><td>⟨durée⟩</td></tr>
+    <tr><td><b>Moyen</b> (⟨palier⟩)</td><td>⟨…⟩</td><td>⟨…⟩</td><td>⟨durée⟩</td><td>⟨durée⟩</td></tr>
+    <tr><td><b>Haut</b> (⟨palier⟩)</td><td>⟨…⟩</td><td>⟨…⟩</td><td>⟨durée⟩</td><td>⟨durée⟩</td></tr>
+   </tbody>
+  </table></div>
+  <p style="margin-top:10px">⟨D'où viennent les durées, ce qui n'est pas confirmé, et la comparaison avec d'autres builds de la même version.⟩</p>
+ </div>
+</section>
+
+<section class="band alt" id="objets">
+ <div class="wrap grid2">
+  <div>
+   <h2>⟨La stat qui compte le plus⟩</h2>
+   <p>⟨Pourquoi elle passe avant le reste, et le texte exact du mod en jeu.⟩</p>
+   <div class="bars" id="keyBars"></div>
+  </div>
+  <div>
+   <h2>Ensuite, dans cet ordre</h2>
+   <ol>
+    <li>⟨Priorité 2⟩</li>
+    <li>⟨Priorité 3⟩</li>
+   </ol>
+   <div class="note">⟨Onction d'amulette, et uniques qui changent vraiment le build (ou « aucun requis »).⟩</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pieges">
+ <div class="wrap grid2">
+  <div>
+   <h2>Pièges</h2>
+   <ul>
+    <li><b>⟨Piège⟩</b> : ⟨ce qui se passe, chiffré, et quoi faire à la place⟩.</li>
+   </ul>
+  </div>
+  <div id="ameliorer">
+   <h2>Améliorer en continu</h2>
+   <ol>
+    <li>⟨Amélioration, dans l'ordre du rapport gain/prix, avec son gain chiffré⟩</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="pob">
+ <div class="wrap">
+  <h2>Code PoB complet</h2>
+  <p>Dans PoB : Import/Export → coller le code. Un set par palier pour l'arbre, les compétences et la configuration. ⟨Attributs des nœuds « +5 », modélisation de l'équipement.⟩</p>
+  <p><button class="copy" id="copyBtn" type="button">Copier le code</button> <span id="copyMsg" style="margin-left:10px;color:var(--mute)"></span></p>
+  <pre id="code">%%CODE%%</pre>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p><b>Limites.</b> ⟨Ce que PoB ne modélise pas, ce qui est estimé, ce qui n'est pas vérifié en jeu.⟩</p>
+  <p>Noms français et icônes : <a href="https://poe2db.tw/fr/">poe2db.tw (fr)</a>. Données de jeu : PoB PoE2 ⟨version⟩. ⟨Autres sources, avec liens.⟩ Page créée le ⟨date⟩.</p>
+ </div>
+</footer>
+
+
+%%GEMCHG_SCRIPT%%%%GEAR_SCRIPT%%%%TREE_SCRIPT%%
+<script>
+{
+/* ===== À REMPLIR : données du build =====
+   G : clé d'icône -> [nom FR, nom EN] (noms de fr.json, produit par fetch_fr.py). L'icône est icones/<clé>.webp,
+       sans suffixe de rang : "magnified_area_ii" et "magnified_area:II" utilisent icones/magnified_area.webp.
+   P : nom EN d'un passif -> nom FR (fr.json ; petits nœuds : assets/fr_stats.json).
+   GROUPS : configurations de gemmes réutilisées par plusieurs paliers, [rôle, [gemme active, soutiens…]].
+   ENDGAME : clé de GROUPS affichée dans « Gemmes de fin de jeu ».
+   METRIC : graphique du hero, une valeur par palier (S[i].m ; null = « — »).
+   S : un objet par palier, dans l'ordre de stages.json :
+     n, lv (niveau et acte), pts (points passifs), asc (ascendance), m (métrique du hero),
+     tree (passifs à prendre, noms EN, dans l'ordre), drop (refonte : notables à rendre, facultatif),
+     gems (tableau de groupes, ou clé de GROUPS), items (« À retenir », choix de quête compris),
+     gear (équipement cible modélisé dans PoB), k (4 KPI [valeur, libellé]), dec (décision du palier). */
+const G={
+ /* ex. main_skill:["⟨Nom FR⟩","⟨Nom EN⟩"], */
+};
+const P={
+ /* "⟨Notable EN⟩":"⟨Notable FR⟩", */
+};
+const GROUPS={
+ fin:[["⟨Rôle⟩",["⟨clé gemme active⟩","⟨clé soutien⟩"]]]
+};
+const ENDGAME='fin';
+const METRIC={title:"⟨Métrique clé par palier⟩",sub:"⟨Ce qu'elle mesure, et le seuil qui compte⟩",min:0,max:100,unit:"",legend:["⟨Repère⟩"]};
+const S=[
+ {n:"Palier 1",lv:"⟨Acte 1 · niv. 1-14⟩",pts:0,asc:"—",m:null,
+  tree:[],gems:[],items:["⟨Objet, choix de quête, récompense à ne pas rater⟩"],gear:"⟨Équipement cible modélisé dans PoB⟩",
+  k:[["⟨valeur⟩","⟨libellé⟩"],["⟨valeur⟩","⟨libellé⟩"],["⟨valeur⟩","⟨libellé⟩"],["⟨valeur⟩","⟨libellé⟩"]],
+  dec:"⟨La décision du palier : changement de gemmes le plus important, seuil de bascule, ce qu'on perd.⟩"}
+];
+/* ===== fin des données ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* clé ou "clé:RANG" (le rang est ajouté aux deux noms) ; une clé absente de G s'affiche telle quelle */
+const gem=(k,cls)=>{const[id,suf]=k.split(':');const g=G[id]||[id,''];const s=suf?' '+suf:'';
+ return `<span class="gem ${cls}"><img src="icones/${id.replace(/_(i|ii|iii|iv)$/,'')}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${esc(g[0])}${s}</b><i>${esc(g[1])}${g[1]?s:''}</i></span></span>`};
+const grp=(role,a)=>`<div class="grp"><div class="role">${role}</div><div class="chain">${gem(a[0],'act')}${a.slice(1).map(x=>'<span class="plus">+</span>'+gem(x,'sm')).join('')}</div></div>`;
+const fr=t=>P[t]||t;
+const track=document.getElementById('track'),stage=document.getElementById('stage');
+track.innerHTML=S.map((s,i)=>`<button class="step" role="tab" id="t${i+1}" aria-selected="false" type="button"><b>${s.n}</b><span>${s.lv}</span></button>`).join('');
+function show(i){
+ const s=S[i];
+ track.querySelectorAll('.step').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ const gems=typeof s.gems==='string'?GROUPS[s.gems]:s.gems;
+ stage.innerHTML=`<div class="stage">
+  <div class="box"><h3>${s.n} · ${s.lv}</h3>
+   <div class="kpis">${s.k.map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+   <p style="margin-top:12px"><b>${s.pts} points passifs</b> · Ascendance : <b>${s.asc}</b></p>
+   ${s.drop?`<h3 style="margin-top:10px">Notables à rendre</h3><p>${s.drop.map(t=>`<b>${fr(t)}</b> <span class="en">${t}</span>`).join(', ')}</p>`:''}${s.tree.length?`<h3 style="margin-top:10px">${s.drop?'Notables à prendre':"Passifs à prendre, dans l'ordre"}</h3><ol>${s.tree.map(t=>`<li><b>${fr(t)}</b> <span class="en">${t}</span></li>`).join('')}</ol>`:'<p style="margin-top:10px">Aucun nouveau passif à ce palier.</p>'}
+   <div class="note">${s.dec}</div>
+   <h3 style="margin-top:14px">À retenir pour ce palier</h3><ul>${s.items.map(g=>`<li>${g}</li>`).join('')}</ul>
+   <p style="margin-top:12px;color:var(--mute);font-size:15px"><b>Équipement cible (modélisé dans PoB)</b> : ${s.gear}</p></div>
+  <div class="box"><h3>Gemmes</h3>${(gems||[]).map(g=>grp(g[0],g[1])).join('')}</div>
+ </div>`;
+ if(window.gemChangesRender)gemChangesRender(i);
+ if(window.gearRender)gearRender(i);
+ if(window.treeUpdate)treeUpdate(i);
+ try{history.replaceState(null,'','#palier-'+(i+1))}catch(e){}
+}
+track.addEventListener('click',e=>{const b=e.target.closest('.step');if(b)show([...track.children].indexOf(b))});
+track.addEventListener('keydown',e=>{const c=[...track.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'&&c<S.length-1){show(c+1);track.children[c+1].focus()}if(e.key==='ArrowLeft'&&c>0){show(c-1);track.children[c-1].focus()}});
+function fromHash(first){const m=/^#palier-(\d+)$/.exec(location.hash);if(m&&S[+m[1]-1])show(+m[1]-1);else if(first===true)show(0)}
+window.addEventListener('hashchange',fromHash);fromHash(true);
+document.getElementById('endGems').innerHTML=(GROUPS[ENDGAME]||[]).map(g=>grp(g[0],g[1])).join('');
+const num=v=>String(v).replace('.',',');
+/* barres simples : rows = [[libellé, valeur, sous-texte facultatif]], valeurs négatives en rouge */
+function bars(id,rows,min,max,unit){const el=document.getElementById(id);if(!el)return;const pos=v=>(v-min)/(max-min)*100;
+ el.innerHTML=rows.map(([l,v,sub])=>{if(v===null||v===undefined)return `<div class="bar"><span>${l}</span><div class="t">${min<0?`<div class="zero" style="left:calc(${pos(0)}% - 1px)"></div>`:''}</div><span class="v" style="color:var(--mute)">—</span></div>`;
+  const a=pos(Math.min(0,v)),b=pos(Math.max(0,v)),neg=v<0;
+  return `<div class="bar"><span>${l}</span><div class="t"><div class="f" style="left:${Math.max(0,a)}%;width:${Math.min(100,b)-Math.max(0,a)}%;background:${neg?'var(--blood)':'var(--ember)'}"></div>${min<0?`<div class="zero" style="left:calc(${pos(0)}% - 1px)"></div>`:''}</div><span class="v" style="color:${neg?'var(--blood)':'var(--ink)'}">${v>0&&min<0?'+':''}${num(v)}${unit||''}${sub?`<small>${sub}</small>`:''}</span></div>`}).join('')}
+/* barres doubles pour comparer deux builds : rows = [[libellé, valeur A, valeur B]] ; légende avec .sw.a / .sw.b */
+function bars2(id,rows,max,unit){const el=document.getElementById(id);if(!el)return;
+ el.innerHTML=rows.map(([l,a,b])=>`<div class="bar"><span>${l}</span><div class="t2"><div class="a" style="width:${a/max*100}%"></div><div class="b" style="width:${b/max*100}%"></div></div><span class="v">${num(b)}${unit||''}<small>${num(a)}${unit||''}</small></span></div>`).join('')}
+document.getElementById('mTitle').textContent=METRIC.title;document.getElementById('mSub').textContent=METRIC.sub;
+document.getElementById('mLegend').innerHTML=(METRIC.legend||[]).map(t=>`<span>${t}</span>`).join('');
+bars('metricBars',S.map(s=>[s.n,s.m]),METRIC.min,METRIC.max,METRIC.unit);
+/* À REMPLIR (facultatif) : barres de la stat clé dans « Objets », ex. bars('keyBars',[["⟨affixe · niveau⟩",36," PV/s"]],0,36,''); */
+document.getElementById('copyBtn').addEventListener('click',async()=>{const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(document.getElementById('code').textContent.trim());m.textContent='Copié.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);m.textContent='Sélectionné : Ctrl+C pour copier.'}});
+}
+</script>
+</body>
+</html>

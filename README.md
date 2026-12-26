@@ -22,7 +22,9 @@ Ensemble, ils livrent :
   - équipement à porter à chaque palier ;
   - code PoB à copier.
 
-Un exemple complet est fourni, pour montrer le niveau de détail attendu : une Infernaliste en Forme démoniaque avec Explosion calamiteuse (Hexblast). Les skills ne s'en servent pas comme modèle de build.
+Les scripts et les composants de la page marchent pour n'importe quelle classe, ascendance ou compétence : tout passe par la config du build. La page part d'un gabarit neutre, et l'arbre interactif affiche le texte français officiel de tous les nœuds, quelle que soit la classe.
+
+Un exemple complet est fourni, pour montrer le niveau de détail attendu : une Infernaliste en Forme démoniaque avec Explosion calamiteuse (Hexblast). Les skills ne s'en servent pas comme modèle de build. Le modèle de DPS réel fourni (`cycle_dps.py`) couvre les rotations « malédiction puis détonation » : pour une autre mécanique, Claude en écrit un adapté.
 
 ## Installation
 
@@ -72,7 +74,10 @@ Les chemins ci-dessous partent de `plugins/poe2-build-guide/skills/`.
 | `poe2-build-guide/scripts/gear_data.py` | Équipement par palier (bases PoB + affixes FR de poe2db) |
 | `poe2-build-guide/scripts/assemble_page.py` | Assemblage de la page finale |
 | `poe2-build-guide/scripts/screenshot.py` | Capture headless avec Zen |
-| `poe2-build-guide/assets/` | Page de référence, blocs gemmes, arbre et équipement, traductions des petits nœuds |
+| `poe2-build-guide/scripts/update_fr_tree.py` | Texte français officiel de tout l'arbre (poe2db), à relancer à chaque nouvel arbre |
+| `poe2-build-guide/assets/guide-template.html` | Gabarit neutre de la page |
+| `poe2-build-guide/assets/` (autres fichiers) | Blocs gemmes, arbre et équipement, traductions de l'arbre |
+| `poe2-build-guide/examples/guide-demon-form-hexblast.html` | Page source d'exemple complète |
 
 ## Limites
 

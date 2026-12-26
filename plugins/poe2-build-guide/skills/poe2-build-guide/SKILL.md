@@ -13,8 +13,10 @@ S'il manque l'un d'eux, ou si la config ne passe pas `make_build.py`, faire d'ab
 
 Tous les fichiers du skill sont dans `${CLAUDE_SKILL_DIR}`. Lancer les scripts avec leur chemin complet, toujours avec `python -I`, et `PYTHONIOENCODING=utf-8` pour l'affichage.
 
+Point de départ de la page : `${CLAUDE_SKILL_DIR}/assets/guide-template.html`, un gabarit neutre (aucun contenu de build, emplacements ⟨…⟩ et blocs « À REMPLIR », marqueurs en place).
+
 Exemple complet, pour le niveau de détail attendu (ce n'est pas un modèle de build) :
-- `${CLAUDE_SKILL_DIR}/assets/guide-reference.html` : la page de référence, avec ses marqueurs. Si le projet contient `builds/demon-form-hexblast/`, lire aussi son README et son `guide.src.html` ;
+- `${CLAUDE_SKILL_DIR}/examples/guide-demon-form-hexblast.html` : la page source d'une Infernaliste en Forme démoniaque. Si le projet contient `builds/demon-form-hexblast/`, lire aussi son README et son `guide.src.html` ;
 - `${CLAUDE_SKILL_DIR}/../poe2-build-calc/examples/demon-form-hexblast.json` : sa config.
 
 ## Ce que l'utilisateur attend (à respecter pour tout build)
@@ -60,11 +62,11 @@ Exemple complet, pour le niveau de détail attendu (ce n'est pas un modèle de b
 3. **Changements de gemmes** : `${CLAUDE_SKILL_DIR}/scripts/gem_changes.py config.json builds/<nom> <scratchpad>/dl_orbs` produit `gemmes.json` (après `fetch_fr.py`) et les images des Orbes de joaillier. Relire sa sortie palier par palier :
    - un remaniement sans raison dans la config (soutien qui fait des allers-retours, groupe démonté puis remonté) se corrige côté calcul ;
    - un palier qui demande plusieurs orbes d'un coup, ou un Orbe de joaillier parfait tôt, doit avoir un plan B dans le texte.
-4. **Arbre interactif** : `${CLAUDE_SKILL_DIR}/scripts/tree_data.py config.json builds/<nom>` produit `arbre.json`. Traduire les lignes listées « À TRADUIRE » dans `${CLAUDE_SKILL_DIR}/assets/fr_stats.json`, avec les tournures du client français, puis relancer. Ce dictionnaire est partagé : il s'enrichit à chaque build.
+4. **Arbre interactif** : `${CLAUDE_SKILL_DIR}/scripts/tree_data.py config.json builds/<nom>` produit `arbre.json`. Les noms et lignes de tous les nœuds (petits nœuds, notables, keystones, ascendances, variantes de classe) sont déjà en français officiel dans `${CLAUDE_SKILL_DIR}/assets/fr_stats.json`. Les lignes listées « À TRADUIRE » sont des nœuds récents que poe2db n'a pas encore traduits : relancer `${CLAUDE_SKILL_DIR}/scripts/update_fr_tree.py <scratchpad>/dl_tree` (il retélécharge l'arbre FR de poe2db), sinon les traduire à la main avec les tournures du client français. À relancer aussi à chaque nouvelle version de l'arbre.
 5. **Équipement** : `${CLAUDE_SKILL_DIR}/scripts/gear_data.py config.json builds/<nom> <scratchpad>/dl_gear` produit `gear.json` et `icones/objets/*.webp`. Relire la sortie : bases cohérentes avec le niveau et l'attribut de la classe, lignes pertinentes, aucun texte anglais resté (poe2db laisse parfois « more » ou « of Affliction »).
 6. **README du build** : le guide écrit, palier par palier, avec pour chacun une rubrique « Gemmes : ce qui change » (même contenu que la page) ; un tableau de **toutes les récompenses de quête** (acte, zone et PNJ, récompense, choix retenu), repris de `cfg["quests"]` ; le glossaire FR ↔ EN, et la section **Historique** datée.
 7. **Page web** :
-   - copier `${CLAUDE_SKILL_DIR}/assets/guide-reference.html` vers `builds/<nom>/guide.src.html`, puis réécrire **tout** le contenu propre au build : hero, graphique de la métrique clé, tableau `S` des paliers (avec les gemmes au format `"clé"` ou `"clé:II"`), `G` (clé d'icône → [FR, EN]), `P` (passif EN → FR), `END`, ascendance, mécaniques, rotation, objets, budgets et boss, pièges, amélioration, sources. Il ne doit rester aucune mention de l'exemple ;
+   - copier `${CLAUDE_SKILL_DIR}/assets/guide-template.html` vers `builds/<nom>/guide.src.html`, puis remplir **tout** ce qui est entre ⟨ ⟩ et chaque bloc « À REMPLIR » : hero, `METRIC` (graphique de la métrique clé), tableau `S` des paliers (avec les gemmes au format `"clé"` ou `"clé:II"`, ou une clé de `GROUPS`), `G` (clé d'icône → [FR, EN]), `P` (passif EN → FR), `GROUPS` et `ENDGAME`, ascendance, mécaniques, rotation, objets, budgets et boss, pièges, amélioration, sources. Ajouter les sections propres au build (comparaison avec un autre build, unique central…) ; `bars()` et `bars2()` dessinent des graphiques simples ou comparatifs. Avant d'assembler, `grep -c "⟨\|À REMPLIR"` doit donner 0 ;
    - garder les marqueurs `%%…%%` et les appels `gemChangesRender(i)`, `gearRender(i)` et `treeUpdate(i)` dans `show(i)` ;
    - lancer `${CLAUDE_SKILL_DIR}/scripts/assemble_page.py builds/<nom>/guide.src.html builds/<nom>`, qui produit `guide.html`. Le code PoB est injecté depuis le fichier, jamais recopié à la main ;
    - vérifier avec `${CLAUDE_SKILL_DIR}/scripts/screenshot.py guide.html shot.png palier-N y0 y1 largeur hauteur` sur au moins le premier palier, un palier avec orbe et une refonte. Lire l'image, puis supprimer la capture ;
@@ -119,6 +121,8 @@ Exemple complet, pour le niveau de détail attendu (ce n'est pas un modèle de b
 - `scripts/gear_data.py` : `gear.json` et images des bases (utilise `pob_data.py` du skill de calcul).
 - `scripts/assemble_page.py` : source à marqueurs → `guide.html`.
 - `scripts/screenshot.py` : capture headless avec Zen.
-- `assets/guide-reference.html` : page de référence (le contenu de l'exemple est à remplacer).
+- `scripts/update_fr_tree.py` : texte français officiel de tout l'arbre (données poe2db FR et US, appariées par nœud) → `assets/fr_stats.json`, avec la couverture par classe.
+- `assets/guide-template.html` : gabarit neutre de la page, à remplir.
+- `examples/guide-demon-form-hexblast.html` : exemple complet de page source (niveau de détail attendu).
 - `assets/gem-changes.*`, `assets/tree-viewer.*` et `assets/gear-viewer.*` : composants réutilisés tels quels, indépendants de la classe.
-- `assets/fr_stats.json` : traductions FR partagées des petits nœuds.
+- `assets/fr_stats.json` : noms et lignes de tous les nœuds de l'arbre en français officiel (≈2 250 noms, ≈3 050 lignes).

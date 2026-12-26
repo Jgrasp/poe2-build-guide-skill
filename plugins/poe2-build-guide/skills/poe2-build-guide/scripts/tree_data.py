@@ -2,10 +2,11 @@
 
 Usage : python -I tree_data.py <config.json> <dossier_du_build>
 Lit <build>/stages.json (make_build.py) et <build>/fr.json (fetch_fr.py, optionnel) +
-assets/fr_stats.json (traductions partagées des petits nœuds).
+assets/fr_stats.json (texte français officiel de tous les nœuds, produit par update_fr_tree.py).
 Écrit <build>/arbre.json : zone de l'arbre autour des nœuds du build (marge 1400) + ascendance
 + nœuds par palier + rayons d'orbites (pour dessiner les arcs).
-Affiche les lignes de stats des nœuds PRIS encore sans traduction : les ajouter à
+Affiche les lignes de stats des nœuds PRIS encore sans traduction (poe2db n'a pas encore le texte français
+de quelques nœuds récents) : relancer update_fr_tree.py, sinon les ajouter à la main dans
 assets/fr_stats.json (tournures du client FR) puis relancer.
 """
 import sys, os, json, zlib, base64, re
@@ -41,11 +42,12 @@ def main():
             e = dict(x=n['x'], y=n['y'], t=n['t'], n=n['n'], s=n['s'], c=[[c, o] for c, o in n['c'] if c in ids])
             if n['n'] in fr:
                 e['fr'] = fr[n['n']]['fr']; e['fs'] = fr[n['n']]['stats']
-            elif n['n'] in shared['names'] and all(s in shared['stats'] for s in n['s']):
-                e['fr'] = shared['names'][n['n']]; e['fs'] = [shared['stats'][s] for s in n['s']]
+            elif n['n'].strip() in shared['names'] and all(s.strip() in shared['stats'] for s in n['s']):
+                # '' = suite d'une phrase que le français écrit en entier sur la ligne précédente
+                e['fr'] = shared['names'][n['n'].strip()]; e['fs'] = [x for x in (shared['stats'][s.strip()] for s in n['s']) if x]
             elif i in final:
-                missing.update(s for s in n['s'] if s not in shared['stats'])
-                if n['n'] not in shared['names']: missing.add('NOM: ' + n['n'])
+                missing.update(s for s in n['s'] if s.strip() not in shared['stats'])
+                if n['n'].strip() not in shared['names']: missing.add('NOM: ' + n['n'])
             d[str(i)] = e
         return d
 

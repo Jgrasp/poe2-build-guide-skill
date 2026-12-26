@@ -1,7 +1,7 @@
 """Assemble la page web finale : source à marqueurs + visionneuse d'arbre + code PoB.
 
 Usage : python -I assemble_page.py <source.html> <dossier_du_build> [<sortie.html>]
-Marqueurs attendus dans la source (voir assets/guide-reference.html) :
+Marqueurs attendus dans la source (voir assets/guide-template.html) :
   %%GEMCHG_CSS%% / %%GEMCHG_HTML%% / %%GEMCHG_SCRIPT%% : changements de gemmes et châsses par palier (gemmes.json, gem_changes.py)
   %%GEAR_CSS%% / %%GEAR_HTML%% / %%GEAR_SCRIPT%% : équipement par palier (gear.json, optionnel)
   %%TREE_CSS%%    dans <style>         -> assets/tree-viewer.css

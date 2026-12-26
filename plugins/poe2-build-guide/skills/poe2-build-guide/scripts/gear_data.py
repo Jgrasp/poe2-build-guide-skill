@@ -20,6 +20,10 @@ Config (cfg["gear"]) : voir poe2-build-calc/examples/demon-form-hexblast.json
   minNote {slot: texte} : phrase affichée quand un emplacement n'a aucune ligne minimum.
   slots[].pick = [[mode, premier, dernier], …] : "first" (défaut, la 1re base proposée est prioritaire),
             "any" (au choix), "all" (à porter ensemble, ex. charmes) ; pickText {mode: raison affichée}.
+  slots[].unique = {"en", "page" (poe2db), "base" (nom anglais de la base), "lvl", "stages": [premier, dernier],
+            "why": [[regex sur la ligne FR, raison], …], "note", "price",
+            "socket": {"page" (poe2db de la rune ou du noyau), "txt" (effet sur cette pièce), "why"}}
+            remplace bases et affixes de l'emplacement sur ces paliers (nom, lignes et image lus sur poe2db).
 Sinon, la valeur affichée est le meilleur palier d'affixe disponible au niveau du palier
 (niveau d'objet ≈ niveau de zone). Une ligne pas encore disponible n'est pas affichée.
 """
@@ -82,13 +86,51 @@ def base_fr(en, bdir, dl):
     return (html.unescape(ti.group(1)).strip() if ti else en), img
 
 
+def page_img(t, slug, bdir):
+    """Télécharge l'og:image (webp) d'une page poe2db dans icones/objets ; renvoie le chemin relatif ou None."""
+    im = re.search(r'og:image" content="([^"]*\.webp)"', t)
+    if not im: return None
+    f = os.path.join(bdir, 'icones', 'objets', slug.lower() + '.webp')
+    b = get(im.group(1), f)
+    if b[:4] == b'RIFF' and b[8:12] == b'WEBP': return 'icones/objets/' + slug.lower() + '.webp'
+    os.remove(f); return None
+
+
+def unique_fr(u, bdir, dl):
+    """Objet unique conseillé : nom FR (og:title moins la base), lignes FR (og:description), image, rune/noyau en châsse."""
+    sl = u['page']
+    t = get('https://poe2db.tw/fr/' + sl, os.path.join(dl, 'uniq_' + sl + '.html')).decode('utf-8', 'replace')
+    ti = re.search(r'og:title" content="([^"]*)"', t); de = re.search(r'og:description" content="([^"]*)"', t, re.S)
+    bfr, _ = base_fr(u['base'], bdir, dl)
+    title = html.unescape(ti.group(1)).strip() if ti else u['en']
+    name = title[:-len(bfr)].strip() if title.endswith(bfr) and title != bfr else title
+    stats = [s.strip().replace('—', '–') for s in html.unescape(de.group(1)).split('\n') if s.strip()] if de else []
+    if not stats: raise SystemExit(f'aucune ligne lue sur poe2db.tw/fr/{sl} (format changé ?)')
+    lines = [dict(txt=s, why=next((w for rx, w in u.get('why', []) if re.search(rx, s)), '')) for s in stats]
+    sock = None
+    if u.get('socket'):
+        so = u['socket']; ts = get('https://poe2db.tw/fr/' + so['page'], os.path.join(dl, 'uniq_' + so['page'] + '.html')).decode('utf-8', 'replace')
+        tt = re.search(r'og:title" content="([^"]*)"', ts)
+        sock = dict(fr=html.unescape(tt.group(1)).strip() if tt else so['page'], img=page_img(ts, so['page'], bdir),
+                    txt=so.get('txt', ''), why=so.get('why', ''))
+    return dict(en=u['en'], fr=name, base_en=u['base'], base_fr=bfr, img=page_img(t, sl, bdir), lvl=u.get('lvl', 0),
+                lines=lines, socket=sock, price=u.get('price', ''))
+
+
 def main():
     cfg = json.load(open(sys.argv[1], encoding='utf-8')); bdir, dl = sys.argv[2], sys.argv[3]
     os.makedirs(dl, exist_ok=True); os.makedirs(os.path.join(bdir, 'icones', 'objets'), exist_ok=True)
-    G = cfg['gear']; mods_cache = {}; base_cache = {}; out = []
+    G = cfg['gear']; mods_cache = {}; base_cache = {}; uniq_cache = {}; out = []
     for si, st in enumerate(cfg['stages']):
         L = st['level']; slots = []
         for sl in G['slots']:
+            u = sl.get('unique')
+            if u and u['stages'][0] <= si + 1 <= u['stages'][1]:
+                # unique conseillé à ce palier : il remplace les bases et les affixes de l'emplacement
+                if u['page'] not in uniq_cache: uniq_cache[u['page']] = unique_fr(u, bdir, dl)
+                slots.append(dict(key=sl['key'], label=sl['label'], bases=[], lines=[], unique=uniq_cache[u['page']],
+                                  note=u.get('note', ''), minNote='', pick='first', pickText=''))
+                continue
             if sl['page'] not in mods_cache: mods_cache[sl['page']] = poe2db_mods(sl['page'], dl)
             M = mods_cache[sl['page']]
             bs = sl['bases']; cand = pob_bases(bs['file'])
@@ -132,6 +174,9 @@ def main():
     for si, s in enumerate(out, 1):
         print(f'— palier {si}')
         for sl in s['slots']:
+            if sl.get('unique'):
+                print(f'  {sl["label"]}: UNIQUE {sl["unique"]["fr"]} ({sl["unique"]["base_fr"]}) | ' + ' ; '.join(l['txt'] for l in sl['unique']['lines']))
+                continue
             print(f'  {sl["label"]}: {", ".join(b["fr"] for b in sl["bases"])} | ' + ' ; '.join(l['txt'] for l in sl['lines'] if l['min']))
     print('images :', len(os.listdir(os.path.join(bdir, 'icones', 'objets'))))
 

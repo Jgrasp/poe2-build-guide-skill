@@ -8,7 +8,7 @@ assets/fr_stats.json (traductions partagées des petits nœuds).
 Affiche les lignes de stats des nœuds PRIS encore sans traduction : les ajouter à
 assets/fr_stats.json (tournures du client FR) puis relancer.
 """
-import sys, os, json
+import sys, os, json, zlib, base64, re
 # pob_data.py appartient au skill de calcul (poe2-build-calc), installé à côté de celui-ci
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'poe2-build-calc', 'scripts'))
 import pob_data as P
@@ -49,8 +49,21 @@ def main():
             d[str(i)] = e
         return d
 
+    # attribut de chaque nœud « +5 » palier par palier, lu dans paliers/palier-N.code (un nœud peut changer
+    # d'attribut à une refonte : Dextérité aux paliers 8-9, Intelligence au palier 10, par exemple)
+    attrS = []
+    for k in range(1, len(st['stages']) + 1):
+        f = os.path.join(bdir, 'paliers', f'palier-{k}.code')
+        if not os.path.exists(f): attrS = None; break
+        c = open(f).read().strip()
+        x = zlib.decompress(base64.urlsafe_b64decode(c + '=' * (-len(c) % 4))).decode('utf-8')
+        m = re.search(r'<AttributeOverride([^>]*)/?>', x); d = {}
+        for a in ('str', 'dex', 'int'):
+            v = re.search(a + r'Nodes="([^"]*)"', m.group(1)) if m else None
+            d.update({i: a for i in (v.group(1).split(',') if v else []) if i})
+        attrS.append(d)
     out = dict(box=box, radii=R, nodes=pack(keep), asc=pack(ascn), stages=st['stages'],
-               attr=st.get('attributes', {}),
+               attr=st.get('attributes', {}), attrS=attrS,
                classFr=cfg.get('classFr', cfg['className']), ascFr=cfg.get('ascendFr', cfg['ascendClassName']))  # nœud d'attribut -> int / str / dex (à afficher : PoB et le jeu demandent de choisir)
     json.dump(out, open(os.path.join(bdir, 'arbre.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'arbre.json : {len(keep)} nœuds, {len(ascn)} ascendance, {os.path.getsize(os.path.join(bdir, "arbre.json")) // 1024} Ko')

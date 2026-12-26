@@ -40,14 +40,14 @@ Exemple complet, pour le niveau de détail attendu (ce n'est pas un modèle de b
    - les passifs pris au palier en surbrillance, les nouveaux d'une autre couleur ;
    - zoom et déplacement ;
    - infobulles en français ;
-   - **l'attribut à choisir sur chaque nœud « +5 à n'importe quel Attribut »** (étiquette pour ceux qui ne vont pas dans l'attribut par défaut, décompte par palier) : l'utilisateur l'a demandé, ne jamais le laisser implicite ;
+   - **l'attribut à choisir sur chaque nœud « +5 à n'importe quel Attribut »** (étiquette pour ceux qui ne vont pas dans l'attribut par défaut, décompte par palier ; l'attribut est lu dans le code de chaque palier, car un nœud peut changer d'attribut à une refonte) : l'utilisateur l'a demandé, ne jamais le laisser implicite ;
    - l'ascendance à côté ;
    - pour une refonte, les nœuds à rendre.
 6. **L'équipement à porter par palier**, pour chaque emplacement :
    - plusieurs propositions de bases, **avec images**, et laquelle prendre (`pick` dans la config : la 1re prioritaire, au choix, ou à porter ensemble ; à égalité de Bouclier d'énergie, « équivalente ») ;
    - les **lignes à privilégier dans l'ordre**, avec leur valeur atteignable au niveau du palier, préfixe ou suffixe et nom français de l'affixe ;
    - une phrase « budget serré » par palier, et pour chaque pièce un bloc **Minimum** (1 à 3 lignes, `min` dans la config, valeur d'objet ordinaire) puis **Si tu as les moyens**, replié : l'utilisateur trouvait les prérequis des actes 3-4 « méga chers » quand toutes les lignes étaient affichées à leur valeur max ;
-   - les uniques abordables qui changent vraiment le leveling.
+   - les uniques abordables qui changent vraiment le leveling. Un unique conseillé sur un emplacement (`slots[].unique`, format dans l'en-tête de `gear_data.py`) remplace les bases rares sur ses paliers : nom, lignes et image en français lus sur poe2db, raison ligne par ligne, prix, et la rune ou le noyau d'âme à mettre en châsse.
 7. **Les trois budgets** (petit, moyen, haut) et le verdict contre les boss finaux, repris du calcul avec leurs chiffres, sans les embellir.
 8. **Un impact chiffré pour chaque proposition** (règle du CLAUDE.md) : DPS, PV et BE, résistances (cap 75 %), et ce qu'on perd.
 9. **Ne jamais sauvegarder** (`build_save`) sans son accord explicite.

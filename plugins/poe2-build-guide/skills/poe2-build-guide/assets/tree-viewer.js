@@ -76,7 +76,11 @@ window.treeUpdate=(()=>{
   G.C.forEach(c=>{const id=c.dataset.id;c.classList.toggle('on',on.has(id));c.classList.toggle('new',nw.has(id));c.classList.toggle('out',out.has(id))});
   G.L.forEach(t=>{const id=t.dataset.id;t.classList.toggle('on',allLabels||on.has(id));t.classList.toggle('new',nw.has(id));t.classList.toggle('out',out.has(id))});
   G.E.forEach(p=>{const a=p.dataset.a,b=p.dataset.b,o=on.has(a)&&on.has(b);p.classList.toggle('on',o);p.classList.toggle('new',o&&(nw.has(a)||nw.has(b)))})}
- return i=>{cur=i;const on=new Set(TD.stages[i].map(String)),prev=new Set(i?TD.stages[i-1].map(String):[]);const nw=new Set([...on].filter(x=>!prev.has(x))),out=new Set([...prev].filter(x=>!on.has(x)));
+ // attribut des nœuds « +5 » propre au palier (un nœud peut changer d'attribut à une refonte)
+ const setAttr=i=>{const SA=(TD.attrS||[])[i];if(!SA)return;Object.entries(SA).forEach(([id,a])=>{if(AT[id]===a)return;AT[id]=a;
+  svg.querySelectorAll(`[data-id="${id}"]`).forEach(el=>{const L=el.classList;if(!(el.tagName==='circle'||L.contains('atl')||L.contains('atn')))return;
+   L.remove('at-int','at-str','at-dex');L.add('at-'+a);if(L.contains('atl'))el.textContent=ATN[a][0];if(L.contains('atn')){el.textContent='+5 '+ATN[a][1];el.style.display=a===DEF?'none':''}})})};
+ return i=>{cur=i;setAttr(i);const on=new Set(TD.stages[i].map(String)),prev=new Set(i?TD.stages[i-1].map(String):[]);const nw=new Set([...on].filter(x=>!prev.has(x))),out=new Set([...prev].filter(x=>!on.has(x)));
   paint(M,on,nw,false,out);paint(A,on,nw,true,out);
   const outN=[...out].map(id=>TD.nodes[id]).filter(n=>n&&n.t!=='s'),outBig=outN.filter(isBig);
   const newBig=[...nw].map(id=>TD.nodes[id]||TD.asc[id]).filter(n=>n&&isBig(n));

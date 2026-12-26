@@ -26,7 +26,8 @@
   "Mana Regeneration": "Régénération de Mana",
   "Reduced Duration": "Durée réduite",
   "Spell Area Damage": "Dégâts de zone des sorts",
-  "Jewel Socket": "Emplacement de joyau"
+  "Jewel Socket": "Emplacement de joyau",
+  "Spell Damage and Projectile Speed": "Dégâts des sorts et vitesse des projectiles"
  },
  "stats": {
   "+5 to any Attribute": "+5 à n'importe quel Attribut",
@@ -60,6 +61,7 @@
   "10% increased Spell Area Damage": "10% d'Augmentation des Dégâts de zone des Sorts",
   "8% increased Mana Cost Efficiency": "8% d'Augmentation de l'Efficacité des Coûts en Mana",
   "8% reduced Skill Effect Duration": "8% de Réduction de la Durée des Effets des Aptitudes",
-  "Minions deal 10% increased Damage": "Les Créatures ont 10% d'Augmentation de Dégâts"
+  "Minions deal 10% increased Damage": "Les Créatures ont 10% d'Augmentation de Dégâts",
+  "8% increased Projectile Speed for Spell Skills": "Les Aptitudes de Sort ont 8% d'Augmentation de Vitesse des Projectiles"
  }
 }

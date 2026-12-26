@@ -35,3 +35,14 @@
 .gBases li.top .gPick{background:rgba(255,90,31,.16);color:var(--ember);border-color:var(--ember)}
 .gPick.n{width:22px;color:var(--ember);border-color:var(--ember)}
 .gBases li.alt{opacity:.75}
+
+.gUniq{--uq:#d98b3a;--mg:#8fa8e8;border-color:var(--uq)}
+:root[data-theme=light] .gUniq{--uq:#9a4f12;--mg:#2f4f9e}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .gUniq{--uq:#9a4f12;--mg:#2f4f9e}}
+.gUName b{display:block;font-family:Cinzel,serif;font-size:17px;color:var(--uq)}
+.gUName i{font-style:normal;font-size:12px;color:var(--mute)}
+.gULines li{color:var(--mg)}
+.gULines small{color:var(--mute)}
+.gSock{display:flex;align-items:center;gap:8px;font-size:14px;border-top:1px dashed var(--line);padding-top:6px}
+.gSock img{width:30px;height:30px;object-fit:contain;flex:none}
+.gSock small{display:block;color:var(--mute);font-size:12px}

@@ -202,22 +202,31 @@ def type_errors(st, G):
 
 def check_supports(st):
     """Règles du jeu que PoB NE vérifie PAS :
-    - chaque gemme de soutien ne peut être utilisée qu'une fois sur tout le personnage ;
+    - depuis la 0.3.0, une même gemme de soutien peut servir dans plusieurs groupes (il faut une copie par groupe),
+      mais une compétence ne peut pas porter deux soutiens de la même famille (`gemFamily` dans Gems.lua :
+      les rangs I, II et III d'un même soutien, par exemple) ;
+    - un soutien de lignée (tag `lineage`) reste limité à un exemplaire sur tout le personnage ;
     - un soutien de rang N n'est disponible qu'à partir d'un certain niveau (P.SUPPORT_TIER_LEVEL) ;
     - une Gemme d'aptitude a 5 Châsses de Gemme de soutien au maximum (2 au départ, puis Orbes de joaillier
       mineur, majeur et parfait : le guide doit dire quand les trouver)."""
-    G = P.gems(); errs = []; seen = {}
+    G = P.gems(); errs = []; lignee = {}
     errs += type_errors(st, G)
     for s in st['skills']:
         if len(s['gems']) - 1 > 5:
             errs.append(f'{s["label"]} : {len(s["gems"]) - 1} soutiens, 5 Châsses de Gemme de soutien au maximum')
+        familles = {}
         for g in s['gems'][1:]:
-            if g in seen:
-                errs.append(f'soutien « {g} » utilisé deux fois ({seen[g]} et {s["label"]})')
-            seen[g] = s['label']
             info = G.get(g)
             if not info:
                 errs.append(f'gemme inconnue « {g} »'); continue
+            fam = info.get('family') or g
+            if fam in familles:
+                errs.append(f'{s["label"]} : « {familles[fam]} » et « {g} » sont de la même famille ({fam}), une seule par compétence')
+            familles[fam] = g
+            if info.get('lineage'):
+                if g in lignee:
+                    errs.append(f'soutien de lignée « {g} » utilisé deux fois ({lignee[g]} et {s["label"]}) : un seul par personnage')
+                lignee[g] = s['label']
             need = P.SUPPORT_TIER_LEVEL.get(int(info['tier'] or 1), 1)
             if need > st['level']:
                 errs.append(f'« {g} » est de rang {info["tier"]} (disponible vers le niveau {need}), palier niveau {st["level"]}')

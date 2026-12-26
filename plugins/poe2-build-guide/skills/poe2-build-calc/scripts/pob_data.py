@@ -14,7 +14,7 @@ def _read(rel):
 
 @functools.lru_cache(None)
 def gems():
-    """nom anglais -> {gameId, variantId, skillId, tier, type, tags}. Tier = palier de la gemme (niveau requis : voir GEM_LEVEL_REQ)."""
+    """nom anglais -> {gameId, variantId, skillId, tier, type, tags, family, lineage}. Tier = palier de la gemme (niveau requis : voir GEM_LEVEL_REQ)."""
     t = _read(r'Data\Gems.lua')
     out = {}
     for m in re.finditer(r'\n\t\["([^"]+)"\] = \{(.*?)\n\t\},', t, re.S):
@@ -23,7 +23,8 @@ def gems():
         n = g('name')
         if n and n not in out:
             out[n] = dict(gameId=g('gameId'), variantId=g('variantId'), skillId=g('grantedEffectId'),
-                          tier=g('Tier'), type=g('gemType'), tags=g('tagString'))
+                          tier=g('Tier'), type=g('gemType'), tags=g('tagString'),
+                          family=g('gemFamily'), lineage='lineage = true' in b)
     return out
 
 
